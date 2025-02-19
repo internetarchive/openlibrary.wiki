@@ -1,4 +1,4 @@
-# Open Library Community Calls
+# Community Calls
 
 Welcome to the Open Library Community Call! We're thrilled to have you join our community. Whether you're a long-time member or brand new, we encourage everyone to participate in these calls to discuss the evolution of OpenLibrary.org.
 

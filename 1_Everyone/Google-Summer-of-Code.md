@@ -13,7 +13,7 @@
 * **[Selection Process](#selection-process)** 
   * [Fellowship Qualities](#Fellowship-Qualities), [Fellowship Checklist](#Fellowship-Checklist)
 
-# Welcome
+## Welcome
 
 Google Summer of Code (GSoC) is a global program (paid mentorship program) focused on bringing more developers into open source software development. Contributors with an open source organization on a 3 month programming project during their break from school. You can read more [on Google's GSoC website](https://summerofcode.withgoogle.com). The program is run by Google, which selects aligns organizations to mentor contributors on projects.
 
