@@ -25,10 +25,11 @@ const vitePressOptions = {
 }
 
 const vitePressSidebarOptions = {
-  collapsed: true,
-  useFolderLinkFromIndexFile: true,
-  excludeFilesByFrontmatterFieldName: "exclude",
-  useTitleFromFileHeading: true,
+  collapsed: true, // Otherwise the sidebar will be a mile long
+  useFolderLinkFromIndexFile: true, // The index.md in each folder will show if you click on that folder
+  useFolderTitleFromIndexFile: true, // The title of the index.md will be shown as the folder name
+  excludeFilesByFrontmatterFieldName: "exclude", // Files that have the `exclude` frontmatter field will be excluded from sidebar
+  useTitleFromFileHeading: true, // The first h1 in each file will be used as the title for the sidebar
 };
 
 export default defineConfig(withSidebar(vitePressOptions, vitePressSidebarOptions));
