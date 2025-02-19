@@ -26,24 +26,17 @@ When looking for information within Open Library's documentation, you have sever
 
 Lets look at some example to search for "solr":
 
-- Open Library GitHub Repo (checked in files)
-  - Full text search in your IDE or use [GitHub UI](https://github.com/search?q=solr+repo%3Ainternetarchive%2Fopenlibrary&type=code)
-  - Can filter for `*.md` files
-- Open Library GitHub search [issues](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=issues), [PRs](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=pullrequests), [commits](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=commits), etc
-  - The advanced UI as linked above or the general like [this](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+solr)
-- OpenLibrary GitHub Wiki, [example](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=wikis)
-  - You can also clone this repo for local search:
-    - `git clone https://github.com/internetarchive/openlibrary.wiki.git`
-  - Unfortunately, since this wiki is publicly editable it is not indexed by search engines. See more [here](https://github.com/orgs/community/discussions/4992#discussioncomment-3563126).
-- Internet Archive's GitHub org (spanning repos), [example](https://github.com/search?q=org%3Ainternetarchive%20solr&type=code) similar to above including:
-  - [open-library-client](https://github.com/internetarchive/openlibrary-client), [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots), [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians)
-- Google Docs (especially [Community Call](https://github.com/internetarchive/openlibrary/wiki/Community-Call) notes)
-  - Only staff can search across all docs
-- OpenLibrary.org pages, which doesn't have an easy way to search but you can use Google filters like [this](https://www.google.com/search?q=solr+site%3Aopenlibrary.org)
-- blog.openlibrary.org - for announcements and such, [example](https://www.google.com/search?q=solr+site%253Ablog.openlibrary.org)
-- Some things may be buried in Internet Archive videos, which, I'm not sure how to search
-- Slack - has lots of historical info
-- Gitter - Not sure how far back search goes
+| Location | Description |
+| --- | --- |
+| [Docs Site](https://internetarchive.github.io/openlibrary/) | Your starting point for documentation. Most guides and instructions are here. |
+| [Codebase](https://github.com/internetarchive/openlibrary) | Markdown docs found directly in the source code. |
+| [GitHub Repository](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=pullrequests) | Search PRs, Issues, Commits, etc to see how and why things were changed. |
+| [Internet Archive's GitHub org](https://github.com/search?q=org%3Ainternetarchive%20solr&type=code) | Related repos: [open-library-client](https://github.com/internetarchive/openlibrary-client), [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots), [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians) |
+| Google Docs | Find [community call](/1_Everyone/Community-Call.md) notes, project briefs, and discussions. |
+| [OpenLibrary.org pages](https://www.google.com/search?q=solr+site%3Aopenlibrary.org) | OL homepage, help pages, etc. |
+| [blog.openlibrary.org](https://blog.openlibrary.org) | Announcements and big changes |
+| [Internet Archive videos](https://archive.org/details/openlibrary-tour-2020) | Watch tutorials and tours for a hands-on overview. |
+| Slack | Search for archived discussions and troubleshooting tips. |
 
 ## Where to Contribute New Content
 
