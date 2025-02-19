@@ -1,7 +1,7 @@
 COPIED FROM: https://github.com/internetarchive/openlibrary/blob/e8966d9e1cc8f2515376468e72fee4a14c5af05c/docker/README.md
 We should delete the one in the repo in favor of this (I think)
 
-# Welcome to the Docker Installation Guide for Open Library Developers
+# Docker Installation Guide
 
 ## Prerequisites & Troubleshooting
 

@@ -1,4 +1,4 @@
-## Loading Production Data into Local Developer Environment	
+# Loading Production Data into Local Developer Environment	
 
 The local developer environment comes with a small pre-loaded data set. Some developer tasks require importing more or specific records from production into their local environment. The bash script instructions below achieve this import. Before this is listed, please see the note regarding Docker Compose versions.
 

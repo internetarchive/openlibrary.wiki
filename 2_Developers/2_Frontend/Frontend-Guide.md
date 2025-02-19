@@ -1,3 +1,5 @@
+# Frontend Guide
+
 Welcome to the Front-End Guide for Open Library, a primer for making front-end changes to the openlibrary.org website.
  
 - [File Organization Overview](#File-Organization-Overview)

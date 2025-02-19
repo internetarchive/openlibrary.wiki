@@ -1,3 +1,5 @@
+# Writing Bots
+
 For legacy documentation, please check the [Open Library Archives](https://openlibrary.org/dev/docs/bots?v=12). Most Bot code now lives at https://github.com/internetarchive/openlibrary-bots
 
 # Introduction

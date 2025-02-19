@@ -1,3 +1,5 @@
+# Design Pattern Library
+
 The Design Pattern Library audits all the different types of components that exist in the Open Library codebase. We are currently in the process of migrating this to a Storybook instance (see #4179).
 
 ## Inspiration

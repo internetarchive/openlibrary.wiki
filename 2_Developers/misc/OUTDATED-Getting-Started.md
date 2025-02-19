@@ -1,4 +1,4 @@
-# Quick Start for Open Library's developers
+# [OUTDATED] Quick Start for Open Library's developers
 
 | **WARNING: This documentation is _very_ out of date and needs to be re-written. Most of it is wrong, but some of it is right. |
 | -- |

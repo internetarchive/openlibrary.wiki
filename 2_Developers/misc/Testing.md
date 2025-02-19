@@ -1,4 +1,4 @@
-# Running Tests, Writing Testing, & Continuous Integration
+# Tests: Writing and Running
 
 XXX This page needs updating 
 

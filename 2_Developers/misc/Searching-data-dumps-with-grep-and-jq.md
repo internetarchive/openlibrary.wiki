@@ -1,3 +1,5 @@
+# Searching Data Dumps
+
 A great way to examine a large amount of the openlibrary data at once is to use the monthly data dumps. But these can be a bit obscure if you've never seen them before and aren't familiar with some standard command line tools for dealing with text files and json. This is a very brief introduction with some examples, but these tools are widely used and there are lots of resources available to learn more about them on the internet, so we'll try to stick to the basics.
 
 For those that are familiar with command line tools, the general approach is to use `zgrep` (or similar) to select only the lines we care about in the compressed data, without actually decompressing it. We can then pipe the output to `cut` to extract the json data from the end of the line, and then use `jq` to query the data about the author held within each line in a structured fashion. We'll go over that in a bit more detail and then list some example command lines to give examples of the kind of thing you can do with the data.
