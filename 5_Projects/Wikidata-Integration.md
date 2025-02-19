@@ -1,3 +1,5 @@
+# Wikidata
+
 @RayBB is in the process of building an integration between Open Library and Wikidata.
 
 The current goal of this integration is to enhance the patron experience through author pages augmented with Wikidata. This will give 10,000s of author pages immediate access to profile pictures, birth/death dates (and location), short descriptions for disambiguation, awards, notable works, and potentially much more.
