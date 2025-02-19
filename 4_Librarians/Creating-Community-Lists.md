@@ -1,4 +1,4 @@
-The purpose of this guide is helping librarians and individuals take a list of Open Library keys (e.g. `/works/OL123W, /works/OL234W`) and populate a themed list in bulk
+The purpose of this guide is helping librarians and individuals take a list of Open Library keys (e.g. `/works/OL123W, /works/OL234W`) and populate a themed list in bulk.
 
 ## The Open Library Official Book Lists Account
 
@@ -11,16 +11,16 @@ https://openlibrary.org/admin/people/booklists
 ## Notes
 
 - You must be logged in to Open Library in order to create or add to a list.
-- These same instructions should work for your own personal account if you have a list of Open Library identifiers (olids) and want to test creating a list in bulk.
+- These instructions should work for your personal account if you want to create a list in bulk.
 
 ## Instructions
 
-1. Once logged in, a list must be created manually for at least 1 seed and given a "title" and a "description".
+1. Create a list manually for at least one seed and give it a title and description.
 
-2. At this point, the list should exist and appear under the booklists account's lists page:
+2. The list should now exist and appear under the booklists account's lists page:
    e.g. https://openlibrary.org/people/booklists/lists/OL194558L/International_Women%27s_Day_Celebrate_Women_Authors
 
-3. Next, open up your browser's developer javascript console by pressing "control + shift + i" (linux/windows) or right-click on page and select the "Inspect" option in the right-click menu. Navigate to the `console` tab which will let you submit code.
+3. Open up your browser's developer javascript console by pressing "control + shift + i" (linux/windows) or right-click on page and select the "Inspect" option in the right-click menu. Navigate to the `console` tab which will let you submit code.
 
 4. If you know the Open Library IDs (olids) of works and editions in advance, you may use the following javascript incantation to add them in bulk to the list you created above.
 
