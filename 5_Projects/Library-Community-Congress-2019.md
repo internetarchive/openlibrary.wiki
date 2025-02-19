@@ -1,3 +1,5 @@
+# Library Community Congress 2019
+
 # Proposal & RFC
 
 We've been brainstorming hosting a Library Congress at the Internet Archive sometime in 2019. It would be similar in spirit to (a) Internet Archive's annual October bash, (b) CCC: Chaos Communication Congress, (c) Wikicite, (d) [Books and Browsers](https://booksinbrowsers.org). The event might focus primarily on book digitization efforts, lending software, book and author metadata, user-facing catalog services, and exciting advancements in bookreaders.

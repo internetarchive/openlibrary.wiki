@@ -1,3 +1,5 @@
+# Canonical Books Page
+
 Community, please make suggestions to represent your values so we can design as Canonical Books Page everyone is proud of:
 
 ## Principles
