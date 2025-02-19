@@ -9,6 +9,7 @@ export default defineConfig({
   ignoreDeadLinks: 'localhostLinks', // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true,
+  vite: { build: { chunkSizeWarningLimit: 2000 } }, // To avoid warnings in development
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [{ text: "Home", link: "/" }],
