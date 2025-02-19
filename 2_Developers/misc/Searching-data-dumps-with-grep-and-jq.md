@@ -8,7 +8,7 @@ The author dump is currently .4Gb in size while compressed for download, which w
 
 We don't need to uncompress the file because each entry is on it's own line, and we can extract the lines we are interested in without decompressing first. The standard tool for this is `zgrep`, but I'm going to write these examples to use a tool called `ripgrep` (usually just `rg` when using it) instead. This is partly because it's a slightly simpler and faster approach for those using Windows and Mac OS X who probably need more help with this, and partly because it's what I use for these kind of tasks anyway. You'll need to Install that and `jq`, windows users may need to install a few other things as well as we go.
 
-The basic command for seaching is `rg -z 'Maurice Sendak' a.txt.gz`, which tells `rg` to search through a compressed file for a quoted phrase in the named file. Every line of the a.txt.gz file that matches will be output to the terminal.
+The basic command for searching is `rg -z 'Maurice Sendak' a.txt.gz`, which tells `rg` to search through a compressed file for a quoted phrase in the named file. Every line of the a.txt.gz file that matches will be output to the terminal.
 
 There's currently 8487789 lines in the file, and it'll probably continue to grow, so a search even for a relatively unusual single name like Kardashian, Cumberbatch or Humperdinck is going to return quite a few matches, so you may want to use full names and the `-m5` option to limit the number of returns to the first 5  it finds to start with.
 

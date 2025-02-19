@@ -70,7 +70,7 @@ See [Open Library Client JSON schemata](https://github.com/internetarchive/openl
 ### Deprecate `openlibrary` in favour of `openlibrary_edition` + `_work`
 * All archive.org book items with a populated `openlibrary` metadata field should also have `openlibrary_edition`.
   * [CRITERION NOT MET QUERY](https://archive.org/search.php?query=mediatype%3Atexts+AND+openlibrary%3A%2A+AND+NOT+openlibrary_edition%3A%2A): `mediatype:texts AND openlibrary:* AND NOT openlibrary_edition:*`
-  * Possible issue: just because an item has an old `openlibrary` field does not neccesarily mean it should be on OL if it doesn't meet the other criteria listed on this page.
+  * Possible issue: just because an item has an old `openlibrary` field does not necessarily mean it should be on OL if it doesn't meet the other criteria listed on this page.
 
   * Total @ June 2019: 25,190
 

@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.2.4
+    hooks:
+    - id: codespell
+      args: ["--skip=*.json,*Internationalization.md"]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+
+  # I don't know why but this won't work, it just hangs
+  # - repo: local
+  #   hooks:
+  #     - id: docs-build
+  #       name: Build Documentation
+  #       entry: npx vitepress build
+  #       language: system
+  #       verbose: true
+  #       pass_filenames: false

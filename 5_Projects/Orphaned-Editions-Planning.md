@@ -156,7 +156,7 @@ This works well if the original data is good. If the data is bad, incorrect asso
 
 Work IDs to use: 
   * OCAID
-  * ISBN (with xisbn lookups as an extension) - xisbn is being decomissioned: [(problem)](https://github.com/xlcnd/isbnlib/issues/51) [(possible solution)](https://github.com/xlcnd/isbntools/issues/96)
+  * ISBN (with xisbn lookups as an extension) - xisbn is being decommissioned: [(problem)](https://github.com/xlcnd/isbnlib/issues/51) [(possible solution)](https://github.com/xlcnd/isbntools/issues/96)
   * other ids: OCLCN, HTID
 
 Author IDs to use:
@@ -174,7 +174,7 @@ To explore.
   * Non-book items
   * Blank title, low character title counts
   * Garbage strings / spam
-  * not enough data to be worthwile. What is the threshold?
+  * not enough data to be worthwhile. What is the threshold?
 
 ### Synchronising with the IA v2 Availability API
 For every previously orphaned OCAID edition that is associated with a work, pass its id to the admin IA sync endpoint.
