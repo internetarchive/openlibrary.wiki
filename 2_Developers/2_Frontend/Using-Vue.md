@@ -1,18 +1,7 @@
+# When to Use Vue
 
+Vue is best suited for developing non-essential enhancements whose primary purpose is to provide a rich user experience using JavaScript. Examples of such enhancements include the Read Stats feature. Additionally, Vue is ideal for developing components or widgets that cater to specific audiences, such as the librarian tools, which provide advanced functionality that is more easily achieved using Vue.
 
+# When Not to Use Vue
 
-# When not to use Vue
-
-In general, the Open Library website tries to work for fundamental use cases (e.g. borrowing, want to read button, search) without any modern browser enhancements or javascript. The rational is, the website should work for as many people as possible. By focusing on a non-js experience by default, it forces us to leverage basic html patterns and make sure that we have well defined APIs that the front-end is POSTing or GETting to/from. In general, other than the Library Explorer experience (which is a self-contained demo) and the librarian merge UI, we don't build core pages in vue and vue is typically used as a progressive enhancement (in a way that graceful degrades when a patron doesn't have javascript, so the rest of the page works).
-
-# When to use Vue
-
-Some website features are non-essential enhancements (like the Read Stats) whose very purpose is to present a view in a rich way using javascript. Also, some components/widgets for specific audiences, like our librarian tools, may enable advanced functionality that is made much easier using js + vue.
-
-# How To
-
-To be continued!
-
-# History
-
-As of 2023-02-15, we began migrating from vue 2 -> 3 and there are technical consequences of this which will be documented here. We'll also link to the issue documenting this migration.
+The Open Library website aims to provide a robust and functional experience that works for the majority of users, without relying on JavaScript or modern browser enhancements. This is because we want to ensure that our website is accessible to as many people as possible, regardless of their browser or device. By focusing on a non-JS experience by default, we can ensure that our website works for everyone, while also providing a solid foundation for building more advanced features using JavaScript. As a result, except for a few self-contained features such as the Library Explorer and the librarian merge UI, we do not typically build core pages in Vue. Instead, Vue is used as a progressive enhancement, which means that it is added on top of the existing HTML structure to provide additional features and functionality. This approach allows us to ensure that our website works well for all users, regardless of whether they have JavaScript enabled or not.
