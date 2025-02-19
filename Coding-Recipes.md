@@ -1,3 +1,5 @@
+# Coding Recipes
+
 * [Setup](#The-Magic-Incantation)
 * [Caching a Function](#Using-Cache)
 * [Fetching Things in Bulk](#Fetching-Things-in-Bulk)

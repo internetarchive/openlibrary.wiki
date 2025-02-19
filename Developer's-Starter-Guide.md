@@ -1,3 +1,5 @@
+# Developer's Starter Guide
+
 ## Audience
 The intended audience of this guide are **first time contributors** who are trying to understand the Open Library codebase.
 
