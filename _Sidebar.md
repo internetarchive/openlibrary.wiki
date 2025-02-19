@@ -1,3 +1,7 @@
+---
+exclude: true
+---
+
 [⚠️New Docs Site⚠️](https://internetarchive.github.io/openlibrary/)
 
 ***

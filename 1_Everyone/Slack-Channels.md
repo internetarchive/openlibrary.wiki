@@ -1,3 +1,7 @@
+---
+title: Slack Channels
+---
+
 # Slack
 
 The core Open Library team communicates over an invite-only Slack channel. You may request an invitation on our [volunteers](https://openlibrary.org/volunteer) page.

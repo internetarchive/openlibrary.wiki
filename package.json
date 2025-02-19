@@ -2,7 +2,7 @@
   "devDependencies": {
     "@vite-pwa/vitepress": "^0.5.3",
     "vitepress": "^1.6.3",
-    "vitepress-sidebar": "^1.30.2"
+    "vitepress-sidebar": "^1.31.0"
   },
   "scripts": {
     "docs:dev": "vitepress dev",

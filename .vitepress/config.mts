@@ -1,8 +1,8 @@
 import { defineConfig } from "vitepress";
-import { generateSidebar } from "vitepress-sidebar";
+import { withSidebar } from "vitepress-sidebar";
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig({
+const vitePressOptions = {
   title: "Open Library Docs",
   description: "A new docs experience for Open Library",
   base: process.env.NODE_ENV === 'production' ? '/openlibrary/' : '',
@@ -17,13 +17,6 @@ export default defineConfig({
       provider: "local",
     },
 
-    sidebar: generateSidebar({
-      // scanStartPath: "./docs",
-      collapsed: true,
-      useFolderLinkFromIndexFile: true,
-      excludeFiles: ["_Sidebar.md", "_Footer.md"]
-    }),
-
     socialLinks: [
       {
         icon: "github",
@@ -31,4 +24,13 @@ export default defineConfig({
       },
     ],
   },
-});
+}
+
+const vitePressSidebarOptions = {
+  collapsed: true,
+  useFolderLinkFromIndexFile: true,
+  excludeFilesByFrontmatterFieldName: "exclude",
+  useTitleFromFrontmatter: true,
+};
+
+export default defineConfig(withSidebar(vitePressOptions, vitePressSidebarOptions));
