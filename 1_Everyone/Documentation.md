@@ -1,4 +1,4 @@
-# Open Library Documentation Guide
+# Documentation Guide
 
 Welcome to the Open Library documentation guide. Whether you're searching for information related to Solr or wondering where to contribute new content, this document provides a comprehensive overview of our documentation sources and guidelines.
 
