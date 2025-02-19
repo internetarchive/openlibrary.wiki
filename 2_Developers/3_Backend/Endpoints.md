@@ -18,218 +18,220 @@
 
 
 
-An Explorer's Map to the Chasm Which is Open Library -- A mapping of url routes (endpoints) and the files in which they appear. Informed via: grep -ri "path \= \"[/]" *
+An Explorer's Map to the Chasm Which is Open Library -- A mapping of URL routes (endpoints) and the files in which they appear. Informed via: `grep -ri "path \= \"[/]" *`
+### Infogami
+```
+`Infogami default routes:`
+`infogami/core/code.py:    path = "/account/login"`
+`infogami/core/code.py:    path = "/account/register"`
+`infogami/core/code.py:    path = "/account/logout"`
+`infogami/core/code.py:    path = "/account/forgot_password"`
+`infogami/core/code.py:    path = "/account/reset_password"`
+`infogami/core/code.py:    path = "/account/preferences"`
+`infogami/core/code.py:    path = "/account/preferences/change_password"`
+`infogami/core/code.py:    path = "/favicon.ico"`
+`infogami/plugins/api/code.py:    path = "/api/(.*)"`
+`infogami/plugins/api/code.py:    path = "/account/login"`
+`infogami/plugins/wikitemplates/code.py:    path = "/account/preferences/template_preferences"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/login"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/register"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/logout"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/forgot_password"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/reset_password"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/preferences"`
+`vendor/infogami/infogami/core/code.py:    path = "/account/preferences/change_password"`
+`vendor/infogami/infogami/core/code.py:    path = "/favicon.ico"`
+`vendor/infogami/infogami/infobase/client.py:        path = "/" + sitename + path`
+`vendor/infogami/infogami/plugins/api/code.py:    path = "/api/(.*)"`
+`vendor/infogami/infogami/plugins/api/code.py:    path = "/account/login"`
+`vendor/infogami/infogami/plugins/wikitemplates/code.py:    path = "/account/preferences/template_preferences"`
+```
+### Open Library
+```
+`Home Page:`
+    `openlibrary/plugins/openlibrary/home.py:    path = "/"`
 
-    `## Infogami`
-       `Infogami default routes:`
-       `infogami/core/code.py:    path = "/account/login"`
-       `infogami/core/code.py:    path = "/account/register"`
-       `infogami/core/code.py:    path = "/account/logout"`
-       `infogami/core/code.py:    path = "/account/forgot_password"`
-       `infogami/core/code.py:    path = "/account/reset_password"`
-       `infogami/core/code.py:    path = "/account/preferences"`
-       `infogami/core/code.py:    path = "/account/preferences/change_password"`
-       `infogami/core/code.py:    path = "/favicon.ico"`
-       `infogami/plugins/api/code.py:    path = "/api/(.*)"`
-       `infogami/plugins/api/code.py:    path = "/account/login"`
-       `infogami/plugins/wikitemplates/code.py:    path = "/account/preferences/template_preferences"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/login"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/register"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/logout"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/forgot_password"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/reset_password"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/preferences"`
-       `vendor/infogami/infogami/core/code.py:    path = "/account/preferences/change_password"`
-       `vendor/infogami/infogami/core/code.py:    path = "/favicon.ico"`
-       `vendor/infogami/infogami/infobase/client.py:        path = "/" + sitename + path`
-       `vendor/infogami/infogami/plugins/api/code.py:    path = "/api/(.*)"`
-       `vendor/infogami/infogami/plugins/api/code.py:    path = "/account/login"`
-       `vendor/infogami/infogami/plugins/wikitemplates/code.py:    path = "/account/preferences/template_preferences"`
+`Admin & Devops Endpoints:`
+    `openlibrary/admin/code.py:    path = "/admin/?"`
+    `openlibrary/plugins/admin/code.py:    path = "/admin(?:/.*)?"`
+    `openlibrary/plugins/admin/mem.py:    path = "/memory"`
+    `openlibrary/plugins/admin/mem.py:    path = "/memory/type/(.*)"`
+    `openlibrary/plugins/admin/mem.py:    path = "/memory/id/(.*)"`
+    `openlibrary/plugins/openlibrary/dev_instance.py:    path = "/_dev/process_ebooks"`
 
-    `## Open Library`
-    `Home Page:`
-        `openlibrary/plugins/openlibrary/home.py:    path = "/"`
+`Entities:`
+    `Books:`
+    `openlibrary/core/models.py:    types.register_type('^/books/[^/]*$', '/type/edition')`
+    `openlibrary/plugins/books/code.py:add_hook("books", books)`
+    `openlibrary/plugins/upstream/addbook.py:    path = "(/books/.*)/daisy"`
+    `openlibrary/plugins/upstream/addbook.py:    path = "(/books/OL\d+M)/edit"`
+    `openlibrary/plugins/upstream/addbook.py:    path = "/books/add"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/addbook"`
+    `openlibrary/plugins/openlibrary/code.py:    path = r"/(isbn|oclc|lccn|ia|ISBN|OCLC|LCCN|IA)/([^/]*)(/.*)?"  [bookpage]`
 
-    `Admin & Devops Endpoints:`
-       `openlibrary/admin/code.py:    path = "/admin/?"`
-       `openlibrary/plugins/admin/code.py:    path = "/admin(?:/.*)?"`
-       `openlibrary/plugins/admin/mem.py:    path = "/memory"`
-       `openlibrary/plugins/admin/mem.py:    path = "/memory/type/(.*)"`
-       `openlibrary/plugins/admin/mem.py:    path = "/memory/id/(.*)"`
-       `openlibrary/plugins/openlibrary/dev_instance.py:    path = "/_dev/process_ebooks"`
+    `Works:`
+    `openlibrary/core/models.py:    types.register_type('^/works/[^/]*$', '/type/work')`
+    `openlibrary/plugins/upstream/addbook.py:    path = "(/works/OL\d+W)/edit"`
 
-    `Entities:`
-       `Books:`
-       `openlibrary/core/models.py:    types.register_type('^/books/[^/]*$', '/type/edition')`
-       `openlibrary/plugins/books/code.py:add_hook("books", books)`
-       `openlibrary/plugins/upstream/addbook.py:    path = "(/books/.*)/daisy"`
-       `openlibrary/plugins/upstream/addbook.py:    path = "(/books/OL\d+M)/edit"`
-       `openlibrary/plugins/upstream/addbook.py:    path = "/books/add"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/addbook"`
-       `openlibrary/plugins/openlibrary/code.py:    path = r"/(isbn|oclc|lccn|ia|ISBN|OCLC|LCCN|IA)/([^/]*)(/.*)?"  [bookpage]`
+    `Authors:`
+    `openlibrary/core/models.py:    types.register_type('^/authors/[^/]*$', '/type/author')`
+    `openlibrary/plugins/openlibrary/authors.py:    path = "/authors"`
+    `openlibrary/plugins/upstream/merge_authors.py:    path = "/authors/merge"`
+    `openlibrary/plugins/worksearch/code.py:    path = "/authors/(OL\d+A)/merge-works"`
+    `openlibrary/plugins/upstream/addbook.py:    path = "(/authors/OL\d+A)/edit"`
+    `openlibrary/plugins/upstream/addbook.py:    path = "/authors/_autocomplete"`
 
-       `Works:`
-       `openlibrary/core/models.py:    types.register_type('^/works/[^/]*$', '/type/work')`
-       `openlibrary/plugins/upstream/addbook.py:    path = "(/works/OL\d+W)/edit"`
+    `Lists:`
+    `openlibrary/plugins/openlibrary/lists.py:    path = "/lists"`
+    `plugins/openlibrary/lists.py:    path = "(/(?:people|books|works|authors|subjects)/[^/]+)/lists"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/delete"`
+    `plugins/openlibrary/lists.py:    path = "(/(?:people|books|works|authors|subjects)/[^/]+)/lists"`
+    `plugins/openlibrary/lists.py:    path = "(/people/[^/]+/lists/OL\d+L)"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/seeds"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/editions"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/editions"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/subjects"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/embed"`
+    `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/export"`
+    `plugins/openlibrary/lists.py:    path = "(/people/[^/]+/lists/OL\d+L)/feeds/(updates).(atom)"`
 
-       `Authors:`
-       `openlibrary/core/models.py:    types.register_type('^/authors/[^/]*$', '/type/author')`
-       `openlibrary/plugins/openlibrary/authors.py:    path = "/authors"`
-       `openlibrary/plugins/upstream/merge_authors.py:    path = "/authors/merge"`
-       `openlibrary/plugins/worksearch/code.py:    path = "/authors/(OL\d+A)/merge-works"`
-       `openlibrary/plugins/upstream/addbook.py:    path = "(/authors/OL\d+A)/edit"`
-       `openlibrary/plugins/upstream/addbook.py:    path = "/authors/_autocomplete"`
+    `Languages:`
+    `openlibrary/core/models.py:    types.register_type('^/languages/[^/]*$', '/type/language')`
+    `openlibrary/plugins/upstream/addbook.py:    path = "/languages/_autocomplete"`
 
-       `Lists:`
-       `openlibrary/plugins/openlibrary/lists.py:    path = "/lists"`
-       `plugins/openlibrary/lists.py:    path = "(/(?:people|books|works|authors|subjects)/[^/]+)/lists"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/delete"`
-       `plugins/openlibrary/lists.py:    path = "(/(?:people|books|works|authors|subjects)/[^/]+)/lists"`
-       `plugins/openlibrary/lists.py:    path = "(/people/[^/]+/lists/OL\d+L)"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/seeds"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/editions"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/editions"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/subjects"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/embed"`
-       `plugins/openlibrary/lists.py:    path = "(/people/\w+/lists/OL\d+L)/export"`
-       `plugins/openlibrary/lists.py:    path = "(/people/[^/]+/lists/OL\d+L)/feeds/(updates).(atom)"`
+    `Cover Images:`
+    `openlibrary/plugins/upstream/code.py:    path = "(/books/OL\d+M)/cover"`
+    `openlibrary/plugins/upstream/code.py:    path = "(/authors/OL\d+A)/photo"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/books/OL\d+M)/add-cover"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/works/OL\d+W)/add-cover"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/authors/OL\d+A)/add-photo"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/books/OL\d+M)/manage-covers"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/works/OL\d+W)/manage-covers"`
+    `openlibrary/plugins/upstream/covers.py:    path = "(/authors/OL\d+A)/manage-photos"`
+    `openlibrary/plugins/upstream/code.py:    path = "/images/.*"`
+  
+`Special Book Collections:`
+    `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/read"`
+    `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/borrow"`
 
-       `Languages:`
-       `openlibrary/core/models.py:    types.register_type('^/languages/[^/]*$', '/type/language')`
-       `openlibrary/plugins/upstream/addbook.py:    path = "/languages/_autocomplete"`
+`MARC Records:`
+    `openlibrary/views/showmarc.py:    path = "/show-marc/(.*)"`
+    `openlibrary/views/showmarc.py:    path = "/show-records/ia:(.*)"`
+    `openlibrary/views/showmarc.py:    path = "/show-records/amazon:(.*)"`
+    `openlibrary/views/showmarc.py:    path = "/show-records/(.*):(\d+):(\d+)"`
 
-       `Cover Images:`
-       `openlibrary/plugins/upstream/code.py:    path = "(/books/OL\d+M)/cover"`
-       `openlibrary/plugins/upstream/code.py:    path = "(/authors/OL\d+A)/photo"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/books/OL\d+M)/add-cover"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/works/OL\d+W)/add-cover"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/authors/OL\d+A)/add-photo"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/books/OL\d+M)/manage-covers"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/works/OL\d+W)/manage-covers"`
-       `openlibrary/plugins/upstream/covers.py:    path = "(/authors/OL\d+A)/manage-photos"`
-       `openlibrary/plugins/upstream/code.py:    path = "/images/.*"`
-      
-    `Special Book Collections:`
-       `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/read"`
-       `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/borrow"`
+`Statistics:`
+    `openlibrary/views/loanstats.py:    path = "/stats"`
+    `openlibrary/views/loanstats.py:    path = "/stats/lending(?:/(libraries|regions|countries|collections|subjects|format)/(.+))?"`
+    `openlibrary/views/loanstats.py:    path = "/stats/waitinglists"`
 
-    `MARC Records:`
-       `openlibrary/views/showmarc.py:    path = "/show-marc/(.*)"`
-       `openlibrary/views/showmarc.py:    path = "/show-records/ia:(.*)"`
-       `openlibrary/views/showmarc.py:    path = "/show-records/amazon:(.*)"`
-       `openlibrary/views/showmarc.py:    path = "/show-records/(.*):(\d+):(\d+)"`
+`Themes:`
+    `openlibrary/plugins/theme/code.py:    path = "/theme"`
+    `openlibrary/plugins/theme/code.py:    path = "/theme/files"`
+    `openlibrary/plugins/theme/code.py:    path = "/theme/files/(.+)"`
+    `openlibrary/plugins/theme/code.py:    path = "/theme/modifications"`
+    `openlibrary/plugins/theme/code.py:    path = "/theme/manage"`
+    `openlibrary/plugins/theme/code.py:    path = "/theme/git-merge"`
 
-    `Statistics:`
-       `openlibrary/views/loanstats.py:    path = "/stats"`
-       `openlibrary/views/loanstats.py:    path = "/stats/lending(?:/(libraries|regions|countries|collections|subjects|format)/(.+))?"`
-       `openlibrary/views/loanstats.py:    path = "/stats/waitinglists"`
+`Recent Changes:`
+    `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges"`
+    `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges(/[^/0-9][^/]*)"`
+    `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/(\d\d\d\d(?:/\d\d)?(?:/\d\d)?)(/[^/]*)?"`
+    `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/goto/(\d+)"`
+    `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/\d\d\d\d/\d\d/\d\d/[^/]*/(\d+)"`
 
-    `Themes:`
-       `openlibrary/plugins/theme/code.py:    path = "/theme"`
-       `openlibrary/plugins/theme/code.py:    path = "/theme/files"`
-       `openlibrary/plugins/theme/code.py:    path = "/theme/files/(.+)"`
-       `openlibrary/plugins/theme/code.py:    path = "/theme/modifications"`
-       `openlibrary/plugins/theme/code.py:    path = "/theme/manage"`
-       `openlibrary/plugins/theme/code.py:    path = "/theme/git-merge"`
+`Lending, Borrowing, & Availability:`
+    `openlibrary/plugins/upstream/borrow.py:    path = "/borrow/notify"`
+    `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow"`
+    `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/_borrow_status"`
+    `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow_admin"`
+    `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow_admin_no_update"`
+    `openlibrary/plugins/upstream/borrow.py:    path = r"/ia_loan_status/(.*)"`
+    `openlibrary/plugins/upstream/borrow.py:    path = r"/ia_auth/(.*)"`
+    `openlibrary/plugins/upstream/borrow.py:    path = r"/borrow/receive_notification"`
+    `openlibrary/plugins/openlibrary/api.py:    path = "/availability"`
 
-    `Recent Changes:`
-       `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges"`
-       `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges(/[^/0-9][^/]*)"`
-       `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/(\d\d\d\d(?:/\d\d)?(?:/\d\d)?)(/[^/]*)?"`
-       `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/goto/(\d+)"`
-       `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges/\d\d\d\d/\d\d/\d\d/[^/]*/(\d+)"`
+`User Accounts & Auth:`
+    `openlibrary/plugins/upstream/account.py:    path = "(/account/.*)"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/create"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/login"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/verify/([0-9a-f]*)"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/verify"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/email"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/email/verify/([0-9a-f]*)"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/email/verify"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/password"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/password/forgot"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/password/reset/([0-9a-f]*)"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/notifications"`
+    `openlibrary/plugins/upstream/account.py:    path = "/account/loans"`
 
-    `Lending, Borrowing, & Availability:`
-       `openlibrary/plugins/upstream/borrow.py:    path = "/borrow/notify"`
-       `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow"`
-       `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/_borrow_status"`
-       `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow_admin"`
-       `openlibrary/plugins/upstream/borrow.py:    path = "(/books/.*)/borrow_admin_no_update"`
-       `openlibrary/plugins/upstream/borrow.py:    path = r"/ia_loan_status/(.*)"`
-       `openlibrary/plugins/upstream/borrow.py:    path = r"/ia_auth/(.*)"`
-       `openlibrary/plugins/upstream/borrow.py:    path = r"/borrow/receive_notification"`
-       `openlibrary/plugins/openlibrary/api.py:    path = "/availability"`
+`Data Dumps:`
+    `openlibrary/plugins/upstream/data.py:    path = "/data/ol_dump(|_authors|_editions|_works|_deworks)_latest.txt.gz"`
+    `openlibrary/plugins/upstream/data.py:    path = "/data/ol_cdump_latest.txt.gz"`
+    `openlibrary/plugins/upstream/data.py:    path = "/data/ol_dump(|_authors|_editions|_works)_(\d\d\d\d-\d\d-\d\d).txt.gz"`
+    `openlibrary/plugins/upstream/data.py:    path = "/data/ol_cdump_(\d\d\d\d-\d\d-\d\d).txt.gz"`
 
-    `User Accounts & Auth:`
-       `openlibrary/plugins/upstream/account.py:    path = "(/account/.*)"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/create"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/login"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/verify/([0-9a-f]*)"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/verify"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/email"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/email/verify/([0-9a-f]*)"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/email/verify"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/password"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/password/forgot"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/password/reset/([0-9a-f]*)"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/notifications"`
-       `openlibrary/plugins/upstream/account.py:    path = "/account/loans"`
+`Search:`
+    `openlibrary/plugins/search/code.py:    path = "/search"`
+    `openlibrary/plugins/worksearch/languages.py:    path = "/languages"`
+    `openlibrary/plugins/worksearch/code.py:    path = "/search/edition"`
+    `openlibrary/plugins/worksearch/code.py:    path = "/search"`
+    `openlibrary/plugins/worksearch/subjects.py:    path = "/subjects"`
+    `openlibrary/plugins/worksearch/publishers.py:    path = "/publishers"`
+    `openlibrary/plugins/worksearch/code.py:    path = "/barcodescanner"`
 
-    `Data Dumps:`
-       `openlibrary/plugins/upstream/data.py:    path = "/data/ol_dump(|_authors|_editions|_works|_deworks)_latest.txt.gz"`
-       `openlibrary/plugins/upstream/data.py:    path = "/data/ol_cdump_latest.txt.gz"`
-       `openlibrary/plugins/upstream/data.py:    path = "/data/ol_dump(|_authors|_editions|_works)_(\d\d\d\d-\d\d-\d\d).txt.gz"`
-       `openlibrary/plugins/upstream/data.py:    path = "/data/ol_cdump_(\d\d\d\d-\d\d-\d\d).txt.gz"`
+  `Importing:`
+    `openlibrary/plugins/importapi/code.py:add_hook("import", importapi)`
+    `openlibrary/plugins/importapi/code.py:add_hook("ils_search", ils_search)`
+    `openlibrary/plugins/importapi/code.py:add_hook("ils_cover_upload", ils_cover_upload)`
+    `openlibrary/plugins/importapi/code.py:add_hook("import/ia", ia_importapi)`
 
-    `Search:`
-       `openlibrary/plugins/search/code.py:    path = "/search"`
-       `openlibrary/plugins/worksearch/languages.py:    path = "/languages"`
-       `openlibrary/plugins/worksearch/code.py:    path = "/search/edition"`
-       `openlibrary/plugins/worksearch/code.py:    path = "/search"`
-       `openlibrary/plugins/worksearch/subjects.py:    path = "/subjects"`
-       `openlibrary/plugins/worksearch/publishers.py:    path = "/publishers"`
-       `openlibrary/plugins/worksearch/code.py:    path = "/barcodescanner"`
+`Infobase Connection:`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("get", infobase_request)`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("things", infobase_request)`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("versions", infobase_request)`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("get_many", infobase_request)`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("write", infobase_request)`
+    `vendor/infogami/infogami/plugins/api/code.py:add_hook("save_many", infobase_request)`
 
-     `Importing:`
-       `openlibrary/plugins/importapi/code.py:add_hook("import", importapi)`
-       `openlibrary/plugins/importapi/code.py:add_hook("ils_search", ils_search)`
-       `openlibrary/plugins/importapi/code.py:add_hook("ils_cover_upload", ils_cover_upload)`
-       `openlibrary/plugins/importapi/code.py:add_hook("import/ia", ia_importapi)`
+`Suggest API?:`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/search"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/blurb/(.*)"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/thumbnail"`
 
-    `Infobase Connection:`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("get", infobase_request)`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("things", infobase_request)`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("versions", infobase_request)`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("get_many", infobase_request)`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("write", infobase_request)`
-       `vendor/infogami/infogami/plugins/api/code.py:add_hook("save_many", infobase_request)`
+`Site / Domain Administration:`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/robots.txt"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/health"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/system/invalidate"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/debug/memory"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/debug/backdoor"`
+    `admin/code.py:    path = "(/(?:images|js|css)/.*)"`
+    `types.register_type('^/usergroup/[^/]*$', '/type/usergroup')`
+    `types.register_type('^/permission/[^/]*$', '/type/permission')`
+    `types.register_type('^/(css|js)/[^/]*$', '/type/rawtext')`
 
-    `Suggest API?:`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/search"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/blurb/(.*)"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/suggest/thumbnail"`
+`Informational:`
+    `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/borrow/about"`
 
-    `Site / Domain Administration:`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/robots.txt"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/health"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/system/invalidate"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/debug/memory"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/debug/backdoor"`
-       `admin/code.py:    path = "(/(?:images|js|css)/.*)"`
-       `types.register_type('^/usergroup/[^/]*$', '/type/usergroup')`
-       `types.register_type('^/permission/[^/]*$', '/type/permission')`
-       `types.register_type('^/(css|js)/[^/]*$', '/type/rawtext')`
+`Library Partners:`
+    `openlibrary/core/models.py:    types.register_type('^/libraries/[^/]*$', '/type/library')`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/dashboard"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/(libraries/pending-\d+)"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/register"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/locations.txt"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/stats"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/stats/(.*).csv"`
+    `openlibrary/plugins/openlibrary/libraries.py:    path = "(/libraries/[^/]+)/notes"`
 
-    `Informational:`
-       `openlibrary/plugins/openlibrary/borrow_home.py:    path = "/borrow/about"`
-
-    `Library Partners:`
-       `openlibrary/core/models.py:    types.register_type('^/libraries/[^/]*$', '/type/library')`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/dashboard"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/(libraries/pending-\d+)"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/register"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/locations.txt"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/stats"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "/libraries/stats/(.*).csv"`
-       `openlibrary/plugins/openlibrary/libraries.py:    path = "(/libraries/[^/]+)/notes"`
-
-    `APIs & Services:`
-       `openlibrary/plugins/openlibrary/api.py:    path = "(/works/OL\d+W)/editions"`
-       `openlibrary/plugins/openlibrary/api.py:    path = "(/authors/OL\d+A)/works"`
-       `openlibrary/plugins/openlibrary/code.py:    path = "/details/([a-zA-Z0-9_-]*)(?:/leaf(\d+))?"`
-       `openlibrary/plugins/openlibrary/dev_instance.py:    path = "/is_loaned_out/.*"`
-       `openlibrary/plugins/books/code.py:    path = r"/api/volumes/(brief|full)/(oclc|lccn|issn|isbn|htid|olid|recordnumber)/(.+)"`
-       `openlibrary/plugins/books/code.py:    path = r"/api/volumes/(brief|full)/json/(.+)"`
+`APIs & Services:`
+    `openlibrary/plugins/openlibrary/api.py:    path = "(/works/OL\d+W)/editions"`
+    `openlibrary/plugins/openlibrary/api.py:    path = "(/authors/OL\d+A)/works"`
+    `openlibrary/plugins/openlibrary/code.py:    path = "/details/([a-zA-Z0-9_-]*)(?:/leaf(\d+))?"`
+    `openlibrary/plugins/openlibrary/dev_instance.py:    path = "/is_loaned_out/.*"`
+    `openlibrary/plugins/books/code.py:    path = r"/api/volumes/(brief|full)/(oclc|lccn|issn|isbn|htid|olid|recordnumber)/(.+)"`
+    `openlibrary/plugins/books/code.py:    path = r"/api/volumes/(brief|full)/json/(.+)"`
+```
 
 - [Lists](#lists)
   - [Creating Lists](#creating-lists)
@@ -250,13 +252,14 @@ An Explorer's Map to the Chasm Which is Open Library -- A mapping of url routes 
 
 ### Feshing the authors
 **Body:**
-
-     {
-        "type": "/type/work",
-        "authors": {"author": {"key": author.key}},
-        "limit": limit,
-        "offset": offset,
-    }
+```python
+{
+  "type": "/type/work",
+  "authors": {"author": {"key": author.key}},
+  "limit": limit,
+  "offset": offset,
+}
+```
 
 **Paths:**
 
@@ -268,13 +271,14 @@ An Explorer's Map to the Chasm Which is Open Library -- A mapping of url routes 
 
 ### Feshing the Trending books
 **Body:**
-
-        {
-            'query': f"/trending/{period}",
-            'works': [dict(work) for work in works],
-            'days': days,
-            'hours': i.hours,
-        }
+```python
+{
+  'query': f"/trending/{period}",
+  'works': [dict(work) for work in works],
+  'days': days,
+  'hours': i.hours,
+}
+```
 
 **Paths:**
 
@@ -303,14 +307,15 @@ In openlibrary/plugins/openlibrary/lists.py
     POST https://openlibrary.org/api/new.json
 
 **Body (minimum):**
-
-    {
-        "type": {"key": "/type/work"},
-        "title": "<Work Title>",
-        "authors": [{"type": "/type/author_role", "author": {"key": "/authors/<olid>"}}]
-    }
-
+```json
+{
+  "type": {"key": "/type/work"},
+  "title": "<Work Title>",
+  "authors": [{"type": "/type/author_role", "author": {"key": "/authors/<olid>"}}]
+}
+```
 Returns the created work's OLID.
+
 
 ### Deleting Works
 
@@ -335,11 +340,12 @@ Deleting the last Edition of a Work via this endpoint will remove the Work also.
     PUT https://openlibrary.org/works/(OL...W).json
 
 **Body:**
-
-    { 
-      "type": { "key": "/type/delete" },
-      "_comment": "<Reason for deletion>"
-    }
+```json
+{ 
+  "type": { "key": "/type/delete" },
+  "_comment": "<Reason for deletion>"
+}
+```
 
 **Permissions:**
 
@@ -369,11 +375,12 @@ RESTful API
     PUT https://openlibrary.org/books/(OL...M).json
 
 **Body:**
-
-    {
-      < complete **JSON** body of current record from GET request, modified as desired >
-      "_comment": "<Description of changes>"
-    }
+```json
+{
+  < complete **JSON** body of current record from GET request, modified as desired >
+  "_comment": "<Description of changes>"
+}
+```
 
 ### Merging Editions
 
@@ -396,12 +403,12 @@ User must be Administrator
     PUT https://openlibrary.org/books/(OL...M).json
 
 **Body:**
-
-    { 
-      "type": { "key": "/type/delete" },
-      "_comment": "<Reason for deletion>"
-    }
-
+```json
+{
+  "type": { "key": "/type/delete" },
+  "_comment": "<Reason for deletion>"
+}
+```
 **Permissions:**
 
 User must be Administrator
@@ -424,25 +431,34 @@ The raw POST data is parsed by [`parse_body()`](https://github.com/internetarchi
     POST /api/import/ia
 
 **POST body:** 
-
-    {
-        "identifier": "<ocaid>",
-        "require_marc": "false",
-        "bulk_marc": "false",
-        "local_id": "<optional local_id config key>"
-    }
+```json
+{
+  "identifier": "<ocaid>",
+  "require_marc": "false",
+  "bulk_marc": "false",
+  "local_id": "<optional local_id config key>"
+}
+```
 
 Example data to import a single archive.org item:
-
-    { "identifier": "europe1890194500wink" }
-
+```json 
+{
+  "identifier": "europe1890194500wink"
+}
+```
 Example data to import one record from a bulk MARC, identifier format `ocaid/filename:offset:length`:
-
-    { "bulk_marc": "true", "identifier": "talis-openlibrary-contribution/talis-openlibrary-contribution.mrc:1353778212:578" }
+```json
+{
+  "bulk_marc": "true",
+  "identifier": "talis-openlibrary-contribution/talis-openlibrary-contribution.mrc:1353778212:578"
+}
+```
 
 If importing from a partner's MARC records where we want to store their `local_id` (in practice this is expected to be a scannable barcode) the optional `local_id` parameter can be supplied which will read the configuration from an entry under https://openlibrary.org/local_ids to extract an id from any controlfield (e.g. `100$`) or any other MARC subfield (e.g. `919$a`) as specified in the `"id_location"` of that entry. Example: `"local_id": "trent"`.
 
 ## Subjects
+
+### Searching for Subjects
 
 ### Searching for Subjects
 
@@ -514,7 +530,7 @@ limit: default 100, max 1000
 
 # Testing API Endpoints in Browser
 To send API requests directly from your local environment without a third-party app or plugin, simple run your API calls in the browser's console. E.g.
-```
+```javascript
 const data ={}
 await fetch('http://localhost:8080/people/openlibrary/lists.json', {
     method: 'POST',
