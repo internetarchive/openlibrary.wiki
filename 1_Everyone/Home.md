@@ -1,6 +1,7 @@
-# About Open Library
+> [!TIP]
+> Please try our new **searchable** [documentation portal](https://internetarchive.github.io/openlibrary/)
 
-# ⚠️ Please use https://internetarchive.github.io/openlibrary/ ⚠️
+# About Open Library
 
 For a top-level executive summary of the Open Library project, please see the [Main Open Library Index](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit#heading=h.2pqg6f58xqb3). This document contains a year-by-year breakdown of board reports, roadmaps, community call documents, a project index, and top-level team documents spanning engineering, design, communications, and more.
 
