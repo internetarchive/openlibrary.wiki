@@ -9,20 +9,21 @@ hero:
 
 
 features:
-  - title: Developers
+  - title: About
+    details: Learn more about Open Library
+    link: "1_Everyone/"
+  - title: Developers 🧑‍💻
     details: Write some code
     link: "2_Developers/"
-  - title: Everyone
-    details: Learn how to contribute to the project
-    link: "1_Everyone/"
-  - title: Designers
+  - title: Designers 🎨
     details: Make things beautiful
     link: "3_Designers/Design-Pattern-Library"
-  - title: Translators
-    details: Show us your language
+  - title: Translators 🌍
+    details: Add your language
     link: "1_Everyone/Internationalization"
+  - title: Librarians 📚
+    details: Improve our catalogue
+    link: "https://openlibrary.org/librarians"
 ---
-
-These are the docs for contributing to Open Library.
 
 Click on one of the roles above to start your adventure!
