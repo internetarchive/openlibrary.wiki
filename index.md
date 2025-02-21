@@ -9,7 +9,7 @@ hero:
 
 
 features:
-  - title: About
+  - title: Welcome 🏠
     details: Learn more about Open Library
     link: "1_Everyone/"
   - title: Developers 🧑‍💻
