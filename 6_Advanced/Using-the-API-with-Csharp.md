@@ -1,16 +1,15 @@
-``# C# API examples
+# C# (C Sharp) API examples
 
 ## Note: on OpenLibrary people API's
 For API's that reference a specific users data such as those API's that start with people.  Substitute {Profile Display Name} with the authenticated user or public data's profile display name.
 
-https://openlibrary.org/people/{Profile Display Name}/books/want-to-read.json
-https://openlibrary.org/people/{Profile Display Name}/books/currently-reading.json
-https://openlibrary.org/people/{Profile Display Name}/books/already-read.json
+`https://openlibrary.org/people/{Profile Display Name}/books/want-to-read.json`
+`https://openlibrary.org/people/{Profile Display Name}/books/currently-reading.json`
+`https://openlibrary.org/people/{Profile Display Name}/books/already-read.json`
 
 ## Login into OpenLibrary with Access Credentials
 
-```
-
+```csharp
 public async Task<ErrorReturn> Login(string AccessKeyString, string SecretString, string OL_ProfileID)
 {
     _AccessKeyString = AccessKeyString;
@@ -64,6 +63,4 @@ public async Task<ErrorReturn> Login(string AccessKeyString, string SecretString
         return loginReturn;
     }
 }
-
-
 ```

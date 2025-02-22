@@ -1,3 +1,5 @@
+# Sitemap Generation
+
 See original documentation at:
 http://gio.blog.archive.org/2015/02/02/ol-sitemap-generation/
 http://gio.blog.archive.org/2015/02/04/ol-how-to-generate-the-sitemaps/

@@ -1,4 +1,4 @@
-## Open Library Solr/Search Tech Guide
+# Solr/Search Tech Guide
 
 ### Table of Contents
 

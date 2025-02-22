@@ -1,4 +1,4 @@
-# Wikidata
+# Wikidata Integration
 
 @RayBB is in the process of building an integration between Open Library and Wikidata.
 
