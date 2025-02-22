@@ -1,24 +1,23 @@
 # Guide to Identifiers
 
-Best practices were discussed at http://webservices.itcs.umich.edu/mediawiki/oaibp/index.php/IdentifyingTheResource although that site has been frozen since, in mid-2007, the DLF was reabsorbed into the CLIR to form https://www.diglib.org. Not sure where current best practices abide.
+Best practices were discussed at http://webservices.itcs.umich.edu/mediawiki/oaibp/index.php/IdentifyingTheResource although that site has been frozen since. In mid-2007, the DLF was reabsorbed into the CLIR to form https://www.diglib.org. Not sure where current best practices abide.
 
-# Name identifiers
+# Author identifiers
 
-- olid - Open Library author record (e.g. OL1234A, one (or more) records intended to refer to an author)
-- lcauth - Library of Congress authority ID (e.g. https://id.loc.gov/authorities/no2013090983 )
-- viaf id - Virtual International Authority File identifier, records federated from many national name authority files by the OCLC, with one (or more) viaf id per author (c.f. https://viaf.org/)
-- isni - International Standard Name Identifier per ISO27729, one isni per author (c.f. http://www.isni.org/ )
-- orcid - Open Researcher and Contributor ID, one orcid per author identity (occasionally per pseudonym, c.f. https://orcid.org )
-- wdt id - Wikidata item as used for a person or identity (e.g. https://www.wikidata.org/wiki/Q6290611 )
+- OLID - Open Library author record (e.g. OL1234A, one (or more) records intended to refer to an author)
+- LCAuth - Library of Congress authority ID (e.g. https://id.loc.gov/authorities/no2013090983 )
+- VIAF ID - Virtual International Authority File identifier, records federated from many national name authority files by the OCLC, with one (or more) viaf id per author (c.f. https://viaf.org/)
+- ISNI - International Standard Name Identifier per ISO27729, one ISNI per author (c.f. http://www.isni.org/ )
+- ORCID - Open Researcher and Contributor ID, one ORCID per author identity (occasionally per pseudonym, c.f. https://orcid.org )
+- WD ID - Wikidata item as used for a person or identity (e.g. https://www.wikidata.org/wiki/Q6290611 )
 
 # Edition identifiers
-
-- oclcid - OCLC control number (many oclcids may refer to records for one edition: use the smallest number; c.f. https://help.oclc.org/Discovery_and_Reference/WorldCat-org/WorldCat-org_Item_Details_screen/About_the_Item_Details_screen)
-- lccn - Library of Congress Control Number (c.f. https://www.loc.gov/marc/lccn-namespace.html )
-- olid - Open Library ID (e.g. OL123W, OL234M, etc)
-- ocaid - Open Content Alliance ID (i.e. Archive.org item identifier)
-- htid - Hathi Trust ID (c.f. https://www.hathitrust.org/data )
-- googleid - Google Books ID (c.f. https://support.google.com/books/partner/answer/3474239 )
+- OCLCid - OCLC control number (many oclcids may refer to records for one edition: use the smallest number; c.f. https://help.oclc.org/Discovery_and_Reference/WorldCat-org/WorldCat-org_Item_Details_screen/About_the_Item_Details_screen)
+- LCCN - Library of Congress Control Number (c.f. https://www.loc.gov/marc/lccn-namespace.html )
+- OLID - Open Library ID (e.g. OL234M)
+- OCAID - Open Content Alliance ID (i.e. Archive.org item identifier)
+- HTID - Hathi Trust ID (c.f. https://www.hathitrust.org/data )
+- Google ID - Google Books ID (c.f. https://support.google.com/books/partner/answer/3474239 )
 
 # Open Library identifiers on Archive.org
 
@@ -37,7 +36,7 @@ And its metadata lists its `openlibrary_edition` as `OL3561303M`.
 If you use https://openlibrary.org/books/OL3561303M.json it will return the json API data for that book and you can check the values without necessarily even needing the MARC
 
 # OpenLibrary
-
+```json
     covers: [253146],
     ocaid: "jungleauthoritat00sinc",
     key: "/books/OL3561303M",
@@ -47,9 +46,10 @@ If you use https://openlibrary.org/books/OL3561303M.json it will return the json
     },
     lccn: ["2002026536"],
     isbn_10: ["039397779X"],
+```
 
 # Archive.org identifiers
-
+```
     <isbn>9780393977790</isbn>
     <isbn>039397779X</isbn>
     <openlibrary>OL3561303M</openlibrary>
@@ -70,3 +70,4 @@ If you use https://openlibrary.org/books/OL3561303M.json it will return the json
     <oclc-id>845516453</oclc-id>
     <oclc-id>849008372</oclc-id>
     <lccn>2002026536</lccn>
+```
