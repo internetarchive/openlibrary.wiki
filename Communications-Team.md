@@ -1,3 +1,5 @@
+# Communications Team
+
 ## Welcome
 
 The Open Library Communications Team (Comms) is a group of volunteers who share the story of how Open Library is helping improve access to books for readers worldwide.
