@@ -34,6 +34,7 @@ const vitePressSidebarOptions = {
   useFolderTitleFromIndexFile: true, // The title of the index.md will be shown as the folder name
   excludeFilesByFrontmatterFieldName: "exclude", // Files that have the `exclude` frontmatter field will be excluded from sidebar
   useTitleFromFileHeading: true, // The first h1 in each file will be used as the title for the sidebar
+  excludePattern: ["_Sidebar.md"], // Hide files from the sidebar
 };
 
 export default defineConfig(withSidebar(vitePressOptions, vitePressSidebarOptions));
