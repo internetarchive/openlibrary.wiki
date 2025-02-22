@@ -4,6 +4,8 @@ Welcome to the Open Library documentation guide. Whether you're searching for in
 
 ## Contributing to Open Library Documentation
 
+Please make sure to have an appropriate heading at the top each document like `# Documentation Guide`. This is necessary for better search. 
+
 ### Via the Web Interface
 
 1. Visit the [Open Library GitHub Wiki](https://github.com/internetarchive/openlibrary/wiki).
