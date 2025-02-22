@@ -25,22 +25,20 @@ Mangled `©♭` represents `é` (e-acute), there are other variations but e-acut
 
 Looking for counts of mangled e-acute records in OL dumps:
 
-
-    zgrep -c "\\\u00a9\\\u266" ol_dump_authors_2023-08-31.txt.gz
-**Authors:** 1,542
-
-    zgrep -c "\\\u00a9\\\u266" ol_dump_works_2023-08-31.txt.gz
-**Works:** 8,974
-
-    zgrep -c "\\\u00a9\\\u266" ol_dump_editions_2023-08-31.txt.gz
-**Editions:** 11,486
+| Type  | Count | Command |
+|-------|-------|---------|
+| Authors | 1,542 | `zgrep -c "\\\u00a9\\\u266" ol_dump_authors_2023-08-31.txt.gz` |
+| Works  | 8,974 | `zgrep -c "\\\u00a9\\\u266" ol_dump_works_2023-08-31.txt.gz` |
+| Editions | 11,486 | `zgrep -c "\\\u00a9\\\u266" ol_dump_editions_2023-08-31.txt.gz` |
 
 I _think_ the MARC mangling in this way is reversible because the mangling is non-lossy. There _may_ be exceptions. I have a vague recollection that sometimes it is not fully reversible, but that could be another form of MARC mangling, and there are many.
 
 The other issue first reported is of diacritic characters being dropped leaving a space, e.g. https://openlibrary.org/authors/OL4459814A/Heinrich_Schro_der
 `Heinrich Schro der` for Heinrich Schröder.  This example does not have an archive.org scan, and does not appear to have a duplicate work or edition. It's unclear whether the author is duplicated or not since there isn't enough disambiguating info (i.e. dates or ids). 
 
-    zgrep "[0-9]\s2008" ol_dump_authors_2023-08-31.txt.gz | egrep "[a-z] [a-z]" | grep -v "\\\u" | grep "[a-z] [a-z]"
+```bash
+zgrep "[0-9]\s2008" ol_dump_authors_2023-08-31.txt.gz | egrep "[a-z] [a-z]" | grep -v "\\\u" | grep "[a-z] [a-z]"
+```
 
 exclude things like von / de , only search in name fields (bios give false matches)
 
