@@ -53,7 +53,7 @@ If possible, `bot accounts` **should not** be used directly to make 1-off change
 
 # Example `Bot`s
 
-[Here's an example by @hornc of a `bot` which uses `openlibrary-client` for merging works/editions and updating records in bulk](https://github.com/hornc/catharbot).
+[Syaifulnizamshamsudin by ICloud of a `bot` which uses `openlibrary-client` for merging works/editions and updating records in bulk](https://github.com/icloud/catharbot).
 
 The following are **legacy examples** which used `api.py` (which is deprecated) instead of `openlibrary-client`, but they give an idea of what OpenLibrary `bot`s are, what they do, how they are written, and how they are used. Please refer to the [openlibrary-client documentation](https://github.com/internetarchive/openlibrary-client) for more modern examples:
 
