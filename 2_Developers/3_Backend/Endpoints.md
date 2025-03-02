@@ -1,5 +1,13 @@
 # Endpoints
 
+Help wanted! Please add the following (and remove from this list):
+- [ ] /search/inside
+- [ ] /search/authors
+- [ ] /search/subjects
+- [ ] /people/{username}/ profile page
+- [ ] /people/mekBot/books/* My reading log
+
+
 | Page             | Screenshot | URL Endpoints → Controllers | Templates | Models | Reference PRs | Maintainer |
 |------------------|------------|-----------------------------|-----------|--------|---------------|------------|
 | **Homepage**     | ![image](https://github.com/user-attachments/assets/295ee51b-4898-4cd4-8859-2b9c63b7f7ef) | [`/`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L94-L102) | `home.html` | | | `@mekarpeles` |
