@@ -84,3 +84,9 @@ debug:
     name: debug
     value: true
 ```
+
+## How `queryparam` works
+
+Notes for core developers: In infogami's `feature` module, a few types of [`filters`](https://github.com/internetarchive/infogami/blob/1298cb7f78abc7ead15af9e8a2852b36fa98c2a1/infogami/utils/features.py#L89-L94) are defined. One of them is [`filter_queryparam`](https://github.com/internetarchive/infogami/blob/1298cb7f78abc7ead15af9e8a2852b36fa98c2a1/infogami/utils/features.py#L83-L86) which checks that the feature's `value` equals a query param provided with the request.
+
+When the request is processed, the infogami [`loadhook`](https://github.com/internetarchive/infogami/blob/1298cb7f78abc7ead15af9e8a2852b36fa98c2a1/infogami/utils/features.py#L47-L50), runs [`find_enabled_features()`](https://github.com/internetarchive/infogami/blob/1298cb7f78abc7ead15af9e8a2852b36fa98c2a1/infogami/utils/features.py#L43-L44) which invoked the necessary filter(s) via [`call_filter`](https://github.com/internetarchive/infogami/blob/1298cb7f78abc7ead15af9e8a2852b36fa98c2a1/infogami/utils/features.py#L26-L40) that make sure when `features.is_enabled(feature_name)` is called, that the correct answer exists for `feature_name`.
