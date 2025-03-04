@@ -4,6 +4,8 @@
 
 → [**Open Library's 2025 Call For Proposals (CFP)**](https://docs.google.com/document/d/1oHNwPNYmHV5q3puBfv6IQFs-4gTe9XLN2iz2Lgse-1k/edit?tab=t.0#heading=h.mn497pr3rien) 
 
+→ [**Read Google's Applicant Guide**](https://google.github.io/gsocguides/student/)
+
 ---
 
 * **[Welcome](#Welcome)**
