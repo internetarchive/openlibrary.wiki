@@ -143,7 +143,7 @@ git push origin master
 git switch master
 git reset --hard HEAD~[the number of commits you are ahead by]
 git pull --ff-only upstream master
-git push --force-with-lease origin master
+git push -f origin master
 ```
 **Note:** A "hard" `reset` will permanently undo your changes, so make sure you're on the master branch before resetting. It's always safe to hard reset your master branch because it is supposed to be identical to the upstream version. 
 
