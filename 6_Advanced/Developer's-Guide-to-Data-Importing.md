@@ -1,74 +1,151 @@
 # Data Importing
 
-For programmatically bulk importing new books and authors into Open Library.
+Do you have a data set of 10 or even 10,000 books you'd like to import into the Open Library catalog?
 
-## Start here
+This documentation is intended for **developers** writing scripts to programmatically import books and authors into Open Library using the Import APIs.
 
-Watch [this video](https://archive.org/details/openlibrary-tour-2020/ol_imports_comprehensive.mp4) about how Open Library import pipeline works. Staff should see [these import notes](https://docs.google.com/document/d/1KRtKYFEp40rgWlxWR1G3v60YSKIQBXbKQTjTloD0Vbg/edit). You may need a bot account, as described [here](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots).
+> [!TIP]
+> If you are a **librarian** and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](#Import-Manually).
 
-## The Import Pipeline
+> [!TIP]
+> If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](https://github.com/internetarchive/openlibrary/wiki/The-Import-Pipeline) guide.
 
-OpenLibrary.org offers several "Public Import API Endpoints" that can be used to submit book data for import, including one for MARC records, one for raw json book records (/api/import), and for directly importing against existing partner items (like archive.org) by ID (/api/import/ia).
+## Import Options
 
-Outside of these public API endpoints, Open Library also maintains a bulk batch import system for enqueueing json book data in bulk from book sources like betterworldbooks, amazon, and other trusted book providers (like librivox and standardebooks). These bulk batch imports ultimately submit records (in a systematic and rate-limited way) to the "Public Import API Endpoints", e.g. /api/import.
+Many of the following options may require [applying for a `bot` account](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots#applying-for-a-bot-account) on openlibrary.org:
 
-Once a record passes through our bulk batch import process and/or gets submitted to one of our "Public Import API Endpoints" (e.g. /api/import, see [code](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py#L116)), the data is then parsed, augmented, and validated by the "Validator" in importapi/import_edition_builder.py.
-
-Next the formatted, validated book_edition goes through the "Import Processor" called as catalog.add_book.load(book_edition). The function has 3 paths. It tries to find an existing matching edition and its work. The options are (1) no edition/work is found and the edition is created, (2) a matched edition is found no new data is available, (3) a matched record is modified with new available data.
-
-In the case of (1) and (3), a final step is performed called "Perform Import / Update" whose description is in load_data(). Here is a flowchart of what the internal import pipeline looks like for a record that has been submitted to a public API:
-
-### Import Pipeline Flowchart
-
-<img src="https://user-images.githubusercontent.com/978325/216481234-7c185d46-f369-47d9-bb4e-7474897388e0.png" width="75%" height="75%">
-
-## Bulk Import Options
-The following resources are for developers doing bulk book record creation via our APIs. If you are a librarian and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](#Import-Manually).
 1. [Import by ISBN or ASIN](#Import-by-ISBN-or-ASIN)
-2. [Import by MARC](#MARC-Records)
-3. [Import by Archive.org Identifier](#Import-by-OCAID)
-4. [Import by JSON](#Importing-JSON)
-5. [Batch import by JSONL](#Batch-importing-JSONL)
-6. [Import by ONIX Feeds](Processing-ONIX-Feeds) (incomplete)
-7. [Pipeline Internals](#Pipeline-Internals)
+2. [Import by JSON](#Importing-JSON)
+3. [Batch import by JSONL](#Batch-importing-JSONL) 
+4. [Import by Archive.org Identifier](#Import-by-OCAID) (Staff only)
+5. [Import by MARC](#MARC-Records)
+6. _ONIX and OPDS coming soon_
 
-## Production Automatic Import Pipeline
+## Import by ISBN or ASIN
 
-For instructions and context on testing the Cron + ImportBot pipelines, please see notes in [issue #5588](https://github.com/internetarchive/openlibrary/pull/5588) and [this overview video](https://archive.org/details/openlibrary-tour-2020/ol_imports_comprehensive.mp4) (bharat + mek)
+> [!NOTE]
+> As of 2025-03, its possible the Bookworm (i.e. affiliate) Service is not enabled for importing by ISBN. Check with staff if you have questions.
 
-Open Library's production automatic import pipeline consists of two components:
+If you know the ISBN or [ASIN](https://en.wikipedia.org/wiki/Amazon_Standard_Identification_Number) of a book that is missing from Open Library, you may be able to import it "automagically" using the `https://openlibrary.org/isbn/:identifier:` API.
 
-1. A Cron service with a collection of jobs which routinely pulls data from partner source and enqueues them in a database
-2. An ImportBot which polls this unified database of queued import requests and process the imports them into the catalog  
+> [!Note]
+> This API only works for ISBN-10 and thus any ISBN-13 provided must be convertible to an ISBN 10.
 
-**Note**: In the following chart, the [Infogami Container is detailed above in the main import flowchart](https://github.com/internetarchive/openlibrary/wiki/Developer's-Guide-to-Data-Importing#import-pipeline-flowchart) 
-![viz-js com_](https://user-images.githubusercontent.com/978325/130883227-bce286f6-862a-419a-8e7d-6e214bfbe1b7.png)
+### How ISBN Fetching API Works
 
-From `openlibrary_cron-jobs_1` on `ol-home0` enqueue a batch:
+1. First, the Open Library database is searched for the identifier in question, and if a match is found, that matched edition is returned;
+2. If no matching edition is found, the `import_item` table will be checked for `staged` entries that match, an import will be attempted based on that match, and a new edition if any will be returned;
+3. Finally, if no matches have been found yet, Bookworm (the "affiliate-server") will be queried for matches; if a match is found, the associated metadata is `staged` for import at a later date. At this step the server will simply reply that the page, `/isbn/<some isbn>`, does not exist. If `high_priority=true` is passed with the query to `/isbn` (e.g. (`/isbn/1234567890?high_priority=true`), then an import will be attempted and the resulting edition returned, if any.
+
+## Importing JSON
+
+The JSON Import API is the most common and flexible way for sufficiently privileged Open Library accounts to import a book into the Open Library. This is achieved by performing am **authenticated** POST with a JSON payload that matches our [book schema](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json) to the `/api/import` endpoint. Any developer can (and should) first test their import scripts locally by POSTing the same JSON to their local development server at http://localhost:8080/api/import.
+
+> [!TIP]
+> When switching between `development` and `production` to run imports, not only will the URL change from from http://localhost:8080/api/import to https://openlibrary.org/api/import, but also the usernames, passwords, and other keys will need to be updated.
+
+### Using Javascript
+
+> [!TIP]
+> This approach works well if you're planning to write a bookmarklet to write import logic in javascript
+
+If you are **logged-in** to Open Library within your web browser (your JavaScript environment should be successfully setup and will use the session from the cookie in your browser) and a member of staff has **added your account to the API `usergroup`**, you may enter the following example code within your developer console (by pressing `F12` on the keyboard) to attempt an import on `development` or `production`:
+
+```javascript
+var bookdata = {'title': 'Ikigai', 'authors': [{'name': 'Souen, Chiemi'}, {'name': 'Kaneshiro, Flor'}], 'publish_date': '2021', 'source_records': ['amazon:195302114X'], 'number_of_pages': 40, 'publishers': ['Brandylane Publishers, Inc.'], 'isbn_10': ['195302114X'], 'isbn_13': ['9781953021144']}
+
+fetch("https://openlibrary.org/api/import?debug=true", {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(bookdata)
+}).then(response => response.json()) .then(response => console.log(JSON.stringify(response)))
 ```
-cd /openlibrary/scripts
-PYTHONPATH=/openlibrary python /openlibrary/scripts/manage-imports.py --config /olsystem/etc/openlibrary.yml add-new-scans 2021-07-28
+
+#### Python import using `requests`:
+Note: this requires you to have an existing `requests.session` to use. See [API Authentication](#Python-and-requests) details.
+
+This is almost identical to POSTing with `openlibrary-client`, except `session` is not a method on `olclient`.
+
+For more about the schema, see https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json
+```python
+import json
+import_url = "http://localhost:8080/api/import"
+import_data = {
+    "title": "Beyond The Hundredth Meridian: John Wesley Powell And The Second Opening Of The West",
+    "authors": [{"name": "Wallace Stegner"}],
+    "isbn_13": ["9780803291287"],
+    "languages": ["eng"],
+    "publishers": ["University of Nebraska Press"],
+    "publish_date": "1954",
+    "source_records": ["amazon:B0016VINB0"],
+}
+r = session.post(import_url, data=json.dumps(data))
+r.text  # Verify import
 ```
 
-Run import on an ID from `openlibrary_importbot_1` on ol-home0
-```
-cd /openlibrary/scripts
-PYTHONPATH=/openlibrary python
-```
+### Using [openlibrary-client](https://github.com/internetarchive/openlibrary-client):
+
+First, make sure the `olclient` library is **installed** and then **configured** (see [API Authentication](#openlibrary-client)) with your archive.org/openlibrary.org credentials (that have been granted API usergroup access):
 
 ```
-import web
-import infogami
-from openlibrary import config
-config.load_config('/olsystem/etc/openlibrary.yml')
-config.setup_infobase_config('/olsystem/etc/infobase.yml')
-importer = __import__("manage-imports")
-import internetarchive as ia
-item = importer.ImportItem.find_by_identifier('itinerariosporlo0000garc')
-x = importer.ol_import_request(item, servername='https://openlibrary.org', require_marc=False)
+git clone https://github.com/internetarchive/openlibrary-client.git && cd openlibrary-client && pip -q install .
+ol --configure --email youremail@example.com
+```
+
+> [!TIP]
+> Check out this [colab](https://colab.research.google.com/drive/1c33qKZNPhhtsKHhxO6N5dzGy9Nm_GksE#scrollTo=g8rf1Tsw_Iug) for a full example of using the `olclient` to update or import records on Open Library.
+
+This is almost identical to POSTing with `requests`, except here the `session` is a method of `olclient`.
+
+For more about the `schema`, see https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json
+```python
+from olclient.openlibrary import OpenLibrary
+ol = OpenLibrary()
+import json
+import_url = "http://localhost:8080/api/import"
+import_data = {
+    "title": "Beyond The Hundredth Meridian: John Wesley Powell And The Second Opening Of The West",
+    "authors": [{"name": "Wallace Stegner"}],
+    "isbn_13": ["9780803291287"],
+    "languages": ["eng"],
+    "publishers": ["University of Nebraska Press"],
+    "publish_date": "1954",
+    "source_records": ["amazon:B0016VINB0"],
+}
+r = ol.session.post(import_url, data=json.dumps(data))
+r.text  # Verify import
+
+# Now we can fetch the book object and make changes!
+ol_book = ol.Edition.get(isbn="9780803291287")
+```
+
+### Using `curl` (local development example):
+This assumes you have a `cookies.txt` with your session cookie. See [API Authentication](#curl) for details.
+```sh
+❯ curl -X POST http://localhost:8080/api/import \
+    -H "Content-Type: application/json" \
+    -b cookies.txt \
+    -d '{
+    "title": "Super Great Book",
+    "authors": [{"name": "Author McAuthor", "birth_date": "1806", "death_date": "1871"}],
+    "isbn_10": ["1234567890"],
+    "publishers": ["Burgess and Hill"],
+    "source_records": ["amazon:123456790"],
+    "subjects": ["Trees", "Peaches"],
+    "description": "A book with a description",
+    "publish_date": "1829"
+}'
+{"authors": [{"key": "/authors/OL15A", "name": "Author McAuthor", "status": "created"}], "success": true, "edition": {"key": "/books/OL19M", "status": "created"}, "work": {"key": "/works/OL9W", "status": "created"}}
 ```
 
 ## Procedure for Bulk Imports
+
+> [!WARNING]
+> This section needs to be updated to reflect our new `batch-importing` system.
+
 1. Make sure your source data is archived and uploaded to https://archive.org/details/ol_data
 2. Add/register your source to the https://openlibrary.org/dev/docs/data document
 3. [Apply for a `bot` account](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots) with API access
@@ -83,20 +160,7 @@ Here's a list of sourced we've historically imported. Many of the data sets them
 - https://openlibrary.org/dev/docs/data - a list of major sources we've imported
 - https://openlibrary.org/about/help
 
-## Import Code-Paths
-There are multiple paths by which data can be imported into Open Library.
 
-1. Through the website UI and the Open Library Client which both use the endpoint: https://openlibrary.org/books/add 
-   * code: [openlibrary/plugins/upstream/addbook.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/addbook.py) 
-   * tests: [openlibrary/plugins/upstream/tests/test_addbook.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/tests/test_addbook.py) although the current tests only cover the `TestSaveBookHelper` class, which is only used by the edit book pages, not addbook.
-2. Through the [data import API](https://github.com/internetarchive/openlibrary/wiki/Endpoints#importing): https://openlibrary.org/api/import
-    * code: [openlibrary/plugins/importapi/code.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py)
-3. By reference to archive.org items via the [IA import endpoint](https://github.com/internetarchive/openlibrary/wiki/Endpoints#importing): https://openlibrary.org/api/import/ia 
-    * code: [openlibrary/plugins/importapi/code.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py) which calls `openlibrary.catalog.add_book.load()` in [openlibrary/catalog/add_book/\_\_init\_\_.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/catalog/add_book/__init__.py)
- Checking for existing works and editions is performed here in `openlibrary.catalog.add_book.exit_early()`
-    * Add book tests: [openlibrary/catalog/add_book/test_add_book.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/catalog/add_book/test_add_book.py)
-4. Through our privileged ImportBot [scripts/manage_imports.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py)  which POSTs to the IA import API via `Openlibrary.import_ocaid()` from [openlibrary/api.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/api.py) 
-3. Through bulk import API [openlibrary/api.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/api.py) -- this should be considered deprecated
 
 # API Authentication for Imports
 
@@ -108,11 +172,9 @@ The manner of your app's authentication depends:
 
 The API examples below assume you have followed the directions in this section to do whatever steps are necessary for authentication.
 
-## JavaScript
 
-If you're planning on using your browser's developer console or a bookmarklet to write import logic in javascript, authentication can be achieved by manually logging in to the website (e.g. openlibrary.org/account/login on production). This also works with localhost, testing, etc). If you open the developer tools console (by pressing `F12` on the keyboard) then, after logging in to the Open Library website, your JavaScript environment should be successfully setup and will use the session from the cookie in your browser.
+# NEEDS CLEANUP
 
-Once you're browser is authenticated, proceed to the [JavaScript example: importing books from JSON](Developer's-Guide-to-Data-Importing#using-javascript)
 
 ## Python and `requests`
 
@@ -172,14 +234,6 @@ localhost       FALSE   /       FALSE   0       pd
 Once this is done, call `curl` with `-b cookies.txt` to use the cookie.
 
 # Import APIs
-
-## Import by ISBN or ASIN
-
-### Individual ISBNs or ASINs
-If you know the ISBN or [ASIN](https://en.wikipedia.org/wiki/Amazon_Standard_Identification_Number) of a book, you may be able to import it using the `https://openlibrary.org/isbn/:identifier:` API. Note: the ISBN must be convertible to ISBN 10 for this endpoint to work with an ISBN. This API walks through three steps:
-1. First, the Open Library database is searched for the identifier in question, and if a match is found, that matched edition is returned;
-2. If no matching edition is found, the `import_item` table will be checked for `staged` entries that match, an import will be attempted based on that match, and a new edition if any will be returned;
-3. Finally, if no matches have been found yet, BookWorm (the "affiliate-server") will be queried for matches; if a match is found, the associated metadata is `staged` for import at a later date. At this step the server will simply reply that the page, `/isbn/<some isbn>`, does not exist. If `high_priority=true` is passed with the query to `/isbn` (e.g. (`/isbn/1234567890?high_priority=true`), then an import will be attempted and the resulting edition returned, if any.
 
 ### Submitting ISBNs in Bulk (not currently an option)
 
@@ -294,92 +348,7 @@ Assuming you have API write access, you can use ImportBot's [`import_ocaids`](ht
 
 **NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://github.com/internetarchive/openlibrary/wiki/archive.org-%E2%86%94-Open-Library-synchronisation). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
-## Importing JSON
 
-Sufficiently privileged patrons can POST JSON to production at https://openlibrary.org/api/import by following the [relevant schema](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json). All developers can also POST the same JSON to their local development server at http://localhost:8080/api/import.
-
-### Production Versus Development imports
-As mentioned above, one can generally switch between importing to production and development by changing the URL from https://openlibrary.org/api/import to http://localhost:8080/api/import, but watch out for different usernames, passwords, sessions, etc.
-
-### Using Javascript
-
-If you are logged-in within the browser, you may use the following code to attempt an import:
-
-```javascript
-var bookdata = {'title': 'Ikigai', 'authors': [{'name': 'Souen, Chiemi'}, {'name': 'Kaneshiro, Flor'}], 'publish_date': '2021', 'source_records': ['amazon:195302114X'], 'number_of_pages': 40, 'publishers': ['Brandylane Publishers, Inc.'], 'isbn_10': ['195302114X'], 'isbn_13': ['9781953021144']}
-
-fetch("https://openlibrary.org/api/import?debug=true", {
-    method: 'POST',
-    headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(bookdata)
-}).then(response => response.json()) .then(response => console.log(JSON.stringify(response)))
-```
-
-#### Python import using `requests`:
-Note: this requires you to have an existing `requests.session` to use. See [API Authentication](#Python-and-requests) details.
-
-This is almost identical to POSTing with `openlibrary-client`, except `session` is not a method on `olclient`.
-
-For more about the schema, see https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json
-```python
-import json
-import_url = "http://localhost:8080/api/import"
-import_data = {
-    "title": "Beyond The Hundredth Meridian: John Wesley Powell And The Second Opening Of The West",
-    "authors": [{"name": "Wallace Stegner"}],
-    "isbn_13": ["9780803291287"],
-    "languages": ["eng"],
-    "publishers": ["University of Nebraska Press"],
-    "publish_date": "1954",
-    "source_records": ["amazon:B0016VINB0"],
-}
-r = session.post(import_url, data=json.dumps(data))
-r.text  # Verify import
-```
-
-### Using [openlibrary-client](https://github.com/internetarchive/openlibrary-client):
-Note: this assumes you already have an authenticated session with `olclient`. See [API Authentication](#openlibrary-client) for details.
-
-This is almost identical to POSTing with `requests`, except here the `session` is a method of `olclient`.
-
-For more about the schema, see https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json
-```python
-import json
-import_url = "http://localhost:8080/api/import"
-import_data = {
-    "title": "Beyond The Hundredth Meridian: John Wesley Powell And The Second Opening Of The West",
-    "authors": [{"name": "Wallace Stegner"}],
-    "isbn_13": ["9780803291287"],
-    "languages": ["eng"],
-    "publishers": ["University of Nebraska Press"],
-    "publish_date": "1954",
-    "source_records": ["amazon:B0016VINB0"],
-}
-r = ol.session.post(import_url, data=json.dumps(data))
-r.text  # Verify import
-```
-
-### Using `curl` (local development example):
-This assumes you have a `cookies.txt` with your session cookie. See [API Authentication](#curl) for details.
-```sh
-❯ curl -X POST http://localhost:8080/api/import \
-    -H "Content-Type: application/json" \
-    -b cookies.txt \
-    -d '{
-    "title": "Super Great Book",
-    "authors": [{"name": "Author McAuthor", "birth_date": "1806", "death_date": "1871"}],
-    "isbn_10": ["1234567890"],
-    "publishers": ["Burgess and Hill"],
-    "source_records": ["amazon:123456790"],
-    "subjects": ["Trees", "Peaches"],
-    "description": "A book with a description",
-    "publish_date": "1829"
-}'
-{"authors": [{"key": "/authors/OL15A", "name": "Author McAuthor", "status": "created"}], "success": true, "edition": {"key": "/books/OL19M", "status": "created"}, "work": {"key": "/works/OL9W", "status": "created"}}
-```
 
 ## Batch importing JSONL
 Sufficiently privileged patrons can make use of a bulk import endpoint at `/import/batch/new`, which accepts a plain text file of JSONL, with one import per line, e.g.:
