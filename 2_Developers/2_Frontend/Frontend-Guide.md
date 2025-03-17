@@ -61,9 +61,19 @@ If you make changes to any CSS, see [Building CSS and JS](#building-css-and-js) 
 
 We are transitioning towards using [BEM notation](http://getbem.com/) for CSS classes. Please bear this in mind when contributing to our codebase and providing new classes or modifying existing classes. This simplifies our CSS and makes it easier to manage.
 
+Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on working with render-blocking and JS-loaded CSS files.
+
 #### Finding a css file
 
 Use the browser's inspector developer tools to find the CSS class name and then use `git grep` to find the file. Note that for some elements like `cta-btn--available` it may be easier to search for a subpart of the class, like `--available` as many of our css documents have nested styles and define partial rules like `&--available`. 
+
+#### Applying CSS to Templates
+
+Certain templates define a variable called `cssfile` using `putctx()`—[here](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary%20cssfile&type=code) are some examples on Github.
+
+Typically, when we deal with templates on Open Library, we are dealing with content that gets loaded into the body of the site. This body is wrapped by `<head>` and `<footer>` elements defined in `openlibrary/templates/site`. 
+
+The way the system works is, the `cssfile` variable is defined by the body sub-template via `putctx()`, which passes the variable up to the wrapping template, which loads the corresponding CSS file in the `<head>` section.
 
 ### Working with HTML
 
