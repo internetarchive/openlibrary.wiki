@@ -58,6 +58,20 @@ One of the biggest mistakes I see from applicants is inundating staff with frequ
 
 This forces each mentor to understand what may have changed in 50+ applications and why. It also does not tell mentors what type of feedback you want, forcing them to have to understand what each applicant uniquely may need. It's both not scalable or sustainable for staff and it's not effective at getting feedback for applicants. We understand applicants want their effort and edits to be reviewed and dignified by staff and we're very happy to help. The best way to ask for advice or feedback is to leave a concise message letting us know __what__ changed and exactly what __type__ of feedback you need, with links to the right sections. Batch as many of your questions together as you can and put time into communicating clearly. The process by which you [thoughtfully] ask for feedback is also **part** of how we evaluate applicants and whether they will work well with the team and community. You may find this [essay](https://mek.fyi/essays/qs/on-reaching-inaccessible-people) has some good stories and tips for reaching people in successful ways.
 
+* Identify a problem or opportunity staff mutually believes in
+  * Good: "Based on the 2025 roadmap, I have reason to believe XXX is important. I don't want to develop too much of a proposal for an idea that is not needed. The elevator patch is, building ABC that can be used by XYZ and may have ZZZ impact"
+  * Not great: "Can you help me come up with an idea? Is one of these good?"
+  * Worse: "I have submitted an entire proposal for an idea that I didn't check with staff and now I want feedback"
+* Propose and detailed solution that staff mutually endorses
+* Demonstrate that you are capable of programming (usually via links to github projects where you've done something similar), predicting problems (like performance, scale, other risks), and implementing the solutions you've identified
+  * Therefore you might ask... "Is it a problem that XXX? Will the system need to scale to YYY?"
+    * Adding 5 paragraphs to your proposal that predicts every possible problem is not going to help you, it's going to force staff to read a lot of unrelated stuff. So, this may be a good opportunity for a conversation, where a single question to staff may save them from having to read 4 paragraphs. That's thoughtful and a good use of time.
+      * Not Great: 5 paragraphs enumerating possible unlikely challenges and complex solutions
+      * Good: Asking staff if XXX is a problem, and if so, proposing a solution (and offering to write up the solution if it's a good fit)
+* Show that if you have questions about the problem or the solution, that you spend time asking in a thoughtful and productive way:
+  * Good: "The Call For Proposals asks for Flask, but there are some cases where the application may benefit from responding asynchronously to requests. For this reason, would a proposal be considered that proposes FastAPI? Otherwise, if staff understands the limitations, I will happily use Flask
+  * Not Great: "Can you please review my proposal again and tell me if it's ok now"
+
 # Drafting a Proposal
 
 We're not looking for you to have all the answers. We're looking for honesty, integrity, and well reasoned ideas that are achievable to implement and demonstrate that you have these [fellowship qualities](#Fellowship-Qualities)
