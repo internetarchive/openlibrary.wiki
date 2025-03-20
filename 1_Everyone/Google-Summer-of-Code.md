@@ -52,6 +52,12 @@ One issue done well shows us a contributor:
 * takes the time upfront to understand the issue and clarify questions before developing a solution that doesn't achieve the desired outcome
 * respects staff time by trying to make issues easier to review, following instructions, including screenshots, testing their code, maybe even asking chatgpt for feedback on their code before submitting (using tools available to them)
 
+## Asking for Feedback
+**How to not ask for advice:**
+One of the biggest mistakes I see from applicants is inundating staff with frequent questions like, "can you please review my updated proposal".
+
+This forces each mentor to understand what may have changed in 50+ applications and why. It also does not tell mentors what type of feedback you want, forcing them to have to understand what each applicant uniquely may need. It's both not scalable or sustainable for staff and it's not effective at getting feedback for applicants. We understand applicants want their effort and edits to be reviewed and dignified by staff and we're very happy to help. The best way to ask for advice or feedback is to leave a concise message letting us know __what__ changed and exactly what __type__ of feedback you need, with links to the right sections. Batch as many of your questions together as you can and put time into communicating clearly. The process by which you [thoughtfully] ask for feedback is also **part** of how we evaluate applicants and whether they will work well with the team and community. You may find this [essay](https://mek.fyi/essays/qs/on-reaching-inaccessible-people) has some good stories and tips for reaching people in successful ways.
+
 # Drafting a Proposal
 
 We're not looking for you to have all the answers. We're looking for honesty, integrity, and well reasoned ideas that are achievable to implement and demonstrate that you have these [fellowship qualities](#Fellowship-Qualities)
