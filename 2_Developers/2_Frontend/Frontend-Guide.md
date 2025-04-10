@@ -247,7 +247,7 @@ In order for the data-infused partial to be rendered within a template, you’ll
  2. The partial - an html file in the [macros folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/macros)
  3. The partial’s JS - a js file in the [js folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/openlibrary/js) that makes the call to the partials endpoint and receives the data to load into the partial
  4. [index.js](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/js/index.js) - the js file that connects the partial to its JS file
- 5. [code.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/code.py) - the python file where the Partials endpoint lives. The JS file makes a call to this endpoint, passing in the macro or placeholder. The GET function makes a call to the backend, then calls the macro with the returned data, and returns the data-infused macro back to the partial’s JS.
+ 5. [partials.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/partials.py) - the python file where the Partials endpoint lives. The JS file makes a call to this endpoint, passing in the macro or placeholder. The GET function makes a call to the backend, then calls the macro with the returned data, and returns the data-infused macro back to the partial’s JS.
 
 **How to get these files to interact?**
  1. Connect the Template to the Partial (2 methods)
@@ -263,7 +263,7 @@ In order for the data-infused partial to be rendered within a template, you’ll
    
 
 3.  Connect the Partial’s JS to the Partial endpoint
-    - The [Partial’s JS](https://github.com/internetarchive/openlibrary/blob/37db01e97fafaeec1f36951050b06f836442ca71/openlibrary/plugins/openlibrary/js/affiliate-links.js#L54) makes a call to the [Partial endpoint](https://github.com/internetarchive/openlibrary/blob/3cb7cfeb658f6e97b05f23e4e248ac9d0a8db3a8/openlibrary/plugins/openlibrary/code.py#L1045). The call returns the data-infused partial to the partial’s js where it’s added to the template or the placeholder on the template.
+    - The [Partial’s JS](https://github.com/internetarchive/openlibrary/blob/37db01e97fafaeec1f36951050b06f836442ca71/openlibrary/plugins/openlibrary/js/affiliate-links.js#L54) makes a call to the [Partial endpoint](https://github.com/internetarchive/openlibrary/blob/ef6ebcbe537145bf383bf2ff71f087b2056cfae1/openlibrary/plugins/openlibrary/partials.py#L148). The call returns the data-infused partial to the partial’s js where it’s added to the template or the placeholder on the template.
 
 
 
