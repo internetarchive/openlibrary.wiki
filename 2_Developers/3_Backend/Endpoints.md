@@ -132,14 +132,6 @@ An Explorer's Map to the Chasm Which is Open Library -- A mapping of URL routes 
     `openlibrary/views/loanstats.py:    path = "/stats/lending(?:/(libraries|regions|countries|collections|subjects|format)/(.+))?"`
     `openlibrary/views/loanstats.py:    path = "/stats/waitinglists"`
 
-`Themes:`
-    `openlibrary/plugins/theme/code.py:    path = "/theme"`
-    `openlibrary/plugins/theme/code.py:    path = "/theme/files"`
-    `openlibrary/plugins/theme/code.py:    path = "/theme/files/(.+)"`
-    `openlibrary/plugins/theme/code.py:    path = "/theme/modifications"`
-    `openlibrary/plugins/theme/code.py:    path = "/theme/manage"`
-    `openlibrary/plugins/theme/code.py:    path = "/theme/git-merge"`
-
 `Recent Changes:`
     `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges"`
     `openlibrary/plugins/upstream/recentchanges.py:    path = "/recentchanges(/[^/0-9][^/]*)"`
