@@ -1,3 +1,4 @@
+[Please use this new Wiki](https://docs.openlibrary.org).
 Welcome to the Open Library Handbook! Here you will learn **how to**...
 
 * **Get Set Up**  
@@ -52,8 +53,3 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
 * [Librarianship](https://openlibrary.org/librarians)
 * [Communications](https://docs.google.com/document/d/14FS1A0fbgwRWHTl7_AbVixZiUVc2ctN1wUgW6Mwt5jw/edit#heading=h.d4bcs4fzim9e)   
 * [Staff](https://github.com/internetarchive/olsystem/wiki) (internal)  
-
----
-
-**Legacy**  
-[Orphaned Editions Planning](5_Projects_Orphaned-Editions-Planning)  
