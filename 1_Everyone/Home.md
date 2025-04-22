@@ -1,5 +1,5 @@
 > [!TIP]
-> Please try our new **searchable** [documentation portal](https://internetarchive.github.io/openlibrary/)🎉
+> Please try our new **searchable** [documentation portal](https://docs.openlibrary.org/)🎉
 
 # About Open Library
 
