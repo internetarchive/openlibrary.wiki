@@ -7,7 +7,6 @@ const vitePressOptions = {
   description: "A new docs experience for Open Library",
   lang: 'en-US',
   // head: [['link', { rel: 'icon', href: '/favicon.ico' }]], // TODO: add favicon
-  base: process.env.NODE_ENV === "production" ? "/openlibrary/" : "", // We need the "/openlibrary/" because that's where github pages deploys
   ignoreDeadLinks: "localhostLinks", // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
