@@ -2,6 +2,8 @@
 
 The Emergency Response Guide for OpenLibrary.org first-responders.
 
+See also the [Open Library Performance Monitoring Playbook](https://docs.google.com/document/d/1QQuQtEjTP2V5OuoU13tTKTlB2cypq76uP4IdSeTRQjA/edit?tab=t.0#heading=h.23y7dr5j37cr)
+
 # Responding to a Outage
 
 - [ ] 1. Report outage on `#openlibrary` and `#ops` on Slack, follow the [escalation guide](https://docs.google.com/spreadsheets/d/1uu2zQ76TPbx9pP3uSYJ0opldgOHVzlK3Mz35Yk3pUq0/edit?gid=0#gid=0)
@@ -22,6 +24,8 @@ Before continuing, check our [Performance Monitoring Guide](https://docs.google.
 2. Are `ol-mem*` slow to ssh into? We may want to `/etc/init.d/memcached restart` or even [manually restart bare-metal](https://gnt-webmgr.us.archive.org/cluster/cluster1#virtual_machines) if ssh hangs for more than 3 minutes
 3. Does [homepage cache](#Homepage_Errors) look weird?
 ## Spam
+
+Staff, refer also to the [Wayback Team's Playbook](https://docs.google.com/document/d/10vw0S792urNMBYYRrmNGEePF0USzGj2EayWfgj195IU/edit?tab=t.0#heading=h.fh1qzwt9p07w)
 
 1. There is an admin dashboard for blocking certain terms from appearing on Open Library: https://openlibrary.org/admin/spamword
 2. You can also block & revert changes per specific accounts via https://openlibrary.org/admin/people
