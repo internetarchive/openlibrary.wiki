@@ -549,5 +549,21 @@ Check the log at /home/scott/.cache/pre-commit/pre-commit.log
 
 To remove `pre-commit`, run `pre-commit uninstall`.
 
+## Tips on Code Reviews
+
+On github, you can select a range of lines related to your feedback. You can also make a code `suggestion` that can be directly applied by the author by using the `+-` suggest / edit UI:
+
+![Screenshot 2025-05-20 at 6 58 13 AM](https://github.com/user-attachments/assets/f808b162-5c76-4f42-8ca0-db85291cf899)
+
+You can edit the code within the `suggestion` backticks to propose your changes:
+
+![image](https://github.com/user-attachments/assets/52e021b2-d926-4337-8c05-b88ecfd69b57)
+
+Result:
+
+![Screenshot 2025-05-20 at 7 00 14 AM](https://github.com/user-attachments/assets/099d50f1-d5f8-490c-a496-9a1f21bbf71a)
+
+You canhttps://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506
+
 ## References
 - Getting Started flow roughly based on https://gist.github.com/Chaser324/ce0505fbed06b947d962
