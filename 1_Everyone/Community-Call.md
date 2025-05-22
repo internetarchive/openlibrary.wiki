@@ -59,11 +59,11 @@ We hope these norms help create a welcoming and productive environment for every
 
 ## Recording Policy
 
-We generally do not record our Community Calls. However, if we want to record something like a demo, we will give you a heads up beforehand.
+We typically do not record our Community Calls. However, if we plan to record a specific segment, such as a demo, we will notify participants in advance.
 
 ## Accessibility
 
-We use Zoom's automated captions (live transcription) for our community calls. You can read more about it in [Zoom's documentation](https://support.zoom.us/hc/en-us/articles/4403492514829-Viewing-captions-in-a-meeting-or-webinar). If you have any trouble with it, please let us know.
+We provide Zoom's automated captions (live transcription) during our community calls. For more information, please refer to [Zoom's documentation](https://support.zoom.us/hc/en-us/articles/4403492514829-Viewing-captions-in-a-meeting-or-webinar). If you encounter any issues with the captions, please let us know.
 
 ## FAQs
 

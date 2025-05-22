@@ -3,6 +3,7 @@
 It's that time of the year again, everyone: time for [Hacktoberfest](https://hacktoberfest.com/), the annual event for contributing to open source, hosted by DigitalOcean, GitHub, and Twilio! You can participate by making contributions to open-source projects like Open Library and earn exciting rewards.
 
 ## Getting Started with Hacktoberfest
+## Getting Started
 
 Participating in Hacktoberfest is easy. Follow these steps to get started:
 
@@ -16,7 +17,7 @@ To find tasks suitable for Hacktoberfest, look for issues labeled with Hacktober
 - [Open Library](https://github.com/internetarchive/openlibrary/issues?q=is%3Aopen+is%3Aissue+label%3AHacktoberfest)
 - [Open Library Client](https://github.com/internetarchive/openlibrary-client/issues?q=is%3Aopen+is%3Aissue+label%3AHacktoberfest)
 
-## Contributor Guidelines
+## Contribution Guidelines
 
 To get started with contributing to Open Library, please refer to our README.md files:
 

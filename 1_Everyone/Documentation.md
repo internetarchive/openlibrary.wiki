@@ -29,7 +29,7 @@ If you're using advanced features like embedding videos, you'll want to use this
 
 When looking for information within Open Library's documentation, you have several options.
 
-Lets look at some example to search for "solr":
+Let's look at some examples for searching "solr":
 
 | Location | Description |
 | --- | --- |

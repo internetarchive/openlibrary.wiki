@@ -28,7 +28,7 @@ fatal: Could not read from remote repository.
 
 To fix this, first [generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) if you have not already done so, and then [add the SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-#### Modifying a repository wrongly cloned with `https` (or one that is missing the infogami module)
+#### Modifying a repository that was incorrectly cloned using `https` (or is missing the infogami module)
 You can modify an existing openlibrary repository that was inadvertently cloned with `https` by running:
 ```sh
 git remote rm origin
@@ -91,7 +91,7 @@ git switch master
 git pull --ff-only upstream master
 git push origin master
 ```
-**Note:** When running the `pull --ff-only`, you may see the error `fatal: Not possible to fast-forward`. If so, see [Out-of-Sync Branches](#out-of-sync-branches) for more instructions re: getting your branch up to date.
+**Note:** When running `pull --ff-only`, you may encounter the error `fatal: Not possible to fast-forward`. If this occurs, refer to the [Out-of-Sync Branches](#out-of-sync-branches) section for instructions on resolving this issue.
 
 You can then create a new branch for your issue:
 ```sh
@@ -118,7 +118,7 @@ Your master or working branch may get out-of-sync. In general, **do not use VSCO
 
 (Note: You check the status of your branch by running `git status` or going to `github.com/your-username/openlibrary`)
 
-**Master is behind upstream master**
+**Local master is behind upstream master**
 ![OL_Git_UnsyncedMaster](https://github.com/internetarchive/openlibrary/assets/79802377/80fe990e-72be-4eff-beb2-b4ad7f888378)
 
 ```sh
@@ -126,7 +126,7 @@ git switch master
 git pull upstream master
 git push origin master
 ```
-**Master is behind and ahead of upstream master**
+**Local master is both behind and ahead of upstream master**
 ![OL_Git_UnsyncedMaster2](https://github.com/internetarchive/openlibrary/assets/79802377/a28aa6f0-2136-4bad-8564-bea9b893c44d)
 
 ```sh
@@ -139,7 +139,7 @@ git push -f origin master
 
 This means that if you've accidentally committed something to your master branch, you can easily `reset` as many commits as you'd like -- often `git reset --hard HEAD~100` is a good way to get a clean slate -- then just `pull` in the upstream version to remain up to date.
 
-**Working Branch is behind upstream master (it will always be ahead if you've made changes):**
+**Working branch is behind upstream master (it will be ahead if you've made local changes):**
 ![OL_Git_UnsyncedBranch](https://github.com/internetarchive/openlibrary/assets/79802377/2074f643-1bf0-45aa-ab10-cb68e9763e78)
 
 ```sh
