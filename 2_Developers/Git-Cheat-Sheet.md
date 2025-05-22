@@ -1,15 +1,5 @@
 # Git Cheat Sheet
 
-# Table of Contents
-
-- [Forking and Cloning the Open Library Repository](#forking-and-cloning-the-open-library-repository)
-- [Working on Your Branch](#working-on-your-branch)
-- [Making Changes and Creating a Pull Request](#making-changes-and-creating-a-pull-request)
-- [Updating Your Pull Request](#updating-your-pull-request)
-- [Troubleshooting Your Pull Request](#troubleshooting-your-pull-request)
-- [Commit History Manipulation](#commit-history-manipulation)
-- [Pre-commit and the GitHub CI](#pre-commit-and-the-github-ci)
-
 ## Forking and Cloning the Open Library Repository
 
 ### Fork the Open Library repository
