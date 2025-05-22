@@ -1,5 +1,6 @@
 import { defineConfig } from "vitepress";
 import { withSidebar } from "vitepress-sidebar";
+import { pagefindPlugin } from 'vitepress-plugin-pagefind'
 
 // https://vitepress.dev/reference/site-config
 const vitePressOptions = {
@@ -10,7 +11,15 @@ const vitePressOptions = {
   ignoreDeadLinks: "localhostLinks", // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
-  vite: { build: { chunkSizeWarningLimit: 2000 } }, // To avoid warnings in development
+  vite: {
+    build: { chunkSizeWarningLimit: 2000 }, // To avoid warnings in development
+    plugins: [pagefindPlugin()]
+    // Right now we are using the pagefindPlugin for search because the default search
+    // won't index pages that are loaded at build time from external sources (e.g. GitHub)
+    // This is a problem for our docker docs and contributing guide.
+    // Perhaps when v2 of vitepress is out of alpha we can use the default search.
+    // Until then you'll need to use the npm run docs:preview command to preview the docs with search
+},
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [{ text: "Home", link: "/" }],
