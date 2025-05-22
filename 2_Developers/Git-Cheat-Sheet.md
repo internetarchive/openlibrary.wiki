@@ -135,7 +135,7 @@ git reset --hard HEAD~[the number of commits you are ahead by]
 git pull --ff-only upstream master
 git push -f origin master
 ```
-**Note:** A "hard" `reset` will permanently undo your changes, so make sure you're on the master branch before resetting. It's always safe to hard reset your master branch because it is supposed to be identical to the upstream version. 
+**Note:** A "hard" `reset` will permanently undo your changes, so make sure you're on the master branch before resetting. It's always safe to hard reset your master branch because it should be identical to the upstream version.
 
 This means that if you've accidentally committed something to your master branch, you can easily `reset` as many commits as you'd like -- often `git reset --hard HEAD~100` is a good way to get a clean slate -- then just `pull` in the upstream version to remain up to date.
 
@@ -186,7 +186,7 @@ Specifying `-c` creates a new branch, and `switch` switches to it. The typical b
 git add the-file.html
 git commit -m "Fixed the thing"
 ```
-A commit message should answer three primary questions;
+A commit message should answer three primary questions:
 - Why is this change necessary?
 - How does this commit address the issue?
 - What effects does this change have?
@@ -494,7 +494,7 @@ This means that the `pre-commit` bot auto-fixed the problem for you, which is ve
 
 <img width="757" alt="Failing pre-commit check" src="https://github.com/internetarchive/openlibrary/assets/140550988/882f228a-a7dd-4385-81a6-a70895afe7b8">
 
-This means that the problem that the CI identified requires human intervention, which means you'll want to click "Details" to see what exactly tripped up the test, try to fix the problem locally, and push up a new solution with `git push origin HEAD`. If you're not sure what is causing the error or how to fix it, this is a great time to reach out to the issue's lead for guidance on how to proceed.
+This means that the problem the CI identified requires human intervention. You'll want to click "Details" to see what caused the test to fail, try to fix the problem locally, and push up a new solution with `git push origin HEAD`. If you're not sure what is causing the error or how to fix it, this is a great time to reach out to the issue's lead for guidance on how to proceed.
 
 ### Running `pre-commit` Locally (Recommended)
 To test everything the CI server checks (JavaScript, `mypy`, `black`, `ruff`, etc.), and to do so automatically at the time of commit, one can run, in the local environment, outside of Docker, a Python program named `pre-commit`. This will use `git`'s [hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) to run Open Library-specific linting checks when committing code in `git`. Because `pre-commit` integrates with `git`, that means it runs outside of Docker, and needs to be available to `git` in your current environment.
@@ -541,7 +541,7 @@ To remove `pre-commit`, run `pre-commit uninstall`.
 
 ## Tips on Code Reviews
 
-On github, you can select a range of lines related to your feedback. You can also make a code `suggestion` that can be directly applied by the author by using the `+-` suggest / edit UI:
+On GitHub, you can select a range of lines related to your feedback. You can also make a code `suggestion` that can be directly applied by the author using the `+-` suggest/edit UI:
 
 ![Screenshot 2025-05-20 at 6 58 13 AM](https://github.com/user-attachments/assets/f808b162-5c76-4f42-8ca0-db85291cf899)
 
