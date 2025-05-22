@@ -9,13 +9,13 @@ From the root of your local openlibrary project, you can run the JavaScript and 
 
 To run the pytests in one or more files, you can use:
 
-    docker compose run --rm home pytest openlibrary/plugins/importapi/tests/test_import_validator.py
+`docker compose run --rm home pytest openlibrary/plugins/importapi/tests/test_import_validator.py`
 
 General Docker instructions are to be found in the repo at https://github.com/internetarchive/openlibrary/tree/master/docker and repo testing instructions are in the main README: https://github.com/internetarchive/openlibrary/blob/master/Readme.md#running-tests
 
 To run the same tests on the shared development server, `ol-dev0` (requires ssh access), make sure you activate venv:
 
-```
+```sh
 ssh -A ol-dev0
 source /opt/openlibrary/venv/bin/activate 
 cd /opt/openlibrary/openlibrary
