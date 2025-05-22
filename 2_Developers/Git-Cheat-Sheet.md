@@ -38,7 +38,7 @@ git submodule init; git submodule sync; git submodule update
 
 #### Fix line endings, symlinks and git submodules (only for Windows users not using a Linux VM)
 
-Here, the project files need LF line endings because they are used in a Linux Docker container, even if run from Windows. Additionally, symlinks don't clone properly, and this creates issues for the git submodules, among other things.
+The project files need LF line endings because they are used in a Linux Docker container, even if run from Windows. Additionally, symlinks don't clone properly, and this creates issues for the git submodules.
 
 For more on git and line endings, see [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings).
 
@@ -86,7 +86,7 @@ Note that `origin` is `git@`. If it is not, see [Forking and Cloning the Open Li
 Because new commits are frequently merged into the Open Library repository, it's important to make sure that the branch you're working on is up to date with the upstream `master` version.
 
 Before creating a new branch and **each time** you start work on an existing branch, you should run the following commands to make sure your master branch is up to date:
-```
+```sh
 git switch master
 git pull --ff-only upstream master
 git push origin master
@@ -94,18 +94,18 @@ git push origin master
 **Note:** When running the `pull --ff-only`, you may see the error `fatal: Not possible to fast-forward`. If so, see [Out-of-Sync Branches](#out-of-sync-branches) for more instructions re: getting your branch up to date.
 
 You can then create a new branch for your issue:
-```
+```sh
 git switch -c 1234/fix/fix-the-thing
 ```
 
 Or, if you are returning to work on a previously created branch, rebase* with master:
-```
+```sh
 git switch existing-branch-name
 git rebase master
 ```
 \***Note:** Rebasing is the equivalent of "lifting" all the commits in your branch, and placing them on top of the latest master. It effectively changes the *base* of your branch/commits. If you encounter any errors in the rebase process, see the [troubleshooting guide](#troubleshooting-your-pull-request).
 
-You can then confirm that everything is up to date by running `git status` and/or visiting your remote master branch at `github.com/your-username/openlibrary`, where you should see the following:
+You can confirm everything is up to date by running `git status` and/or visiting your remote master branch at `github.com/your-username/openlibrary`, where you should see the following:
 <img width="777" alt="OL_Git_UpdatedMaster" src="https://github.com/internetarchive/openlibrary/assets/79802377/1c47c7dd-d56e-4098-8924-8689bd91b8a1">
 
 If everything looks good, you can continue following the steps in [Making Changes and Creating a Pull Request](#making-changes-and-creating-a-pull-request) to commit, test and submit your changes.
@@ -121,7 +121,7 @@ Your master or working branch may get out-of-sync. In general, **do not use VSCO
 **Master is behind upstream master**
 ![OL_Git_UnsyncedMaster](https://github.com/internetarchive/openlibrary/assets/79802377/80fe990e-72be-4eff-beb2-b4ad7f888378)
 
-```
+```sh
 git switch master
 git pull upstream master
 git push origin master
@@ -129,7 +129,7 @@ git push origin master
 **Master is behind and ahead of upstream master**
 ![OL_Git_UnsyncedMaster2](https://github.com/internetarchive/openlibrary/assets/79802377/a28aa6f0-2136-4bad-8564-bea9b893c44d)
 
-```
+```sh
 git switch master
 git reset --hard HEAD~[the number of commits you are ahead by]
 git pull --ff-only upstream master
@@ -142,7 +142,7 @@ This means that if you've accidentally committed something to your master branch
 **Working Branch is behind upstream master (it will always be ahead if you've made changes):**
 ![OL_Git_UnsyncedBranch](https://github.com/internetarchive/openlibrary/assets/79802377/2074f643-1bf0-45aa-ab10-cb68e9763e78)
 
-```
+```sh
 git switch master
 git pull --ff-only upstream master
 git push origin master
@@ -156,7 +156,7 @@ When you're done working and try to push your branch with `git push origin HEAD`
 <img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/8eaa623b-eff9-4d81-8099-e40bfea732de">
 
 This usually means that, as a result of the rebase, you'll need to force push* your updates:
-```
+```sh
 git push -f origin HEAD
 ```
 
@@ -176,7 +176,7 @@ git push origin master
 For troubleshooting or to learn more, see [working on your branch](#working-on-your-branch).
 
 **2. [Create a new branch for the feature or issue you plan to work on](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#development-practices) and switch to it:**
-```
+```sh
 git switch -c 1234/fix/fix-the-thing
 ```
 Specifying `-c` creates a new branch, and `switch` switches to it. The typical branch name format is `[issue number]/[fix/feature/hotfix]/[short-issue-description]`
@@ -200,7 +200,7 @@ When you submit your pull request, the [GitHub CI server](#pre-commit-and-the-gi
 If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](#running-pre-commit-locally-recommended), or run a [one-off formatting check](https://github.com/internetarchive/openlibrary/wiki/Testing#linting). 
 
 **5. Push the branch:**
-```
+```sh
 git push origin HEAD
 ```
 **Note:** `HEAD` refers to your current branch, so make sure you're on the right branch.
@@ -221,13 +221,13 @@ If everything looks right, you can write out an explanation of your changes usin
 Pull requests often receive feedback; to make [requested changes](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-pull-requests) to your existing pull request:
 
 **1. Make sure your branch is up to date with master:** 
-```
+```sh
 git switch master
 git pull --ff-only upstream master
 git push origin master
 ```
 **2. Switch to your branch:**
-```
+```sh
 git switch your-branch-name
 git rebase master
 ```
@@ -236,7 +236,7 @@ For more on rebasing, see [Working on Your Branch](#working-on-your-branch).
 **3. Make your changes and commit (same as step 3 above)**
 
 **4. Push your changes up:**
-```
+```sh
 git push origin HEAD
 ```
 **Note:** When trying to push you may see a warning like the following:
@@ -244,7 +244,7 @@ git push origin HEAD
 <img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/4f546ed0-02ed-4f34-8b98-91361e660768">
 
 This usually means you need to _force-push_ your changes as a result of the rebase:
-```
+```sh
 git push -f origin HEAD
 ```
 To learn more, see [Working on Your Branch](#working-on-your-branch).
@@ -276,7 +276,7 @@ hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
 There is a fairly simple way to resolve a conflict like this in VSCode's editor, **but** you first want to make 100% sure that you're dealing with an actual [merge conflict](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts), as this error can sometimes happen as a result of accidental commits on one of your branches or another out-of-date branch issue. 
 
 If this is the case, using the merge conflict resolution tools in VSCode or GitHub will only create more problems, so before starting a manual resolution, you'll want to run:
-```
+```sh
 git rebase --abort
 ```
 And then check in with your issue's lead to determine what steps to follow and/ or double-check to ensure you're dealing with an actual merge conflict by:
@@ -291,7 +291,7 @@ If you've tried each of the above steps, and you're still getting the merge conf
 Sometimes if you have a look at the outgoing changes in the VSCode Source Control tab or the "Commits" in your submitted PR, you'll notice that there are other changes included along with yours that either a) you made but didn't intend to include in this PR, or b) were made by other people.
 
 The most common reason this would happen is that you pulled in the upstream changes but forgot to push to your remote branch as well. So before proceeding, you'll want to confirm that you've pushed everything up:
-```
+```sh
 git switch master
 git pull --ff-only upstream master
 git push origin master
@@ -302,7 +302,7 @@ git push -f origin HEAD
 If you can see that the extra commits are now gone, you're good to go. If not, this means that you'll need to manually remove the unneeded commits from your branch, like so:
 
 1. Switch to the correct branch and run the following command. If using VSCode, it's recommended that you do this in the [built-in terminal](https://code.visualstudio.com/docs/terminal/basics) to ensure that the next few steps also happen in VSCode. 
-```
+```sh
 git rebase -i master
 ```
 This will open a text editor that you can use to select which commits you actually want included in your PR, i.e.:
@@ -314,7 +314,7 @@ pick 76b9883 [Your commit message]
 # Rebase ef7d551..23961be onto ef7d551 (7 commands)
 ```
 To remove an unwanted commit, simply switch the text from `pick` to `drop` in the text editor and close the window. Once this is done, you can double-check that the unwanted commits are now gone, and force-push your changes:
-```
+```sh
 git push -f origin HEAD
 ```
 **Note:** If the text editor opens in something other than VSCode and you're unsure how to close it, and/or you'd like to try some more advanced commit manipulation methods, see [Commit History Manipulation](#commit-history-manipulation) to learn more.
@@ -326,7 +326,7 @@ If you look at the commit history ("Commits" tab on GitHub) and can confirm that
 
 But if you can see that the unrelated changes are actually included in commits you do want to keep, you can do the following:
 1. Ensure your master branch is up to date:
-```
+```sh
 git switch master
 git pull --ff-only upstream master
 git push origin master
@@ -334,7 +334,7 @@ git switch your-branch
 ``` 
 
 2. "Soft" reset as many commits as you need, i.e.:
-```
+```sh
 git reset --soft HEAD~[number of commits to undo]
 ```
 This will effectively undo your commit (or commits) and return the changes to staging. You can then undo any changes you don't want included, i.e.:
@@ -345,7 +345,7 @@ In the VSCode Source Control tab:
 - Hit the reverse symbol to undo the changes
 
 Or, in the terminal:
-```
+```sh
 # Remove unwanted file from staging -- or use a . instead of filename to unstage all
 git restore --staged path/to/your/file
 
@@ -354,7 +354,7 @@ git checkout -- path/to/your/file
 ```
 You can then re-commit your desired changes, and push your changes back up:
 
-```
+```sh
 # Add any files you want to commit back to staging if needed
 git add file-to-include
 git commit -m "Your original commit message"
@@ -397,11 +397,11 @@ You can then safely try pulling again to keep everything up to date.
 A [merge conflict](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts) happens when your changes conflict with other changes that have just been added to the repository.
 
 For instance if you changed:
-```
+```html
 <div>Hello world!</div>
 ```
 to
-```
+```html
 <p>Hello world!</p>
 ```
 
@@ -426,7 +426,7 @@ Conflicting changes will be highlighted, and you'll have three main options:
 - You'll see your resulting change ready to go in the source control tab, with your previous commit message already filled in, and you can just hit "Continue" to re-commit and finish up 
 
 Once you're done rebasing, you'll want to force-push your changes up using:
-```
+```sh
 git push -f origin HEAD
 ```
 And then congratulate yourself on making it through a merge conflict resolution!
@@ -553,7 +553,7 @@ Result:
 
 ![Screenshot 2025-05-20 at 7 00 14 AM](https://github.com/user-attachments/assets/099d50f1-d5f8-490c-a496-9a1f21bbf71a)
 
-You canhttps://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506
+You can https://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506
 
 ## References
 - Getting Started flow roughly based on https://gist.github.com/Chaser324/ce0505fbed06b947d962
