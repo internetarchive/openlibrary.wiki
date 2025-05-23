@@ -1,6 +1,6 @@
 # Deployment Scratchpad
 
-## [Deployment Guide](https://github.com/internetarchive/openlibrary/wiki/Deployment-Guide#deploying-openlibrary)
+## Deployment Guide
 
 ### A note on `docker-compose` and `docker compose`
 
@@ -388,8 +388,6 @@ Old-style install on `ol-home` -- `ssh -A ol-home /olsystem/bin/deploy-code open
 When `start_production_deploy.sh` is run on `ol-home0` it should achieve steps 1. thru 4. above.
 ```sh
 #!/bin/bash
-
-# https://github.com/internetarchive/openlibrary/wiki/Deployment-Scratchpad
 
 # This script must be run on ol-home0 to start a new deployment.
 

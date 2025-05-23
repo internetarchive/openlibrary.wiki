@@ -8,7 +8,7 @@ This documentation is intended for **developers** writing scripts to programmati
 > If you are a **librarian** and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](#Import-Manually).
 
 > [!TIP]
-> If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](https://github.com/internetarchive/openlibrary/wiki/The-Import-Pipeline) guide.
+> If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](https://docs.openlibrary.org/The-Import-Pipeline.html) docs.
 
 ## Import Options
 
@@ -346,7 +346,7 @@ Importing [whitenightsother00dostiala](https://archive.org/details/whitenightsot
 ### Bulk Import by OCAID
 Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by ocaid.
 
-**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://github.com/internetarchive/openlibrary/wiki/archive.org-%E2%86%94-Open-Library-synchronisation). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
+**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://docs.openlibrary.org/6_Advanced/archive.org-↔-Open-Library-synchronisation.html). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
 
 
@@ -464,7 +464,6 @@ _.. notes written, pending .._
 * Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
 * https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html
 * https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#importing
-* https://github.com/internetarchive/openlibrary/wiki/Data-Source-Overview
 * https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot
 ### Historical -- we likely want to resume the intent of these efforts:
 * https://openlibrary.org/dev/docs/data
