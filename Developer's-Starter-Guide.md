@@ -4,12 +4,12 @@
 The intended audience of this guide are **first time contributors** who are trying to understand the Open Library codebase.
 
 ## Prerequisites
-Before starting this guide, it is recommended that you have:
+Before starting this guide, it is recommended that you:
 
-1. [cloned](https://github.com/internetarchive/openlibrary.git) or [forked](https://github.com/internetarchive/openlibrary/fork) and pulled an up-to-date version of the Open Library repository
-2. successfully launched your local environment using the [docker guide](https://github.com/internetarchive/openlibrary/tree/master/docker#readme)
-3. completed the [git cheat sheet](https://github.com/internetarchive/openlibrary/wiki/Git-Cheat-Sheet) tutorial
-4. found a [good first issue](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee) to work on
+1. [Clone](https://github.com/internetarchive/openlibrary.git) or [fork](https://github.com/internetarchive/openlibrary/fork) and pull an up-to-date version of the Open Library repository
+2. Successfully launch your local environment using the [docker guide](https://github.com/internetarchive/openlibrary/tree/master/docker#readme)
+3. Complete the [git cheat sheet](https://github.com/internetarchive/openlibrary/wiki/Git-Cheat-Sheet) tutorial
+4. Find a [good first issue](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee) to work on
 
 Now you're ready to understand how the code is structured within Open Library.
 
