@@ -11,7 +11,7 @@ New to Open Library development? Start here:
 *   **Find Your First Task:**
     *   [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 *   **Version Control & Workflow:**
-    *   [Use Git to work on an issue (Git Cheat Sheet)](Git-Cheat-Sheet)
+    *   [Use Git to work on an issue (Git Cheat Sheet)](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html)
     *   [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 *   **Code Quality:**
     *   [Test your code](misc/Testing)
