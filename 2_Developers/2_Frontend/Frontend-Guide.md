@@ -224,7 +224,7 @@ Are you trying to find an existing Router within our `plugins/`? You can try to 
 
 ## The Lifecycle of a Network Request 
 
-[The lifecycle of an Open Library network request](https://github.com/internetarchive/openlibrary/wiki/The-Lifecycle-of-a-Network-Request).
+[The lifecycle of an Open Library network request](https://docs.openlibrary.org/2_Developers/misc/The-Lifecycle-of-a-Network-Request.html).
 
 ## Adding a new Router
 

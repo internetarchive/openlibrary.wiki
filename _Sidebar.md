@@ -9,7 +9,7 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
   * [Submit a good Pull Request](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-pull-requests)
 * **Understand the Codebase**  
   * [Identify **which file(s)** power each URL Endpoint](Endpoints)
-  * [Trace **step-by-step** the Lifecycle of a Network Request](https://github.com/internetarchive/openlibrary/wiki/The-Lifecycle-of-a-Network-Request) through the application
+  * [Trace **step-by-step** the Lifecycle of a Network Request](https://docs.openlibrary.org/2_Developers/misc/The-Lifecycle-of-a-Network-Request.html) through the application
   * [Add a new Endpoint](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
 * **Contribute to the Front-end**  
   * [Work with HTML Templates](Frontend-Guide#working-with-html)
