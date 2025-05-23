@@ -49,7 +49,7 @@ Information for server-side development:
     *   [Understand our Database Model (DDL)](/2_Developers/3_Backend/Understanding-The-Data-Model.md)
     *   [Work with the Solr search engine](/6_Advanced/Solr.md)
     *   [Work on the Import Pipeline](/6_Advanced/Developer's-Guide-to-Data-Importing.md)
-    *   [Write Librarian Bots](/2_Developers/3_Backend/Writing-Bots.md)
+    *   [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html)
 *   **APIs & Architecture:**
     *   [Use or Write APIs](https://openlibrary.org/developers/api)
     *   [Diagram the Production Architecture](/6_Advanced/Production-Service-Architecture.md)

@@ -12,7 +12,7 @@ This documentation is intended for **developers** writing scripts to programmati
 
 ## Import Options
 
-Many of the following options may require [applying for a `bot` account](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots#applying-for-a-bot-account) on openlibrary.org:
+Many of the following options may require [applying for a `bot` account](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html#applying-for-a-bot-account) on openlibrary.org:
 
 1. [Import by ISBN or ASIN](#Import-by-ISBN-or-ASIN)
 2. [Import by JSON](#Importing-JSON)
@@ -148,9 +148,9 @@ This assumes you have a `cookies.txt` with your session cookie. See [API Authent
 
 1. Make sure your source data is archived and uploaded to https://archive.org/details/ol_data
 2. Add/register your source to the https://openlibrary.org/dev/docs/data document
-3. [Apply for a `bot` account](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots) with API access
+3. [Apply for a `bot` account](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html) with API access
 4. Create a new bot script for https://github.com/internetarchive/openlibrary-bots (each bot gets its own directory and contains a README so others in the future can see exactly how your data was imported)
-4. Follow the [Bots Getting Started instructions](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots#getting-started-rules) before running your bot.
+4. Follow the [Bots Getting Started instructions](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html#getting-started-rules) before running your bot.
 
 ## Historical Reference
 
