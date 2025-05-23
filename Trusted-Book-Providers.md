@@ -11,7 +11,7 @@ We are still trying to standardize a process for proposing a Trusted Book Provid
 
 ## How do I write an Importer for a Trusted Book Provider?
 
-[Work on the Import Pipeline](https://github.com/internetarchive/openlibrary/wiki/Developer's-Guide-to-Data-Importing) and [Write Librarian Bots](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots)
+[Work on the Import Pipeline](https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html) and [Write Librarian Bots](https://github.com/internetarchive/openlibrary/wiki/Writing-Bots)
 
 
 ## How do I register a new Trusted Book Provider?

@@ -462,7 +462,7 @@ _.. notes written, pending .._
   * https://github.com/internetarchive/openlibrary/issues/1163
 ## Related resources
 * Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
-* https://github.com/internetarchive/openlibrary/wiki/Developer's-Guide-to-Data-Importing
+* https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html
 * https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#importing
 * https://github.com/internetarchive/openlibrary/wiki/Data-Source-Overview
 * https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot
