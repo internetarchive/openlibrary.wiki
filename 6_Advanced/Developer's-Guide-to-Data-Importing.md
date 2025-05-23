@@ -391,7 +391,7 @@ type:
     key: /type/local_id
 urn_prefix: foo
 ```
-- save, and you should be ready to start importing MARCs using the following instructions: https://github.com/internetarchive/openlibrary/wiki/Endpoints#import-by-archiveorg-reference
+- save, and you should be ready to start importing MARCs using the following instructions: https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#import-by-archiveorg-reference
 
 ## Goals
 Here is a list of generally expressed goals for importing:
@@ -463,7 +463,7 @@ _.. notes written, pending .._
 ## Related resources
 * Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
 * https://github.com/internetarchive/openlibrary/wiki/Developer's-Guide-to-Data-Importing
-* https://github.com/internetarchive/openlibrary/wiki/Endpoints#importing
+* https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#importing
 * https://github.com/internetarchive/openlibrary/wiki/Data-Source-Overview
 * https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot
 ### Historical -- we likely want to resume the intent of these efforts:

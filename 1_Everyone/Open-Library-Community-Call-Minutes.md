@@ -484,7 +484,7 @@ Tuesday, 10:30am PDT
 - Detected bad Author merges
 - Recaptcha2; wants to allow people to more easily edit
 
-1) [Endpoints](https://github.com/internetarchive/openlibrary/wiki/Endpoints) - contributing to document obscure endpoints (seeing which new APIs we need to build)
+1) [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) - contributing to document obscure endpoints (seeing which new APIs we need to build)
 2) Administrative Document - documenting processes & practices for merging works, etc.
 3) Updating openlibrary-client
 4) Cross-Linking Authors & Works (VIAF, Wikidata, OL) w/ David
