@@ -43,5 +43,5 @@ As it evolves, our [5-10yr vision will be documented here](https://docs.google.c
 Our contributing guide offers many project management tips for those wishing to learn more about effectively contributing to the Open Library project:
 
 * [Contributing](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-issues)
-* [Using Github Issues](https://github.com/internetarchive/openlibrary/wiki/Interacting-with-GitHub-Issues)
-* [Managed Github Labels](https://github.com/internetarchive/openlibrary/wiki/Using-Managed-Labels-to-Track-Issues)
+* Using Github Issues
+* Managed Github Labels

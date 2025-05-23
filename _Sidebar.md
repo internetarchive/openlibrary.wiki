@@ -18,21 +18,21 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
   * [Work with and build JS & CSS](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#css-js-and-html)
   * [Refer to our Design Pattern Library](Design-Pattern-Library) and [Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
 * **Contribute to the Back-end**  
-  * [Understand our Database Model (DDL)](https://github.com/internetarchive/openlibrary/wiki/Understanding-The-Data-Model)
-  * [Work with Solr search engine](https://github.com/internetarchive/openlibrary/wiki/Solr) 
+  * [Understand our Database Model (DDL)](https://docs.openlibrary.org/2_Developers/3_Backend/Understanding-The-Data-Model.html)
+  * [Work with Solr search engine](https://docs.openlibrary.org/6_Advanced/Solr.html) 
   * [Work on the Import Pipeline](Developer's-Guide-to-Data-Importing) and [Write Librarian Bots](Writing-Bots)  
   * [Use or Write APIs](https://openlibrary.org/developers/api)
   * [Diagram the Production Architecture](Production-Service-Architecture)  
   * [Understand Infogami](https://openlibrary.org/dev/docs/infogami) and the [Tech Stack](https://openlibrary.org/about/tech)
 * **Manage your developer environment**  
-  * [Import production data into your local environment](https://github.com/internetarchive/openlibrary/wiki/Loading-Production-Book-Data) 
-  * [Login as admin in your local environment](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#logging-in-as-admin) or [Create new users](https://github.com/internetarchive/openlibrary/wiki/Creating-and-Logging-in-as-a-new-user-on-your-local-client#creating-and-logging-into-new-users)
+  * [Import production data into your local environment](https://docs.openlibrary.org/2_Developers/misc/Loading-Production-Book-Data.html) 
+  * [Create new users](https://docs.openlibrary.org/6_Advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.html#creating-and-logging-into-new-users)
 * **Lookup Common [Recipes](Coding-Recipes)**  
-  * [Use cache](Using-Cache), [cookies](#setting--unsetting-a-cookie-on-login-or-registration), [fetching from db](https://github.com/internetarchive/openlibrary/wiki/Coding-Recipes#fetching-things-in-bulk) 
+  * [Use cache](Using-Cache), [cookies](#setting--unsetting-a-cookie-on-login-or-registration), [fetching from db](https://docs.openlibrary.org/Coding-Recipes.html#fetching-things-in-bulk) 
 * **Participate in the Community**  
   * [Request for a slack invite](https://openlibrary.org/volunteer)
   * [Attend Weekly Community Calls, Tues @ 9a PT](https://docs.openlibrary.org/1_Everyone/Community-Call.html) 
-  * [Volunteer for a Fellowship](https://github.com/internetarchive/openlibrary/wiki#fellowships)
+  * [Volunteer for a Fellowship](https://docs.openlibrary.org/1_Everyone/Home.html#fellowships)
   * [Apply for GSoC](Google-Summer-of-Code)
 
 **Developer Guides**  
