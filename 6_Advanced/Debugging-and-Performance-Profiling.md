@@ -3,14 +3,14 @@
 Are you seeing an error on an Open Library page?
 
 The **first** thing you should do is check the applications streaming error logs:
-```
+```sh
 docker compose logs --tail=10 -f web
 ```
 
 Next, you can add `?debug=true` to the problematic url in order to reveal the stack trace or profile data.
 
 This trick is especially useful when you see a nebulous error like:
-```
+```text
 "Sorry. There seems to be a problem with what you were just looking at. We've noted the error 2019-02-05/193353339339 and will look into it as soon as possible. Head for home?"
 ```
 

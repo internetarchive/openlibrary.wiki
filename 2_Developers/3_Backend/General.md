@@ -91,7 +91,7 @@ to **DELETE** a memcached entry:
 
 - To connect to the db run:
 
-```bash
+```sh
 su postgres
 psql openlibrary
 ```
@@ -119,23 +119,22 @@ id       |      key      | type | latest_revision |          created           |
 58       | /type/author  |    1 |              11 | 2008-03-19 16:44:24.216334 | 2009-06-29 12:35:31.346997
 
 - to count the **authors**:
-```
+```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='58';
 ```
 
 - to count the **works**:
-```
+```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='17872418';
 ```
 
 - to count the **editions**:
-
-```
+```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='52';
 ```
 
 - to count the **users**:
-```
+```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='22';
 ```
 
@@ -150,7 +149,7 @@ Occasionally, new tables get added to the Open Library database and some existin
 
 To migrate an existing dev instance:
 
-```
+```sh
 $ python setup.py shell
 $ python scripts/migrate_db.py
 ```
@@ -184,6 +183,6 @@ This will look at the current database schema, identify its version, and upgrade
 
 ### Caching
 The home page is cached by default. To clear the cache of any page in cache run the following command:
-```
+```sh
 docker compose restart memcached
 ```

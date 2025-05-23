@@ -29,7 +29,7 @@ This is important as it keeps the experience smooth.
 ### No duplication.
 
 A component should have a single source of truth. 
-```
+```py
 class UI:
   def goodform( btnLabel ):
      return '<div class="form">%s</div>'%self::btn(btnLabel)
@@ -46,7 +46,7 @@ class UI:
 
 When considering the DOM tree, a component should not be able to access any parent elements. Likewise another component cannot make modifications to it.  This means a component cannot bind events to document.body for example. This is important as it avoids unexpected conflicting behaviours, for example consider the following example where a list widget registers an event to close itself, but a SearchBar stops propagation preventing that event from ever occurring:
 
-```
+```js
 function SearchBar() { $( 'body' ).on( 'click', (ev) => ev.stopPropagation() ); }
 function ListWidget() { $( 'html' ).on( 'click', (ev) => { this.closeListWidget(); } ); }
 new SearchBar();
@@ -57,7 +57,7 @@ new ListWidget();
 
 We will probably want to use something like Redux to manage application state, but while we refactor and in the absence of such as library we should at least ensure that components keep their own state. This means that other components should not be changing.
 
-```
+```js
 function SearchBar() { this.state = { foo: 1 }; }
 const sb = new SearchBar();
 // bad!
@@ -77,7 +77,7 @@ It also means the widget can be used in other contexts. For example we might wan
 
 We may want to consider the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern) as part of this.
 
-```
+```js
 function SearchBar( node ) {
   node.querySelectorAll( '.buttons' ).addEventListener( 'click', onButtonClick );
 }

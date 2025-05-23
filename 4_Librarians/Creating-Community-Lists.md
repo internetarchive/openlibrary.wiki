@@ -31,7 +31,7 @@ https://openlibrary.org/admin/people/booklists
 
 This url will be added into line 1 of the code below:
 
-```
+```js
 await fetch("https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json", {
     "credentials": "include",
     "body": JSON.stringify({add: [
@@ -46,7 +46,7 @@ Replace the `// IDs here` with a list of IDs of the form `{key: '/works/OL200080
 
 6. A complete example should look like:
 
-```
+```js
 await fetch("https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json", {
     "credentials": "include",
     "body": JSON.stringify({add: [

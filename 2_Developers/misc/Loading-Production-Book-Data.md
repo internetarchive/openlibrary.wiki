@@ -10,7 +10,7 @@ Further, Compose V1 will [no longer be supported by the end of June 2023](https:
 
 To see an updated document, please review [Docker Instructions](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md)	
 
-```bash	
+```sh	
 docker compose exec -e PYTHONPATH=. web bash  # Connect to the docker image
 # Copy an author (JUST the author; no works)	
 ./scripts/copydocs.py /authors/OL1385865A	
@@ -46,7 +46,7 @@ docker compose exec -e PYTHONPATH=. web bash  # Connect to the docker image
 
 Copydocs also supports queries:
 
-```
+```sh
 ./scripts/copydocs.py --search 'author_key:OL18053A' --search-limit 100
 ```
 

@@ -8,7 +8,7 @@ However, all is not lost! By delving into the python shell within your web conta
 First, we have to execute the Python REPL within the `web` container in Docker; one way to accomplish this is `docker compose exec web python`.
 
 From here, we have to load up Infogami, and get it started. 
-```
+```py
 import web
 import infogami
 from openlibrary.config import load_config
@@ -22,7 +22,7 @@ from infogami.infobase import server
 These commands get the necessary portions of infogami and the open library running.  (Tip: While ctrl + V does not function to paste sections of code into the python command-line, right clicking will paste whatever's stored in your clipboard. If you're on Mac, or otherwise don't have right functionality, you might have to manually enter the code. Shift+Insert will also paste on some configurations.)
 
 To test that this is working as intended, type `web.ctx.site` into the REPL. If it doesn't show up, something has gone wrong. 
-```
+```py
 >>> web.ctx.site
 <infogami.infobase.client.Site object at 0x7506c00c84d0>
 ```
@@ -31,7 +31,7 @@ To test that this is working as intended, type `web.ctx.site` into the REPL. If 
 
 Next, we run the account creation process through the connection in `web.ctx.site`. (If you want to look further into what's being done, the relevant class is located in `Infogami.infobase.client.py`.)
 
-```
+```py
 >>> web.ctx.site.register('test_username', 'test_displayname', 'test@example.com', 'test_password')
 0.0 (5): SELECT * FROM store WHERE key='account/test_username'
 0.03 (2): 200 POST /openlibrary.org/account/register {'username': 'test_username', 'displayname': 'test_displayname', 'email': 'test@example.com', 'password': 'test_password'}
@@ -42,7 +42,7 @@ Keep in mind the email that you use here; it'll be necessary for logging in.
 
 Next, we have to initialize the site on the server's end, to be able to properly activate the account.
  
-```
+```py
 site = server.get_site('openlibrary.org')
 site.account_manager.activate(<username>)
 ```

@@ -14,13 +14,13 @@ These are not getting fixed by re-importing due to various issues where the impo
 These remaining items appear to be blocked from re-importing due to:
 
 Microfiche example: 'cihm_01524'
-```
+```py
 b'{"error_code": "bad-repub-state", "success": false, "error": "Prohibited Item"}'
 ```
   These are microfiche scans, there are 3746 cihm_ items in this category
 
 Other examples:
-```
+```py
   veteransadminist0383unit: {"error_code": "bad-repub-state", "success": false, "error": "Prohibited Item"}
   colonnade12andiuoft: {"error_code": "item-is-serial", "success": false, "error": "Invalid item"}
   deecclesiasticb00schogoog: {"error_code": "noindex-true", "success": false, "error": "Prohibited Item"}
@@ -32,7 +32,7 @@ Other examples:
 * Editions with source records in metadata: 695K
 These are books that were imported from library MARC records in the early days of Open Library, before Works were added. Re-importing these by passing their source to the `/api/import/ia` endpoint will generate the Work. This is currently in progress by a bot task. **[DONE FEB 2019]**
 
-```
+```text
 18 marc:unc_catalog_marc
 48 marc:bpl_marc
 75 marc:wfm_bk_marc

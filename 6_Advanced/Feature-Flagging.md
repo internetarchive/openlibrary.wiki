@@ -8,7 +8,7 @@ The idea of Feature Flags came from Flicker. They manage their development on a 
 
 Feature flags are used in templates and in controller classes. To make some part of the template visible only if a feature-flag is enabled:
 
-```python
+```py
 $if "lists" in ctx.features:
     <h3>Lists</h3>
     $for list in page.get_lists():
@@ -17,7 +17,7 @@ $if "lists" in ctx.features:
 
 To enable a url only if a feature flag is enabled:
 
-```python
+```py
 class home(delegate.page):
     path = "/"
 

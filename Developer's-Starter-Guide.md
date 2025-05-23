@@ -57,7 +57,7 @@ When we want to serve a rendered template to a visitor, we typically use the [`r
 
 For instance, imagine we have a simple template called `templates/book.html` which requires a `book_title`, a `bookcover_url`, and an `author_name`. Such a template might look like:
 
-```
+```py
 $def with (book_title, bookcover_url, author=None)
 
 <div>
@@ -80,7 +80,7 @@ Check the [official web.py templator documentation](https://webpy.org/docs/0.3/t
 
 From python, the corresponding code to render this `templates/books.html` template would be:
 
-```
+```py
 render_template(
   'books',  # name of the template in templates/ directory without .html
   book_title="The Hobbit",

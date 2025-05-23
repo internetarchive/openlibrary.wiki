@@ -182,7 +182,7 @@ git switch -c 1234/fix/fix-the-thing
 Specifying `-c` creates a new branch, and `switch` switches to it. The typical branch name format is `[issue number]/[fix/feature/hotfix]/[short-issue-description]`
 
 **3. Make changes/commit:**
-```
+```sh
 git add the-file.html
 git commit -m "Fixed the thing"
 ```
@@ -265,7 +265,7 @@ To learn more, see [Working on Your Branch](#working-on-your-branch).
 ### Rebase Fails With Merge Conflict Error
 Sometimes when you try to `rebase` your branch after [updating your master branch](#working-on-your-branch), you'll get an error message like this:
 
-```
+```text
 Auto-merging openlibrary/templates/about/team.json
 CONFLICT (content): Merge conflict in openlibrary/templates/about/team.json
 error: could not apply 447122b8d... Switch out personal URL for team page
@@ -306,7 +306,7 @@ If you can see that the extra commits are now gone, you're good to go. If not, t
 git rebase -i master
 ```
 This will open a text editor that you can use to select which commits you actually want included in your PR, i.e.:
-```
+```text
 pick eb8ab51 [Your commit message]
 pick a18d382 [Someone else's commit you don't want]
 pick 76b9883 [Your commit message]
@@ -381,7 +381,7 @@ If you're not running `pre-commit` locally:
 
 ### Could Not Read from Remote Repository
 It may happen that when you try to pull in the `upstream` version of the repository, you'll get the following error:
-```
+```text
 fatal: 'upstream' does not appear to be a git repository
 fatal: Could not read from remote repository
 
@@ -452,7 +452,7 @@ git rebase -i master
 
 This will open a text editor, and let you edit all the commits that your branch has. It will look something like this:
 
-```
+```text
 pick eb8ab51 Made footer's HTML translatable
 pick a18d382 Fixed some typos
 pick 76b9883 Made footer's HTML translatable: added the missing translatable strings
@@ -528,7 +528,7 @@ To enable `pre-commit`, run the following in your local shell outside of Docker:
 Henceforth, `pre-commit` will lint your code with every `git commit` (unless you commit with `git commit --no-verify` to disable running the hooks). To manually run `pre-commit`, you can execute `pre-commit run --all-files`.
 
 If you see an error similar to either of the following, please ensure you the version of you Python interpreter matches the version specified in `.pre-commit-config.yaml`:
-```
+```py
 An unexpected error has occurred: CalledProcessError: command: ('/home/scott/.pyenv/versions/3.9/bin/python3.9', '-mvirtualenv', '/home/scott/.cache/pre-commit/repolh5wc3hy/py_env-python3.11', '-p', 'python3.11')
 return code: 1
 stdout:

@@ -13,7 +13,7 @@ Each of our 11 VMs are more-or-less provisioned identically:
 - Within `/opt` there is an `openlibrary/` and a `petabox/` directory. It's very likely `/opt/petabox` is not required by all VMs, though it's not currently well understood which services may rely on it (e.g. the `ol-home` VM makes heavy use of `olsystem` which may reference petabox)
 - `/opt/openlibrary` contains all the business logic for the Open Library project:
 
-```
+```txt
 /opt/
 /opt/petabox
 /opt/openlibrary

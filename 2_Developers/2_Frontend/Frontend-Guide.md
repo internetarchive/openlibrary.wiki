@@ -130,7 +130,7 @@ We'll come back to this file in a couple of steps. Next, let's take a closer loo
 
 This file is the gateway for the Javascript files on Open Library. If you scroll down, somewhere around line 68 is a comment that says `// Initialize some things` and beneath it is a line that says `jQuery`. The code block after it has a bunch of `if statements`. Those `if statements` are what we use to tell the HTML templates to load a Javascript file. A good example to look at is around line 490.
 
-```
+```js
     // Add functionality for librarian merge request table:
     const librarianQueue = document.querySelector('.librarian-queue-wrapper')
 
@@ -152,7 +152,7 @@ Underneath the import statement, we have another `if statement` and finally, a f
 
 We're going to do the same thing as the `librarianQueue` for the team page. There's a `div` on the team page template where the filtered cards will go -- I'll grab and use that in the `if statement`. If the `div` exists, import the Javascript on the `team` file we made earlier. Note that it's the location of the `team` file, not just the name.
 
-```
+```js
     // Add functionality to the team page for filtering members:
     const teamCards = document.querySelector('.teamCards_container')
 
@@ -172,7 +172,7 @@ We haven't actually made the `initTeamFilter` function yet, so let's do that in 
 
 This function will contain all of the Javascript the HTML template needs.
 
-```
+```js
     export function initTeamFilter() {
         console.log("Hooked up")
     }
@@ -192,7 +192,7 @@ To include a new third-party library:
 * Add that library in [vendor/js](http://github.com/internetarchive/openlibrary/tree/master/vendor/js) in the repository
 * Add an entry in [static/js/vendor.jsh](http://github.com/internetarchive/openlibrary/tree/master/static/upstream/js/vendor.jsh)
 * Generate `vendor.js` by running `make`:
-```        
+```sh
 $ make js
 ```
 * Commit vendor.jsh and the library added to the repository
@@ -281,7 +281,7 @@ While running the oldev container, gunicorn is configured to auto-reload modifie
 
 When adding CSS content, while testing you may face an error such as this for example:
 
-```
+```text
  FAIL static/build/page-plain.css: 18.81KB > maxSize 18.8KB (gzip)
 ```
 This is telling you that your changes have increased the amount of CSS loaded, more than the required amount. This can lead to performance degradation so note that it should be avoided wherever possible (or be well justified!).

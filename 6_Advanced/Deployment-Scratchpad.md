@@ -18,7 +18,7 @@ To see an updated document, please review [Docker Instructions](https://github.c
 - [ ] Run `./scripts/deployment/are_servers_in_sync.sh` to ensure the three servers are in sync.
     - They were not in sync :/ Had to git pull on ol-web2. Shouldn't be an issue after PR, I believe.
 - [ ] Copy static files out Docker image and put them on `ol-www1` **GO LINE BY LINE**
-```
+```sh
 # Make a backup of static assets
 ssh -A ol-www1 'sudo cp -r /opt/openlibrary/openlibrary/static /opt/openlibrary/openlibrary/static_backup'
 STATIC_DIR=/tmp/ol-static-$(date '+%Y-%m-%d')
@@ -53,7 +53,7 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
 - [ ] On `ol-home0` run `/opt/openlibrary/scripts/deployment/deploy.sh`
     - NOTE: Run sudo (note note: it superflously rsyncs the repos over to the other clients; we might want to rm the step? Or maybe not git pull?)
 - [ ] Copy static files out Docker image and put them on `ol-www1`
-```
+```sh
 # Make a backup of static assets
 ssh -A ol-www1 'sudo cp -r /opt/openlibrary/openlibrary/static /opt/openlibrary/openlibrary/static_backup'
 STATIC_DIR=/tmp/ol-static-$(date '+%Y-%m-%d')
@@ -123,7 +123,7 @@ Open an ssh tunnel; i.e. ssh -L 8080:ol-web1:8080 -qAy cclauss@sshgw-sf.us.archi
 Then you'll be able to test at localhost:8080
 
 ---
-```
+```sh
 # Make a backup of static assets
 ssh -A ol-www1 'sudo cp -r /opt/openlibrary/openlibrary/static /opt/openlibrary/openlibrary/static_backup'
 STATIC_DIR=/tmp/ol-static-$(date '+%Y-%m-%d')
@@ -229,7 +229,7 @@ After deploy.sh finishes successfully, run
 * [ ] ol-covers0
 * [ ] ol-web1
 
-```
+```sh
 Creating openlibrary_covers_2    ... error
 Creating openlibrary_memcached_1 ... done
 
@@ -316,7 +316,7 @@ git push --set-upstream origin update-infogami  # Create a PR and merge it
 - `import-bot`
    - It launched ok, but we noticed that on both ol-home and ol-home0 we were getting loads of errors:
 
-```
+```text
 l: https://openlibrary.org/api/import/ia. Response:
 importbot_1         | 2021-01-21 18:43:06 [178] [openlibrary.importer] [INFO] sleeping for 5 seconds before next attempt.
 importbot_1         | 2021-01-21 18:43:11 [178] [openlibrary.api] [INFO] POST /api/import/ia
@@ -334,7 +334,7 @@ importbot_1         | 2021-01-21 18:43:22 [178] [openlibrary.api] [INFO] POST /a
 importbot_1         | 2021-01-21 18:43:22 [178] [openlibrary.importer] [WARNING] Failed to contact OL server. error=403 Client Error: Forbidden for url: https://openlibrary.org/api/import/ia. Response:
 ```
 
-```
+```text
 Response: None
 2021-01-21 18:30:31 [2374] [openlibrary.importer] [ERROR] failed with internal error
 2021-01-21 18:30:31 [2374] [openlibrary.imports] [INFO] set-status practicalapproac0000sime_g7a3 - failed internal-error None
@@ -363,7 +363,7 @@ Use the scripts from https://github.com/internetarchive/openlibrary/pull/4395
 3. Repeat step 2 only on the host __ol-web2__
 
 NOTE: On both `ol-web{1, 2}`, the command `docker-compose run -uroot --rm home make i18n` failed with:
-```
+```text
 ERROR: An HTTP request took too long to complete. Retry with --verbose to obtain debug information.
 If you encounter this issue regularly because of slow network conditions, consider setting
     COMPOSE_HTTP_TIMEOUT to a higher value (current value: 60).
@@ -386,7 +386,7 @@ Old-style install on `ol-home` -- `ssh -A ol-home /olsystem/bin/deploy-code open
 ---
 
 When `start_production_deploy.sh` is run on `ol-home0` it should achieve steps 1. thru 4. above.
-```bash
+```sh
 #!/bin/bash
 
 # https://github.com/internetarchive/openlibrary/wiki/Deployment-Scratchpad
@@ -573,7 +573,7 @@ HOSTNAME="$HOSTNAME" docker-compose up --no-deps -d web
 
 1. Hit a docker error: `ERROR: Couldn't connect to docker daemon` . Was not in docker group
 
-```
+```sh
 # Make sure you're in the docker group, to avoid sudo-ing all the docker commands
 sudo usermod -aG docker USER_NAME
 # Exit/re-enter to take effect
@@ -585,7 +585,7 @@ sudo usermod -aG docker USER_NAME
 
 Here is `docker image ls` before:
 
-```
+```sh
 drini@ol-web1:/opt/olimages$ docker image ls
 REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
 oldev                latest              24e7730de44e        3 weeks ago         2.55GB
@@ -597,12 +597,12 @@ openlibrary/olbase   <none>              089f94fd1626        8 weeks ago        
 ```
 
 It notes: 
-```
+```text
 The image oldev:latest already exists, renaming the old one with ID sha256:24e7730de44e45356224fd9ec0f58eb39ef104f5e38b28227ff100ed67a1d0f6 to empty string
 Loaded image: oldev:latest
 ```
 After:
-```
+```sh
 drini@ol-web1:/opt/olimages$ docker image ls
 REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
 oldev                latest              8b1a1ec051bf        About an hour ago   2.58GB

@@ -50,7 +50,7 @@ To enable `pre-commit`, run the following in your local shell outside of Docker:
 Henceforth, `pre-commit` will lint your code with every `git commit` (unless you commit with `git commit --no-verify` to disable running the hooks). To manually run `pre-commit`, you can execute `pre-commit run --all-files`.
 
 If you see an error similar to either of the following, please ensure you the version of you Python interpreter matches the version specified in `.pre-commit-config.yaml`:
-```
+```text
 An unexpected error has occurred: CalledProcessError: command: ('/home/scott/.pyenv/versions/3.9/bin/python3.9', '-mvirtualenv', '/home/scott/.cache/pre-commit/repolh5wc3hy/py_env-python3.11', '-p', 'python3.11')
 return code: 1
 stdout:
@@ -126,7 +126,7 @@ To remove `pre-commit`, run `pre-commit uninstall`.
 ***
 
 **Question:** What should I do if I come across a bundle-size error (like the one below) while running `docker compose run --rm home make test` to test? 
-```
+```text
  FAIL static/build/page-plain.css: 18.81KB > maxSize 18.8KB (gzip)
 ```
 **Answer:** Unless the extra CSS content is well justified, consider placing styles in an JavaScript entry point file e.g. `<file_name>--js.less` and load it inside `static/css/js-all.less` via `@import`. This CSS will only get loaded via JavaScript and has a much higher bundle size threshold, otherwise, bundle-sizes can be changed in `openlibrary/package.json`.

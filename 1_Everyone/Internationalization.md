@@ -55,7 +55,7 @@ To view production Open Library in a preferred language, you will need to [adjus
 
 If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. After setting up your docker environment (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md), run the following, replacing `[CODE]` with your two-letter language code:
 
-```bash
+```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages update [CODE]
 ```
 
@@ -76,7 +76,7 @@ Remember:
 
 Before submitting a PR with your translations, we recommend correcting any validation errors identified by the following script (replace `[CODE]` with your language code):
 
-```bash
+```sh
 docker compose exec -uroot web ./scripts/i18n-messages validate [CODE]
 ```
 
@@ -90,13 +90,13 @@ To add i18n support to Open Library, templates and macros are modified to use ge
 
 The messages in the the templates and macros are extracted and `.pot` file is created. After setting up your docker environment (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md), run:
 
-```bash
+```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages extract
 ```
 
 The `.pot` file contains a `msgid` and a `msgstr` for each translation used. The `msgstr` field for each entry is filled with the translation of the required language and that file is placed at `openlibrary/i18n/$locale/messages.po`:
 
-```bash
+```sh
 mkdir openlibrary/i18n/te
 cp openlibrary/i18n/messages.pot openlibrary/i18n/te/messages.po
 # edit openlibrary/i18n/te/messages.po and fill the translations
@@ -210,7 +210,7 @@ This can happen if translated text is at the top of the file rather than nested 
 A simple workaround for this problem is nesting the desired text inside a function, either directly where it will be used or as a helper function near the top of the file.
 
 For instance, a dict like this:
-```
+```py
 LOGIN_ERRORS = {
   "invalid_email": _("The email address you entered is invalid"),
   "account_blocked": _("This account has been blocked"),
@@ -219,7 +219,7 @@ LOGIN_ERRORS = {
 }
 ```
 can be made translation-safe if nested in a function like so:
-```
+```py
 def get_login_error(error_key):
     LOGIN_ERRORS = {
         "invalid_email": _("The email address you entered is invalid"),
@@ -241,7 +241,7 @@ In the `greeting.html` template, we first create a `dict` that will contain all 
 This `dict` is then added to the root element of the template in a `data-i18n` attribute.  The `json_encode` call simply converts a Python `dict` to a JSON string.
 
 `/openlibrary/templates/greeting.html`:
-```
+```html
 $def with ()
 
 $ i18n_strings = {

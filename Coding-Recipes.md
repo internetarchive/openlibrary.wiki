@@ -42,7 +42,7 @@ s3_keys = web.ctx.site.store.get(account._key).get('s3_keys')
 
 # Fetching Things in Bulk
 
-```
+```py
 keys = ["/works/OL5285479W", "/works/OL257943W", "/works/OL27448W"]
 docs = web.ctx.site.get_many(keys)
 ```
@@ -51,7 +51,7 @@ docs = web.ctx.site.get_many(keys)
 
 How to determine, given a set of patron usernames, which have public reading logs / can be followed?
 
-```
+```py
 usernames = ['mekBot', 'ScarTissue', 'seabelis', 'brewster', 'jachamp']
 user_prefs = web.ctx.site.get_many([f'/people/{username}/preferences' for username in usernames])
 followable = dict((user.key.split('/')[2], user.notifications.public_readlog == 'yes') for user in user_prefs)
@@ -61,6 +61,6 @@ followable = dict((user.key.split('/')[2], user.notifications.public_readlog == 
 
 The following must be called within a controller that has access to `web.ctx`:
 
-```
+```py
 user = accounts.get_current_user()
 ```

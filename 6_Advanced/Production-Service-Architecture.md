@@ -76,7 +76,7 @@ Our Docker containers are more-or-less provisioned identically:
 - The `compose*.yaml` files at openlibrary's root directory contains the Docker configuration data for each container
 - These containers may mount external volumes such as `olsystem`, `petabox`, and `1` to access config and shared data.
 - `/opt/openlibrary` contains the business logic for the Open Library project:
-```
+```txt
 /opt/
 /opt/petabox
 /opt/openlibrary

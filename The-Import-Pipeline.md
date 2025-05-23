@@ -54,7 +54,7 @@ There are multiple paths by which data can be imported into Open Library.
 ## Importing Internet Archive Books
 
 From `openlibrary_cron-jobs_1` on `ol-home0` enqueue a batch:
-```
+```sh
 cd /openlibrary/scripts
 PYTHONPATH=/openlibrary python /openlibrary/scripts/manage-imports.py --config /olsystem/etc/openlibrary.yml add-new-scans 2021-07-28
 ```
@@ -62,12 +62,12 @@ PYTHONPATH=/openlibrary python /openlibrary/scripts/manage-imports.py --config /
 ## Directly Importing an Internet Archive Book (Internally)
 
 Run import on an ID from `openlibrary_importbot_1` on `ol-home0`
-```
+```sh
 cd /openlibrary/scripts
 PYTHONPATH=/openlibrary python
 ```
 
-```
+```py
 import web
 import infogami
 from openlibrary import config

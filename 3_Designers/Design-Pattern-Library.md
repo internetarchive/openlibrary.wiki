@@ -70,7 +70,7 @@ Other elements can be rendered under the tools but are not part of the component
 
 See [Storybook instance](http://internetarchive.github.io/openlibrary/?path=/story/legacy-button--cta-btn).
 
-```
+```html
 <div class="cta-btn">CTABtn</div>
 ```
 ![screen shot 2019-01-15 at 10 25 48 pm](https://user-images.githubusercontent.com/148752/51230361-8b61e600-1914-11e9-864c-319f056e0d78.png)
@@ -81,20 +81,20 @@ See [Storybook instance](http://internetarchive.github.io/openlibrary/?path=/sto
 ![screen shot 2019-01-15 at 10 14 54 pm](https://user-images.githubusercontent.com/148752/51229922-075b2e80-1913-11e9-9d89-f695cc1071e5.png)
 
 #### cta-btn--available
-```
+```html
 <div class="cta-btn cta-btn--available">CTABtn</div>
 ```
 ![screen shot 2019-01-15 at 10 15 53 pm](https://user-images.githubusercontent.com/148752/51229966-37a2cd00-1913-11e9-962f-ad67a187de50.png)
 ![openlibrary org_books_OL1395236M_Influence (1)](https://user-images.githubusercontent.com/978325/71932013-ea3af380-3153-11ea-8077-43a5e1ce0494.png)
 
 #### cta-btn--shell cta-btn--preview
-```
+```html
 <div class="cta-btn cta-btn--shell cta-btn--preview">Preview</div>
 ```
 ![openlibrary org_books_OL18628948M_Cracking_the_communication_code](https://user-images.githubusercontent.com/978325/71932174-338b4300-3154-11ea-8c78-c7f1561316c4.png)
 
 #### with badge
-```
+```html
 <div class="cta-btn">
   Join waiting list
   <div class="cta-btn__badge">4</div>

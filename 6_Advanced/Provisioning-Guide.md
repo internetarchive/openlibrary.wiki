@@ -10,7 +10,7 @@ Required OS upgrades (upgrading all our server from Ubuntu Trusty to Ubuntu Foca
 
 * Test that the new memcached server is up and responsive (memcached telnet command to verify the memcache server is accepting connections and is at the expected version, check memory and utilization stats)
 
-```
+```sh
 telnet ol-mem4 11211
 
 version

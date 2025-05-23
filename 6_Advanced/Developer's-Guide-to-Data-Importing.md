@@ -90,7 +90,7 @@ r.text  # Verify import
 
 First, make sure the `olclient` library is **installed** and then **configured** (see [API Authentication](#openlibrary-client)) with your archive.org/openlibrary.org credentials (that have been granted API usergroup access):
 
-```
+```sh
 git clone https://github.com/internetarchive/openlibrary-client.git && cd openlibrary-client && pip -q install .
 ol --configure --email youremail@example.com
 ```
@@ -382,7 +382,7 @@ e.g. http://www.archive.org/download/trent_test_marc/180221_ItemID_Test_001.mrc?
 
 - A new partner named `foo` appears and their local_id barcode is in field `999$a` within their MARCs
 - As an admin, navigate to https://openlibrary.org/local_ids/foo.yml?m=edit and set the following metadata. The following example presumes that `foo-archive-item` is the name of an archive.org item (preferably within the `archive.org/details/ol_data` collection) which contains one or more `.mrc` file(s). You can refer to https://openlibrary.org/local_ids/trent.yml for a live example.
-```
+```yml
 id_location: 999$a
 key: /local_ids/foo
 name: Foo

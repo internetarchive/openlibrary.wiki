@@ -8,7 +8,7 @@ Interested in adding new table to our schema? Check out this reference PR: https
 
 The [`bookshelves`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/bookshelves.py#L78-L90) core model shows us how we can use a database connection on the backend to query for data
 
-```
+```py
 from openlibrary.core import db
 oldb = db.get_db() # i.e. web.database(**web.config.db_parameters)
 query = "SELECT count(*) from bookshelves_books"
@@ -20,7 +20,7 @@ oldb.query(query)
 From within routers/controllers, it's much more common to use the `web.ctx.site` object to fetch individual or multiple records.
 
 
-```
+```py
 doc = web.ctx.site.get("/works/OL5285479W")
 keys = ["/works/OL5285479W", "/works/OL257943W", "/works/OL27448W"]
 docs = web.ctx.site.get_many(keys)

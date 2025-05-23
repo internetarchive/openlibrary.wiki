@@ -6,7 +6,7 @@ Cache is a way of taking expensive values we've computed and storing them in res
 
 ## Minimal Reference Example
 
-```
+```py
 from openlibrary.core import cache
 
 def fibonacci(n):
@@ -33,7 +33,7 @@ Because of how memcache asynchronously recomputes functions on worker threads, o
 In [some cases](https://github.com/internetarchive/openlibrary/issues/10318#issuecomment-2598903078), the function you're caching will need access to the `web.ctx` object. To achieve this safely, your cached function should use `delegate.fakeload()` which will hydrate a minimal, `web.ctx` object that can be safely used within the context of the cached function. In the following example, our cached function presumably calls a function that needs access to the `lang` property of the `web.ctx` object. Since `web.ctx` is not available in/from the memcache worker thread, we can use `delegate.fakeload()` to initiate a safe `web.ctx` object and then we can inject our desired `lang` value into the hydrated object.
 
 
-```
+```py
 def my_cachable_function(web_ctx_lang):
 if 'env' not in web.ctx:
     delegate.fakeload()
@@ -44,7 +44,7 @@ if 'env' not in web.ctx:
 ## Walkthrough
 
 Let's assume you have an expensive function like fibonacci:
-```
+```py
 def fibonacci(n):
     return (
         fibonacci(n - 1) + fibonacci(n - 2)
@@ -57,7 +57,7 @@ The `openlibrary.core.cache.memcache_memoize` method is used as a decorator to r
 
 In reality, the parameter `key_prefix` to `memcache_memoize` (and not the function's name) is used in conjunction with the input parameters to the cached function in order to computer the cache key. For instance, a real example may look like this:
 
-```
+```py
 cached_fibonacci = cache.memcache_memoize(fibonacci, key_prefix='fib', timeout=60*5)
 ```
 
@@ -73,7 +73,7 @@ First, go into the `web` docker container where you have access to python and op
 
 `docker compose exec web python`
 
-```
+```py
 import time
 import web
 import infogami

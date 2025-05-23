@@ -27,7 +27,7 @@ Help wanted! Please add the following (and remove from this list):
 
 An Explorer's Map to the Chasm Which is Open Library -- A mapping of URL routes (endpoints) and the files in which they appear. Informed via: `grep -ri "path \= \"[/]" *`
 ### Infogami
-```
+```text
 `Infogami default routes:`
 `infogami/core/code.py:    path = "/account/login"`
 `infogami/core/code.py:    path = "/account/register"`
@@ -54,7 +54,7 @@ An Explorer's Map to the Chasm Which is Open Library -- A mapping of URL routes 
 `vendor/infogami/infogami/plugins/wikitemplates/code.py:    path = "/account/preferences/template_preferences"`
 ```
 ### Open Library
-```
+```text
 `Home Page:`
     `openlibrary/plugins/openlibrary/home.py:    path = "/"`
 

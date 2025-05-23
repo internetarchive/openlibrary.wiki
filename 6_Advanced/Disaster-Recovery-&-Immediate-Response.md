@@ -80,7 +80,7 @@ $ sudo tail -f /1/var/log/nginx/access.log | grep -F '0.32.37.207'
 This will let you see the traffic from that IP and determine if it should be blocked. Use your discretion to check any given IP to see whether the pattern looks abusive / spammy -- e.g. Internet Archive makes many requests to /api/books.json and still we don't want to ban it, for example. If you determine it should be blocked, then we need to get the denanoymized IP and add it to our deny.conf. 
 
 On `ol-www0` in `/openlibrary` you can run `decode_ip.sh` with the offending anonymized IP `0.32.37.207` as follows:
-```
+```sh
 cd /opt/openlibrary/scripts
 sudo -E SEED_PATH=http://seedserver.us.archive.org/key/seed.txt ./decode_ip.sh 0.32.37.207
 ```
@@ -90,7 +90,7 @@ Note: if you run `decode.sh` and get a file not found error, run it again. This 
 
 You can restart solr via docker as:
 
-```
+```sh
 ssh -A ol-solr1
 docker restart solr_builder_solr_1 solr_builder_haproxy_1
 ```
@@ -104,7 +104,7 @@ There are few servers which we expect to fill up. ol-db1/2 and ol-covers0/1 are 
 
 The following will prune unattached images which were created more than 1 week ago (168h):
 
-```
+```sh
 # to prune the build cache
 docker builder prune
 
@@ -123,7 +123,7 @@ Even with this being the case, a very common cause of disk fill are out docker i
 
 Docker logs can take up a ton of space. @cdrini mentions one solution is:
 (Truncating docker logs for container with ID d12b...)
-```
+```sh
 sudo df -h - See the sizes of a bunch of things on the VM
 truncate -s 0 $(docker inspect --format='{{.LogPath}}' d12b518475e1)
 ```
@@ -141,19 +141,19 @@ Containers and images can stick around on our dev server causing it to fill up. 
 ## upstart.log
 There is a possibility supervisor can get confused (perhaps related to permissions/`chown`), and instead of rotating logs, will start writing to `/var/log/openlibrary/upstart.log` until `/dev/vda1` (or wherever root / is mounted) runs out of space. The solution is to restart "supervisor" (not openlibrary via supervistorctl but supervisor itself) on the aflicted node (e.g. `ol-web4` in this example):
 
-```
+```sh
 sudo service supervisor restart
 ```
 
 If successful, you should see a new openlibrary.log with an update time more recent than upstart.log. One you've confirmed this, you can truncate the erroneously inflated upstart.log to free up disk space:
 
-```
+```sh
 sudo truncate upstart.log  --size 0
 ```
 
 After truncating, you'll want to restart `openlibrary`, e.g.
 
-```
+```sh
 ssh ol-web4 sudo supervisorctl restart openlibrary
 ```
 
