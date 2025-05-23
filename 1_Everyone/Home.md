@@ -7,13 +7,13 @@ For a top-level executive summary of the Open Library project, please see the [M
 
 You can read more about the vision and mission of the Open Library [here](https://openlibrary.org/about). You can also see a year-by-year breakdown of Open Library's roadmaps, meeting minutes, and other main documents [here](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit?tab=t.0#heading=h.2pqg6f58xqb3).
 
-You can read our full [year-by-year history here](https://github.com/internetarchive/openlibrary/wiki/History)
+You can read our full [year-by-year history here](https://docs.openlibrary.org/History.html)
 
 # Meet the Team
 
 As of 2024, the Open Library program is directed by Mek Karpeles and staffed by Drini Cami, Jim Champ, and Scott Barnes, with significant support from Lisa Seaberg from Patron Services. The project enjoys contributions from volunteers spanning more than 20 nations.
 
-# [Project Management](https://github.com/internetarchive/openlibrary/wiki/HOWTO:-Open-Library-Project-Management)
+# [Project Management](https://docs.openlibrary.org/6_Advanced/HOWTO:-Open-Library-Project-Management.html)
 
 [A 2022 Video of why we plan and how](https://archive.org/details/mek-open-library-planning)
 
@@ -22,7 +22,7 @@ As of 2024, the Open Library program is directed by Mek Karpeles and staffed by 
 ### Weekly Calls
 
 - The internal staff ABC (Archive Book Catalog) Team call (1h, Monday @ 12pm PT) [2021](https://docs.google.com/document/d/146GDpF6RjTIYFksve8ic4og0xZVauSVHXQERxpLZtPI/)
-- The public Open Library [Community Call](https://github.com/internetarchive/openlibrary/wiki/Community-Call)
+- The public Open Library [Community Call](https://docs.openlibrary.org/1_Everyone/Community-Call.html)
 - M/W engineering standups at 11am (20min)
 - Weekly 1:1's (45min)
 
@@ -45,7 +45,7 @@ Every three months (before the end of the quarter) we use our ABC weekly staff m
 
 ### Project-based Planning
 
-When we have large/epic projects spanning multiple issues or individuals, we typically use a google doc to flesh out the initial idea, as well as a placeholder github issue with the `epic` label. The [Book Sponsorship Program](https://docs.google.com/document/d/1Ym9RRNB5_k7I7z6ZehKKn0TISYgF1yofE-rtw6NtMWM/edit#heading=h.re0jke5xmq3c), our [Migration to Python 3](https://docs.google.com/document/d/1VoSiTzsO3r2Qlhs5OoRFfbZR_u1ft8uR-72g_Mz175Y/edit), the [Canonical Books Page Re-Design](https://docs.google.com/document/d/1DDb2VX-otD5jPMbF_6ccI_wv8nrWMpNAWSBc4kXud2k/edit), and [Community Book Tags Project](https://docs.google.com/document/d/13Qrxfnd7BbSoMyRIAMM1wekr78sOVbaZpaOfH03tHe0/edit#) are four such examples. Once the proposal outline has been reviewed with stakeholders, we update the placeholder Epic issue to include sub-issues which may be added to upcoming milestones, as deemed appropriate. Each project of this size is assigned a team [Lead](https://github.com/internetarchive/openlibrary/wiki/Responsibilities-of-Leads) who is responsible for overseeing its progress and coordinating with contributors. [Leads](https://github.com/internetarchive/openlibrary/wiki/Responsibilities-of-Leads) are invited to use whatever project management works best for their style, though a popular approach is getting permission to registering a new [Project Board](https://github.com/internetarchive/openlibrary/projects).
+When we have large/epic projects spanning multiple issues or individuals, we typically use a google doc to flesh out the initial idea, as well as a placeholder github issue with the `epic` label. The [Book Sponsorship Program](https://docs.google.com/document/d/1Ym9RRNB5_k7I7z6ZehKKn0TISYgF1yofE-rtw6NtMWM/edit#heading=h.re0jke5xmq3c), our [Migration to Python 3](https://docs.google.com/document/d/1VoSiTzsO3r2Qlhs5OoRFfbZR_u1ft8uR-72g_Mz175Y/edit), the [Canonical Books Page Re-Design](https://docs.google.com/document/d/1DDb2VX-otD5jPMbF_6ccI_wv8nrWMpNAWSBc4kXud2k/edit), and [Community Book Tags Project](https://docs.google.com/document/d/13Qrxfnd7BbSoMyRIAMM1wekr78sOVbaZpaOfH03tHe0/edit#) are four such examples. Once the proposal outline has been reviewed with stakeholders, we update the placeholder Epic issue to include sub-issues which may be added to upcoming milestones, as deemed appropriate. Each project of this size is assigned a team Lead who is responsible for overseeing its progress and coordinating with contributors. Leads are invited to use whatever project management works best for their style, though a popular approach is getting permission to registering a new [Project Board](https://github.com/internetarchive/openlibrary/projects).
 
 ### Long Term Vision (5y)
 
@@ -381,15 +381,14 @@ Don't see what you're looking for? Check [questions asked by contributors on Git
 - [How do I set up the Open Library app locally?](https://github.com/internetarchive/openlibrary/tree/master/docker#welcome-to-the-docker-installation-guide-for-open-library-developers)
   - What process should I follow if I encounter a problem when building with docker?
 - How do I find, claim, and work on a [good first issue](https://github.com/internetarchive/openlibrary/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+First+Issue%22+)?
-  - [What git conventions does the project follow?](https://github.com/internetarchive/openlibrary/wiki/Git-Cheat-Sheet)
-  - [How do I submit a good pull request?](https://github.com/internetarchive/openlibrary/wiki/Git-Cheat-Sheet#creating-a-pull-request)
-- [How can I debug when things go wrong?](https://github.com/internetarchive/openlibrary/wiki/Debugging-and-Performance-Profiling)
-- [How do I import production book & author data into my local environment?](https://github.com/internetarchive/openlibrary/wiki/Loading-Production-Book-Data)
-- [How can I login as a user in my local environment?](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#logging-in-as-admin)
+  - [What git conventions does the project follow?](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html)
+  - [How do I submit a good pull request?](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html#creating-a-pull-request)
+- [How can I debug when things go wrong?](https://docs.openlibrary.org/6_Advanced/Debugging-and-Performance-Profiling.html)
+- [How do I import production book & author data into my local environment?](https://docs.openlibrary.org/2_Developers/misc/Loading-Production-Book-Data.html)
 - [How do I add a new route to Open Library? (tutorial)](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/README.md#tutorial-implementing-a-new-route)
-- [How do I add new Javascript functionality to a template?](https://github.com/internetarchive/openlibrary/wiki/Frontend-Guide#adding-new-javascript-files-to-html-templates)
-- How do I find the right [CSS file](https://github.com/internetarchive/openlibrary/wiki/Frontend-Guide#working-with-css) to add style rules?
-- [How do I rebuild css & js assets after I make changes?](https://github.com/internetarchive/openlibrary/wiki/Frontend-Guide#building-css-and-js)
+- [How do I add new Javascript functionality to a template?](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#routing-and-templates)
+- How do I find the right [CSS file](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#working-with-css) to add style rules?
+- [How do I rebuild css & js assets after I make changes?](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#building-css-and-js)
 
 # Recipes
 
@@ -397,7 +396,7 @@ Topics which could still use recipes
 
 * Fetching patron's lists
 * Getting a patron's S3 Keys
-* [Caching/memoizing a function](https://github.com/internetarchive/openlibrary/wiki/Using-Cache)
+* [Caching/memoizing a function](https://docs.openlibrary.org/6_Advanced/Using-Cache.html)
 
 ## Fetching books from Open Library with Availability
 
