@@ -197,7 +197,7 @@ docker compose run --rm home make test
 ```
 When you submit your pull request, the [GitHub CI server](#pre-commit-and-the-github-ci) will automatically run a few more tests and formatting checks. 
 
-If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](#running-pre-commit-locally-recommended), or run a [one-off formatting check](https://github.com/internetarchive/openlibrary/wiki/Testing#linting). 
+If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](#running-pre-commit-locally-recommended), or run a [one-off formatting check](https://docs.openlibrary.org/2_Developers/misc/Testing.html#tests-writing-and-running#linting). 
 
 **5. Push the branch:**
 ```sh
