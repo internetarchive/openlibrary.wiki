@@ -7,7 +7,7 @@ const vitePressOptions = {
   title: "Open Library Docs", // Used in page title (like the tab) and metadata
   description: "A new docs experience for Open Library",
   lang: 'en-US',
-  head: [['link', { rel: 'icon', href: 'https://openlibrary.org/favicon.ico' }]],
+  head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }]],
   ignoreDeadLinks: "localhostLinks", // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
