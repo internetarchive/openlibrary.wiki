@@ -155,7 +155,7 @@ When syntaxing messages that are split up by nested HTML tags, consider if the m
 * Be sure to include punctuation marks inside parentheses, i.e. the `.` at the end of `>$:_(' Please read our <a href="/help/faq">FAQ</a>.')`
 * Exclude HTML syntax where possible to avoid unnecessary copy and pasting for translators, i.e. you can leave out the `&nbsp;` here like so: `&nbsp;&nbsp;$_("Add some subjects")`
 * _But_ if you include an HTML closing tag, be sure to include the opening tag as well, i.e. `$:_('<strong>Download the DAISY.zip</strong>.)`
-* While working, avoid moving extra spaces to the beginning or end `<a></a>` tags, which will cause weird links that look like[ this](https://github.com/internetarchive/openlibrary/wiki#internationalization)
+* While working, avoid moving extra spaces to the beginning or end `<a></a>` tags, which will cause weird links that look like[ this](#internationalization)
 * You may run across some untranslated HTML in the JavaScript test files; this is fine, and should be left as is 
 
 ### Enforcement

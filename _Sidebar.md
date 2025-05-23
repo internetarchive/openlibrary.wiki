@@ -31,7 +31,7 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
   * [Use cache](Using-Cache), [cookies](#setting--unsetting-a-cookie-on-login-or-registration), [fetching from db](https://github.com/internetarchive/openlibrary/wiki/Coding-Recipes#fetching-things-in-bulk) 
 * **Participate in the Community**  
   * [Request for a slack invite](https://openlibrary.org/volunteer)
-  * [Attend Weekly Community Calls, Tues @ 9a PT](https://github.com/internetarchive/openlibrary/wiki/Community-Call) 
+  * [Attend Weekly Community Calls, Tues @ 9a PT](https://docs.openlibrary.org/1_Everyone/Community-Call.html) 
   * [Volunteer for a Fellowship](https://github.com/internetarchive/openlibrary/wiki#fellowships)
   * [Apply for GSoC](Google-Summer-of-Code)
 

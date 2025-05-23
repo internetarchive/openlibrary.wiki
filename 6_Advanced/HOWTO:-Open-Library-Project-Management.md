@@ -7,7 +7,7 @@
 ## Weekly Calls
 
 - The internal staff ABC (Archive Book Catalog) Team call (1h, Monday @ 12pm PT) [2021](https://docs.google.com/document/d/146GDpF6RjTIYFksve8ic4og0xZVauSVHXQERxpLZtPI/)
-- The public Open Library [Community Call](https://github.com/internetarchive/openlibrary/wiki/Community-Call)
+- The public Open Library [Community Call](https://docs.openlibrary.org/1_Everyone/Community-Call.html)
 - M/W engineering standups at 11am (20min)
 - Weekly 1:1's (45min)
 
