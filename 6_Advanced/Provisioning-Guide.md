@@ -1,4 +1,4 @@
-# Editing Provisioning Guide
+# Provisioning Guide
 
 See [#2036 Migrate all production VMs to Ubuntu Focal](https://github.com/internetarchive/openlibrary/issues/2036)
 
