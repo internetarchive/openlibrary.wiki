@@ -1,14 +1,21 @@
-# Tests: Writing and Running
+# Testing Guide
+
+This document provides comprehensive information about running and writing tests for the Open Library project, including automated tests, linting, and manual testing procedures.
+
 
 ## Running Automated Tests
-Run JavaScript and Python unit tests in a Docker container with the following command:
 
-`docker compose run --rm home make test`
+Run all JavaScript and Python unit tests in a Docker container:
 
-To run the pytests in one or more files, you can use:
+```bash
+docker compose run --rm home make test
+```
 
-`docker compose run --rm home pytest openlibrary/plugins/importapi/tests/test_import_validator.py`
+To run specific pytest files:
 
+```bash
+docker compose run --rm home pytest openlibrary/plugins/importapi/tests/test_import_validator.py
+```
 
 ## Linting
 The Continuous Integration (CI) server will [lint](https://en.wikipedia.org/wiki/Lint_(software)) (i.e. statically analyze code for bugs and stylistic bugs) the code in each Pull Request (PR) and attempt to fix any errors it finds. However, for errors that require human intervention, you may see something similar to the following:
@@ -102,13 +109,3 @@ To remove `pre-commit`, run `pre-commit uninstall`.
 - From clean slate, mark as "Want to Read", "Currently Reading", "Already Read"
 - From "Want to Read", "Currently Reading", "Already Read"; change state
 - From "Want to Read", "Currently Reading", "Already Read"; remove state
-
-# Troubleshooting
-
-**Question:** GitHub Actions CI build fails due to JavaScript linting errors?
-
-**Answer:** This can be solved by running `npm run lint:fix` inside the docker container.
-
-**Issue link:** For a full description see: https://github.com/internetarchive/openlibrary/issues/1868
-
-***
