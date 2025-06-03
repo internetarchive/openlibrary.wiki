@@ -1,9 +1,7 @@
 # Tests: Writing and Running
 
-XXX This page needs updating 
-
 ## Running Automated Tests
-From the root of your local openlibrary project, you can run the JavaScript and Python unit tests in a Docker container with the following command:
+Run JavaScript and Python unit tests in a Docker container with the following command:
 
 `docker compose run --rm home make test`
 
@@ -11,16 +9,6 @@ To run the pytests in one or more files, you can use:
 
 `docker compose run --rm home pytest openlibrary/plugins/importapi/tests/test_import_validator.py`
 
-General Docker instructions are to be found in the repo at https://github.com/internetarchive/openlibrary/tree/master/docker and repo testing instructions are in the main README: https://github.com/internetarchive/openlibrary/blob/master/Readme.md#running-tests
-
-To run the same tests on the shared development server, `ol-dev0` (requires ssh access), make sure you activate venv:
-
-```sh
-ssh -A ol-dev0
-source /opt/openlibrary/venv/bin/activate 
-cd /opt/openlibrary/openlibrary
-sudo make test
-```
 
 ## Linting
 The Continuous Integration (CI) server will [lint](https://en.wikipedia.org/wiki/Lint_(software)) (i.e. statically analyze code for bugs and stylistic bugs) the code in each Pull Request (PR) and attempt to fix any errors it finds. However, for errors that require human intervention, you may see something similar to the following:
@@ -65,7 +53,7 @@ To remove `pre-commit`, run `pre-commit uninstall`.
 
 ## Main Components / Actions
 
-- Auth (registration, signup)
+- Auth (registration, login)
 - Lending (Borrow, Return, Join/Leave Waitlist)
 - Searching (all, title, author, advanced, subject)
 - Navigation (header, footer)
@@ -124,11 +112,3 @@ To remove `pre-commit`, run `pre-commit uninstall`.
 **Issue link:** For a full description see: https://github.com/internetarchive/openlibrary/issues/1868
 
 ***
-
-**Question:** What should I do if I come across a bundle-size error (like the one below) while running `docker compose run --rm home make test` to test? 
-```text
- FAIL static/build/page-plain.css: 18.81KB > maxSize 18.8KB (gzip)
-```
-**Answer:** Unless the extra CSS content is well justified, consider placing styles in an JavaScript entry point file e.g. `<file_name>--js.less` and load it inside `static/css/js-all.less` via `@import`. This CSS will only get loaded via JavaScript and has a much higher bundle size threshold, otherwise, bundle-sizes can be changed in `openlibrary/package.json`.
-
-**Issue Link**: https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#beware-of-bundle-sizes
