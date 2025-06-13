@@ -1,30 +1,64 @@
 # Local Development Experience
 
-The goal of this document is to provide information about how to improve your local development experience beyond the minimum requirements of docker and git.
+This guide covers optional tools and configurations to improve your local development workflow beyond the minimum requirements of Git and Docker.
+
+---
 
 ## Pre-commit Hooks
 
-See https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html#running-pre-commit-locally-recommended for more information.
+Pre-commit hooks are scripts that run automatically before you create a commit. They help ensure code quality and consistency by running checks like linters and formatters, preventing errors from being committed to the repository.
 
-TODO: Move this from the Git Cheat Sheet to here.
+Our project's pre-commit configuration and setup instructions are currently documented in our Git Cheat Sheet.
 
-## VS Code (Visual Studio Code)
+**➡️ See [Running Pre-commit Locally](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html#running-pre-commit-locally-recommended) for setup instructions.**
 
-### Format on Save with Prettier
+> **Note:** The section in the link above will be migrated here in the future. For now, please refer to it there.
 
-1. **Install Prettier**. Run `npm i --no-audit`.
-2. **Install the [Prettier extension](https://marketplace.visualstudio.com/items/?itemName=esbenp.prettier-vscode)**. In VS Code, go to the extensions panel (ctrl-shift-e, cmd-shift-e for macs), search for "prettier" and install the first choice (the one with 58 mil installs).
-3. **Disable Prettier by default**. It's easy to end up with things being formatted accidentally for other projects, resulting in messy PRs and frustration! We recommend to disable it by default and only enable it on a per-project basis. After it installs, in the extensions panel, click the Settings cog on the Prettier extension and choose "Disable".
-4. **Enable prettier for openlibrary**. With openlibrary open in VS Code, go to the extensions panel, click the settings cog on the Prettier extension, and choose "Enable (workspace)"
-5. **Enable format on save for CSS**. Open your workspace settings (in your VS Code terminal, type `code .vscode/settings.json`), and add the following section to the root object:
-```json
-    "[less]": {
-        "editor.formatOnSave": true,
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    }
+---
+
+## Visual Studio Code (VS Code) Setup
+
+The following instructions help you configure VS Code for an optimal experience with this project.
+
+### Auto-formatting LESS/CSS with Prettier
+
+This setup configures VS Code to automatically format `.less` files on save, ensuring consistent styling across the project.
+
+> **Important:** Currently, this project only uses Prettier for `.less` files. This configuration is scoped accordingly to prevent accidentally reformatting other files.
+
+#### 1. Install Project Dependencies
+
+If you haven't already, install the necessary npm packages, including Prettier:
+
+```sh
+npm install --no-audit
 ```
-And there you have it! Whenever you edit a .less file in the open library repo, it'll automatically get formatted with prettier when you hit save!
 
-Note: We don't use prettier for files other than `.less` right now.
+#### 2. Install the Prettier Extension
 
+1.  Open the **Extensions** view in VS Code (Ctrl+Shift+X or ⌘+Shift+X).
+2.  Search for `Prettier`.
+3.  Install the official extension with 58 million installs.
 
+#### 3. Configure the Extension for This Workspace
+
+We recommend disabling the extension globally and enabling it only for this workspace. This prevents it from reformatting code in other projects that may not use Prettier.
+
+1.  In the **Extensions** view, find the **Prettier** extension and click the gear icon ⚙️.
+2.  Select **Disable** to turn it off globally.
+3.  Select **Enable (Workspace)** to activate it only for this project.
+
+#### 4. Enable Format on Save for LESS Files
+
+1.  Open the workspace settings file. The easiest way is to open the VS Code command palette (Ctrl+Shift+P or ⌘+Shift+P), type `Open Workspace Settings (JSON)`, and press Enter.
+
+2.  Add the following JSON object to your `.vscode/settings.json` file. If the file already has content, add this as a new top-level key.
+
+    ```json
+    "[less]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    }
+    ```
+
+Now, whenever you save a `.less` file in this project, VS Code will automatically format it using Prettier.
