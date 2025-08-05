@@ -41,13 +41,13 @@ The Import Queue System is a pipeline for staging and coordinating the import of
 
 The system uses two PostgreSQL tables:
 
-1. **`import_batch`** ([schema](openlibrary/core/infobase_schema.sql:514-519))
+1. **`import_batch`** ([schema](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/core/infobase_schema.sql#L514-L519))
    - `id`: Primary key
    - `name`: Unique batch identifier (e.g., "batch-{hash}", "new-scans-202401")
    - `submitter`: Username of the batch creator
    - `submit_time`: Timestamp of batch creation
 
-2. **`import_item`** ([schema](openlibrary/core/infobase_schema.sql:525-538))
+2. **`import_item`** ([schema](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/core/infobase_schema.sql#L525-L538))
    - `id`: Primary key
    - `batch_id`: Foreign key to import_batch
    - `added_time`: When the item was added to queue
@@ -61,11 +61,11 @@ The system uses two PostgreSQL tables:
    - `submitter`: Username of item submitter
    - Unique constraint on (batch_id, ia_id) prevents duplicates within a batch
 
-These tables are managed by the import database model/API: ([imports.py](openlibrary/core/imports.py))
+These tables are managed by the import database model/API: ([imports.py](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/core/imports.py))
 
 ### Status Lifecycle
 
-Import items that are staged within the Import Queue tables progress through the following statuses ([imports.py](openlibrary/core/imports.py:277-301)):
+Import items that are staged within the Import Queue tables progress through the following statuses ([imports.py](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/core/imports.py#L277-L301)):
 
 - **`pending`**: Ready for import processing
 - **`needs_review`**: Requires admin approval (for non-admin submissions)
@@ -80,7 +80,7 @@ Import items that are staged within the Import Queue tables progress through the
 
 On `ol-home0` a script called manage-imports.py (colloquially called ImportBot, as it runs as Open Library user "ImportBot") runs in a dedicated docker container using the `import-all` directive
 
-- **`import-all`** ([line 153](scripts/manage-imports.py:153-176)):
+- **`import-all`** ([line 153](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/scripts/manage-imports.py#L153-L176)):
   - Runs continuously as cron job
   - Uses multiprocessing (8 workers)
   - Fetches pending items once a minute in batches of 1000
@@ -89,19 +89,19 @@ On `ol-home0` a script called manage-imports.py (colloquially called ImportBot, 
 
 ### Web Interface
 
-The Import Queue [web interface](openlibrary/plugins/openlibrary/code.py:507-625) allows logged in patrons to submit batches of import items in jsonl format. Its REST endpoints are defined as follows:
+The Import Queue [web interface](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/plugins/openlibrary/code.py:507-625) allows logged in patrons to submit batches of import items in jsonl format. Its REST endpoints are defined as follows:
 
-- **`/import/batch/new`** ([batch_imports class](openlibrary/plugins/openlibrary/code.py:507-547))
+- **`/import/batch/new`** ([batch_imports class](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/plugins/openlibrary/code.py#L507-L547))
   - POST: Submit JSONL file or text for batch import
   - Validates user authentication
   - Sets status to "pending" for admins, "needs_review" for others
   - Calls `batch_import()` to process submission
 
-- **`/import/batch/{id}`** ([BatchImportView](openlibrary/plugins/openlibrary/code.py:550-596))
+- **`/import/batch/{id}`** ([BatchImportView](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/plugins/openlibrary/code.py#L550-L596))
   - GET: View batch status with pagination
   - Shows import progress and item statuses
 
-- **`/import/batch/approve/{id}`** ([BatchImportApprove](openlibrary/plugins/openlibrary/code.py:599-624))
+- **`/import/batch/approve/{id}`** ([BatchImportApprove](https://github.com/internetarchive/openlibrary/blob/1509a2c07dcbd916c036c8ecc9c53e69277584f1/openlibrary/plugins/openlibrary/code.py#L599-L624))
   - GET: Admin-only endpoint to approve batches
   - Changes items from "needs_review" to "pending"
 
