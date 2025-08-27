@@ -35,16 +35,34 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 During local development, after making edits to CSS or JS, one must re-compile the build/static assets. There three ways to do this.
 
 #### One-off build of JS, CSS, and Vue components
-- `docker compose run --rm home npm run build-assets`
+```sh
+docker compose run --rm home npm run build-assets
+```
 
 #### One-off build each time a change is made
-- JS: `docker compose run --rm home make js`
-- CSS: `docker compose run --rm home make css`
+JS: 
+```sh
+docker compose run --rm home make js
+```
+CSS: 
+```sh
+docker compose run --rm home make css
+```
 
 #### Use a watch script to monitor for changes and build as necessary
-- JS `docker compose run --rm home npm run-script watch`
-- CSS `docker compose run --rm home npm run-script watch:css`
-- Vue `docker compose run --rm home npx vue-cli-service build --watch --no-clean --mode production --dest static/build/components/production --target wc --name ol-CoversNew openlibrary/components/CoversNew.vue`. Replace **CoversNew** with your component.
+JS 
+```sh
+docker compose run --rm home npm run-script watch
+```
+CSS
+```sh
+docker compose run --rm home npm run-script watch:css
+```
+Vue
+```sh
+docker compose run --rm home npx vue-cli-service build --watch --no-clean --mode production --dest static/build/components/production --target wc --name ol-CoversNew openlibrary/components/CoversNew.vue
+```
+Replace **CoversNew** with your component.
 
 **Note**:
 - You might also need to restart the webserver and/or clear browser caches to see the changes.
