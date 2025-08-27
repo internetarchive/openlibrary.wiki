@@ -40,6 +40,8 @@ If a machine is up and reachable but services are not running, check `docker ps`
 
 ## Handling Abuse & DDOS (Denial of Service Attack)
 
+Legacy documentation on https://github.com/internetarchive/openlibrary/wiki/Anti-Spam-Tools
+
 We have a few graphs on our main dashboard to [monitor the traffic of the top requesting IPs](https://grafana.us.archive.org/d/000000176/open-library-dev?orgId=1&refresh=1m&from=now-24h&to=now) to observe changes in pattern/behaviour:
 
 ![image](https://github.com/internetarchive/openlibrary/assets/6251786/d4c6a6ed-0a48-47b4-a9bc-cf1f8c7b6ee5)
