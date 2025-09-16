@@ -15,3 +15,5 @@ These are proposed code review guidelines ensure Open Library's code is effectiv
 Reference Standards:
 - Google's [Code Review Standard](https://google.github.io/eng-practices/review/reviewer/standard.html)
 - GitLab's [Code Review Guidelines](https://docs.gitlab.com/development/code_review)
+
+While not finalized, this document may be referenced by staff to explain why a PR has been closed.
