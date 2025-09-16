@@ -10,8 +10,7 @@ These are proposed code review guidelines ensure Open Library's code is effectiv
 8. - [ ] Code is well designed and **maintainable**: i.e. DRY, documented, well structured, appropriate patterns, is not overly complex, and is understandable.
 9. - [ ] PR is appropriately **scoped** and addresses the issue in question, is not a burden on reviewer.
 10. - [ ] Code functionally **works**, is **testable**, and has been **tested**, e.g. deployed to testing. The author has explained how to test, the reviewer has tested. Changes of incontrovertible consequence (e.g. db modifications, account deletion, bulk imports) should have test cases. Author should test the code and provide evidence. Reviewer should leave a comment about what was or wasn't tested (and why, if applicable).
-11. - [ ] **AI Slop**. PRs that seem low-effort, AI slop / auto-generated, patently untested, or not submitted in good faith / with respect for the reviewer's time may be closed at the discretion of staff members. When this is the case, let's note where there may be some portion that is useful or relevant to someone else who may implement the solution, but not spend time getting the PR over the finish line.
-
+11. - [ ] **AI Slop**. PRs that seem low-effort and not tested, auto-generated without verification, or not submitted in good faith / with respect for the reviewer's time may be closed at the discretion of staff members. When this is the case, let's note where there may be some portion that is useful or relevant to someone else who may implement the solution, but not spend time getting the PR over the finish line.
 
 Reference Standards:
 - Google's [Code Review Standard](https://google.github.io/eng-practices/review/reviewer/standard.html)
