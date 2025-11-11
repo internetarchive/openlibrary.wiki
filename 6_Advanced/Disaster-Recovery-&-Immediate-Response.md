@@ -20,7 +20,7 @@ See also the [Open Library Performance Monitoring Playbook](https://docs.google.
 Before continuing, check our [Performance Monitoring Guide](https://docs.google.com/document/d/1QQuQtEjTP2V5OuoU13tTKTlB2cypq76uP4IdSeTRQjA/edit?tab=t.0) [Port-mortems](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+label%3A%22Type%3A+Post-Mortem%22+) to see if this is a known / already solved problem.
 
 1. Is [CPU load high on web nodes](https://grafana.us.archive.org/d/b7a222a0-d4fe-49a4-a5c4-b071ce756fda/ol-cluster-load?orgId=1&refresh=1m) and/or is there a [spike in # of transactions](https://sentry.archive.org/organizations/ia-ux/alerts/rules/details/23/)?
-    * [Handling Abuse & DDOS (Denial of Service Attack)](https://docs.openlibrary.org/6_Advanced/Disaster-Recovery-&-Immediate-Response.html#handling-abuse--ddos-denial-of-service-attack)
+    * [Handling Abuse & DDOS (Denial of Service Attack)](https://github.com/internetarchive/olsystem/wiki/DDOS-Guide)
 2. Are `ol-mem*` slow to ssh into? We may want to `/etc/init.d/memcached restart` or even [manually restart bare-metal](https://gnt-webmgr.us.archive.org/cluster/cluster1#virtual_machines) if ssh hangs for more than 3 minutes
 3. Does [homepage cache](#Homepage_Errors) look weird?
 ## Spam
@@ -38,55 +38,6 @@ Once services return, please make sure all services are running and that VMs are
 If a machine is up but not reachable, [manually restart baremetal](https://gnt-webmgr.us.archive.org/).
 If a machine is up and reachable but services are not running, check `docker ps` on the host.
 
-## Handling Abuse & DDOS (Denial of Service Attack)
-
-Legacy documentation on https://github.com/internetarchive/openlibrary/wiki/Anti-Spam-Tools
-
-We have a few graphs on our main dashboard to [monitor the traffic of the top requesting IPs](https://grafana.us.archive.org/d/000000176/open-library-dev?orgId=1&refresh=1m&from=now-24h&to=now) to observe changes in pattern/behaviour:
-
-![image](https://github.com/internetarchive/openlibrary/assets/6251786/d4c6a6ed-0a48-47b4-a9bc-cf1f8c7b6ee5)
-
-These graphs show the ratio between the last ~20k requests across the top IPs hitting our website. E.g. the green section in the first graph, what ratio of requests came from the top IP. The yellow is from the second top-most IP. And so on.
-
-In the graph above, you can see several anomalies where the top IP has been making significantly more requests. This is an indicator that there might be abuse happening from a certain IP.
-
-Treatment: Investigate and block the IP as necessary.
-
-1. Investigate the traffic to verify. On the server in question (eg `ssh -A ol-www0`):
-
-```sh
-# Observe the recent requests hitting the server. Note 150000 is largely arbitrary.
-$ sudo tail -n 150000 /1/var/log/nginx/access.log | grep -oE '^[0-9.()]+' | sort | uniq -c | sort -rn | head -n 25
-# 154598 0.32.37.207
-# 125985 0.3.111.38
-# 124110 0.45.210.121
-# 123793 0.249.158.151
-# 122969 0.79.152.249
-# 122872 0.244.113.216
-# 122526 0.30.143.17
-# 121269 0.145.106.249
-# 120520 0.85.80.58
-# 117442 0.141.6.36
-# 109663 0.204.1.42
-#  90027 0.109.144.144
-#  81801 0.218.22.254
-#  ...
-```
-
-You can see the top IP (note the IPs are anonymoized) is causing a considerable amount of traffic. Let's investigate it.
-
-```sh
-$ sudo tail -f /1/var/log/nginx/access.log | grep -F '0.32.37.207'
-```
-
-This will let you see the traffic from that IP and determine if it should be blocked. Use your discretion to check any given IP to see whether the pattern looks abusive / spammy -- e.g. Internet Archive makes many requests to /api/books.json and still we don't want to ban it, for example. If you determine it should be blocked, then we need to get the denanoymized IP and add it to our deny.conf. 
-
-On `ol-www0` in `/openlibrary` you can run `decode_ip.sh` with the offending anonymized IP `0.32.37.207` as follows:
-```sh
-cd /opt/openlibrary/scripts
-sudo -E SEED_PATH=http://seedserver.us.archive.org/key/seed.txt ./decode_ip.sh 0.32.37.207
-```
-Note: if you run `decode.sh` and get a file not found error, run it again. This is a work around until a fix is merged for a race condition around the creation of the IP map.
 
 ## Solr Search Issues
 
