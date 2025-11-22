@@ -9,7 +9,8 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
   - [Working with CSS](#working-with-css)
   - [Working with HTML Templates](#working-with-html)
 - [Working with Javascript](#working-with-javascript)
-
+- [Components](#components)
+  - [My Books Dropper](https://github.com/internetarchive/openlibrary/blob/f3f705066c53556778bf8e6e9a523d166f650629/components/my-book-dropper.md)
 - [Routing & Templates](#routing-and-templates)
 - [URL Routing](#url-routing)
 - [The Lifecycle of a Network Request](#The-Lifecycle-of-a-Network-Request)
@@ -235,6 +236,12 @@ If you make any changes to any of the JavaScript files, see [Building CSS and JS
 - A books page is rendered by [templates/type/edition/view.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html). An edition is defined by edition type. An edition is served by a `/books/OL\d+M` url.
 
 - A works page is rendered by [templates/type/work/view.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/work/view.html). A work is defined by work type. A work is served by a `/works/OL\d+W` url.
+
+## Components
+
+As of Q3 2025, staff has been discussing standardizing around Lit as a lightweight framework for developing web components to manage our more intricate experiences. In preparation of such a move, we're beginning to document some of our existing candidate components here (which we hope will be useful irrespective of whether we adopt Lit):
+
+- [My Books Dropper](https://github.com/internetarchive/openlibrary/blob/f3f705066c53556778bf8e6e9a523d166f650629/components/my-book-dropper.md)
 
 ## URL Routing
 
