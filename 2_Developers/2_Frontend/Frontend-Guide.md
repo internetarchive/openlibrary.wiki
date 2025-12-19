@@ -72,15 +72,139 @@ Replace **CoversNew** with your component.
 
 ### Working with CSS
 
-All stylesheets are in `static/css`. They are combined to generate `build/css/all.css`, which is included in all the web pages.
+#### CSS Build process
 
-It's a good idea to break CSS into multiple logical files, instead of putting it in one monolithic file.
+**Compilation to page-specific files.** Stylesheets are compiled via webpack to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
 
-If you make changes to any CSS, see [Building CSS and JS](#building-css-and-js) to regenerate `build/css/all.css`.
+Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on render-blocking vs JS-loaded CSS files.
 
-We are transitioning towards using [BEM notation](http://getbem.com/) for CSS classes. Please bear this in mind when contributing to our codebase and providing new classes or modifying existing classes. This simplifies our CSS and makes it easier to manage.
+#### CSS Conventions
 
-Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on working with render-blocking and JS-loaded CSS files.
+**Write native CSS.** We plan to migrate away from LESS, so avoid using LESS specific features such as mixins and color functions (e.g. lighten()).
+
+```less
+/* ❌ Avoid LESS-specific features */
+
+/* Mixins */
+.border-radius(@radius) {
+  border-radius: @radius;
+}
+.my-component {
+  .border-radius(5px);
+}
+
+/* Color functions */
+.my-button {
+  background: lighten(@primary-color, 10%);
+  color: fade(@text-color, 80%);
+}
+```
+
+**Use BEM notation**. We use [BEM](https://getbem.com/) for CSS class naming in most instances. The exceptions are Web Components and Vue components. The main goal of BEM is to avoid naming collisions and both Web Components (using Shadow DOM) and Vue components (with`<style scoped>`) provide built-in CSS encapsulation.
+
+```css
+/* BEM Example */
+/* Block */
+.book-card { }
+
+/* Element (part of the block) */
+.book-card__title { }
+.book-card__cover { }
+
+/* Modifier (variation of block or element) */
+.book-card--featured { }
+.book-card__title--large { }
+```
+
+**Avoid styling bare HTML elements.**
+
+```css
+/* ❌ Affects every paragraph globally */
+p { margin-bottom: 1rem; }
+
+/* ✅ Acceptable: in a prose/content context that's explicitly opted into */
+.prose p { margin-bottom: 1em; }
+
+/* ✅ Preferred: explicit class */
+.book-description__text { margin-bottom: 1em; }
+```
+
+**Avoid IDs for styling.** IDs have high specificity and are meant for JavaScript hooks or anchor links, not styling.
+
+```css
+/* ❌ High specificity, hard to override */
+#main-header { }
+
+/* ✅ Lower specificity, reusable */
+.main-header { }
+```
+
+**Avoid deep nesting.** Deeply nested selectors make the it difficult to trace where styles are coming from and lead to specificity battles. Keep nesting to a minimum.
+
+```css
+/* ❌ Deeply nested - hard to track cascade */
+.book-list .book-card .book-card__title { }
+
+/* ✅ Flat structure - easy to find and override */
+.book-card__title { }
+```
+
+> [!NOTE]  
+> Design Tokens implementation began Dec 2025 and is WIP. [See progress](https://github.com/internetarchive/openlibrary/issues/11555) 
+
+**Avoid magic numbers, use design tokens.** Design tokens are used for styling properties like colors, fonts, and border radii. They make our styles consistent and easy to update globally.
+
+Design tokens are simply a structured approach to using variables. There are two tiers in our system:
+1. **Primitives** are raw values like hex colors and font sizes. A small, curated set of base values that work well together.
+2. **Semantic tokens** map to intent. Their names communicate where they should be used. This provides a single point of control for updating categories of components.
+
+```less
+// Primitives - DON'T use these directly
+@border-radius-sm: 2px;
+@border-radius-md: 4px;
+@border-radius-lg: 8px;
+@border-radius-xl: 16px;
+@border-radius-xxl: 32px;
+@border-radius-pill: 9999px;
+@border-radius-circle: 50%;
+@border-radius-square: 0;
+
+// Semantic tokens - USE these
+@border-radius-button: @border-radius-md; // buttons, tabs
+@border-radius-input: @border-radius-md; // inputs, textareas
+@border-radius-thumbnail: @border-radius-sm; // small images
+@border-radius-media: @border-radius-lg; // large images, videos
+@border-radius-card: @border-radius-lg; // cards
+@border-radius-overlay: @border-radius-xl; // dialogs, modals
+@border-radius-badge: @border-radius-sm; // badges, tags
+@border-radius-notification: @border-radius-lg; // notifications, alerts
+@border-radius-avatar: @border-radius-circle; // avatars, profile pictures
+```
+
+```less
+/* ✅ Do this */
+.my-card {
+  border-radius: @border-radius-card;
+}
+
+.profile-pic {
+  border-radius: @border-radius-avatar;
+}
+```
+
+** Don't do this:**
+
+```less
+/* ❌ Using primitives directly */
+.my-card {
+  border-radius: @border-radius-lg;  // Use @border-radius-card instead 
+}
+
+/* ❌ Hardcoding values */
+.profile-pic {
+  border-radius: 50%;  // Use @border-radius-avatar instead
+}
+```
 
 #### Finding a css file
 
