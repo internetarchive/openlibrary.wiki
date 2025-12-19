@@ -1,22 +1,20 @@
 # Frontend Guide
 
 Welcome to the Front-End Guide for Open Library, a primer for making front-end changes to the openlibrary.org website.
- 
-- [File Organization Overview](#File-Organization-Overview)
-- [Overview of Endpoints](../3_Backend/Endpoints.md)  
-- [CSS & HTML](#css-js-and-html)
-  - [Building CSS & JS](#building-css-and-js)
-  - [Working with CSS](#working-with-css)
-  - [Working with HTML Templates](#working-with-html)
-- [Working with Javascript](#working-with-javascript)
+
+- [File Organization Overview](#file-organization-overview)
+- [Build Process](#build-process)
+- [Working with CSS](#working-with-css)
+- [Working with HTML](#working-with-html)
+- [Working with JavaScript](#working-with-javascript)
+- [Routing and Templates](#routing-and-templates)
 - [Components](#components)
-  - [My Books Dropper](https://github.com/internetarchive/openlibrary/blob/f3f705066c53556778bf8e6e9a523d166f650629/components/my-book-dropper.md)
-- [Routing & Templates](#routing-and-templates)
 - [URL Routing](#url-routing)
-- [The Lifecycle of a Network Request](#The-Lifecycle-of-a-Network-Request)
+- [The Lifecycle of a Network Request](#the-lifecycle-of-a-network-request)
+- [Adding a new Router](#adding-a-new-router)
 - [Partials](#partials)
-- [Infogami Types](#infogami-types)
-- [Outdated Design Pattern Library](/3_Designers/Design-Pattern-Library)
+- [Browser Support](#browser-support)
+
 
 ## File Organization Overview
 
@@ -28,19 +26,16 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 {{macros()}}
 ```
 
-## CSS, JS, and HTML
-
-<a name="building-css-and-js"></a>
-### Building CSS and JS
+## Build Process
 
 During local development, after making edits to CSS or JS, one must re-compile the build/static assets. There three ways to do this.
 
-#### One-off build of JS, CSS, and Vue components
+### One-off build of JS, CSS, and Vue components
 ```sh
 docker compose run --rm home npm run build-assets
 ```
 
-#### One-off build each time a change is made
+### One-off build each time a change is made
 JS: 
 ```sh
 docker compose run --rm home make js
@@ -50,7 +45,7 @@ CSS:
 docker compose run --rm home make css
 ```
 
-#### Use a watch script to monitor for changes and build as necessary
+### Use a watch script to monitor for changes and build as necessary
 JS 
 ```sh
 docker compose run --rm home npm run-script watch
@@ -70,15 +65,15 @@ Replace **CoversNew** with your component.
 - If you want to view the generated files you will need to attach to the container (`docker compose exec web bash`) to examine the files in `./static` the Docker volume, rather than in your local directory.
 - If you are using an Intel-based Mac and get an error building JavaScript, specifically `make: *** [Makefile:24: js] Error 139`, consider downgrading Docker Desktop to [Docker 4.18.0](https://docs.docker.com/desktop/release-notes/#4180). See https://github.com/docker/for-mac/issues/6824 for more.
 
-### Working with CSS
+## Working with CSS
 
-#### CSS Build process
+### CSS Build process
 
 **Compilation to page-specific files.** Stylesheets are compiled via webpack to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
 
 Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on render-blocking vs JS-loaded CSS files.
 
-#### CSS Conventions
+### CSS Conventions
 
 **Write native CSS.** We plan to migrate away from LESS, so avoid using LESS specific features such as mixins and color functions (e.g. `lighten()`).
 
@@ -205,11 +200,11 @@ Design tokens are simply a structured approach to using variables. There are two
 > Design Tokens implementation began Dec 2025 and is WIP. [See progress](https://github.com/internetarchive/openlibrary/issues/11555) 
 
 
-#### Finding a css file
+### Finding a css file
 
 Use the browser's inspector developer tools to find the CSS class name and then use `git grep` to find the file. Note that for some elements like `cta-btn--available` it may be easier to search for a subpart of the class, like `--available` as many of our css documents have nested styles and define partial rules like `&--available`. 
 
-#### Applying CSS to Templates
+### Applying CSS to Templates
 
 Certain templates define a variable called `cssfile` using `putctx()`—[here](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary%20cssfile&type=code) are some examples on Github.
 
@@ -217,7 +212,7 @@ Typically, when we deal with templates on Open Library, we are dealing with cont
 
 The way the system works is, the `cssfile` variable is defined by the body sub-template via `putctx()`, which passes the variable up to the wrapping template, which loads the corresponding CSS file in the `<head>` section.
 
-### Working with HTML
+## Working with HTML
 
 While running the oldev Docker container, gunicorn is configured to auto-reload modified Python files or web templates upon file save.
 
@@ -240,27 +235,27 @@ $:macros.EditButtons(comment="")
 $:render_template("lib/pagination", pagecount, pageindex, "/admin/loans?page=%(page)s")
 ```
 
-### Working with JavaScript
+## Working with JavaScript
 
 Most javascript files for the Open Library project live in openlibrary/openlibrary/plugins/openlibrary/js. Most of the heavy application lifting is done by `ol.js`. All the custom JavaScripts are combined and includes as `all.js`.
 
 Open Library uses jQuery and Vue. Some third-party JavaScript libraries are combined and included as `vendor.js`. 
 
-#### Linking New Javascript Files to HTML Templates
+### Linking New Javascript Files to HTML Templates
 
 A guide by Jaye R.
 
 In this tutorial, I'll walk you through how to hook up a Javascript file to an HTML template in the Open Library code base. I will use my experience working on the 'Meet the Team' page on Open Library as an example.
 
-##### Step 1: Set up your environment
+#### Step 1: Set up your environment
 
 This tutorial assumes you already have an HTML template and a route created to display it on your browser. Go ahead and run the docker commands to pull up a local instance of the page -- we'll use it later.
 
-##### Step 2: Find where the Javascript files live in the Open Library code
+#### Step 2: Find where the Javascript files live in the Open Library code
 
 All the Javascript files can be found in a [`js` folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/openlibrary/js). The path to that folder is `openlibrary/plugins/openlibrary/js`.
 
-##### Step 3: Create a Javascript file
+#### Step 3: Create a Javascript file
 
 Inside the `js folder`, create a new Javascript file. Name it something meaningful -- what will this Javascript be doing? What page is it attached to?
 
@@ -268,7 +263,7 @@ Inside the `js folder`, create a new Javascript file. Name it something meaningf
 
 We'll come back to this file in a couple of steps. Next, let's take a closer look at the path the Javascript takes.
 
-##### Step 4: Look at the `index.js` file
+#### Step 4: Look at the `index.js` file
 
 This file is the gateway for the Javascript files on Open Library. If you scroll down, somewhere around line 68 is a comment that says `// Initialize some things` and beneath it is a line that says `jQuery`. The code block after it has a bunch of `if statements`. Those `if statements` are what we use to tell the HTML templates to load a Javascript file. A good example to look at is around line 490.
 
@@ -290,7 +285,7 @@ Let's break this code down. In the first line, we are using DOM manipulation to 
 
 Underneath the import statement, we have another `if statement` and finally, a function from the Javascript file to initialize the librarian queue. If you want, check out the `merge-request-table` folder to see what the functions do. Otherwise, we'll continue setting up our own Javascript in the next step.
 
-##### Step 5: Create the link in the `index.js`
+#### Step 5: Create the link in the `index.js`
 
 We're going to do the same thing as the `librarianQueue` for the team page. There's a `div` on the team page template where the filtered cards will go -- I'll grab and use that in the `if statement`. If the `div` exists, import the Javascript on the `team` file we made earlier. Note that it's the location of the `team` file, not just the name.
 
@@ -310,7 +305,7 @@ We're going to do the same thing as the `librarianQueue` for the team page. Ther
 
 We haven't actually made the `initTeamFilter` function yet, so let's do that in the next step.
 
-##### Step 6: Create the `initTeamFilter` function in `team.js`
+#### Step 6: Create the `initTeamFilter` function in `team.js`
 
 This function will contain all of the Javascript the HTML template needs.
 
@@ -325,7 +320,7 @@ and reload the HTML template in the browser you should see "Hooked up" in the co
 
 <hr>
 
-#### vendor.js and third party libraries
+### vendor.js and third party libraries
 
 All third-party JavaScripts are added in the `vendor/js`_ directory in the repository and `static/build/vendor.js` is generated by combining these  JavaScripts. The files included in `static/build/vendor.js` are specified in a shell script `static/js/vendor.jsh`.
 
@@ -339,7 +334,7 @@ $ make js
 ```
 * Commit vendor.jsh and the library added to the repository
 
-#### all.js and custom JavaScripts
+### all.js and custom JavaScripts
 
 All the custom JavaScript files are put in the repo at `openlibrary/plugins/openlibrary/js`. All these JavaScript files are combined to generate `build/js/all.js`.
 
