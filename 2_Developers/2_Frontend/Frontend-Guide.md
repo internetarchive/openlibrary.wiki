@@ -80,7 +80,7 @@ Check out the [CSS directory README](https://github.com/internetarchive/openlibr
 
 #### CSS Conventions
 
-**Write native CSS.** We plan to migrate away from LESS, so avoid using LESS specific features such as mixins and color functions (e.g. lighten()).
+**Write native CSS.** We plan to migrate away from LESS, so avoid using LESS specific features such as mixins and color functions (e.g. `lighten()`).
 
 ```less
 /* ❌ Avoid LESS-specific features */
@@ -149,9 +149,6 @@ p { margin-bottom: 1rem; }
 .book-card__title { }
 ```
 
-> [!NOTE]  
-> Design Tokens implementation began Dec 2025 and is WIP. [See progress](https://github.com/internetarchive/openlibrary/issues/11555) 
-
 **Avoid magic numbers, use design tokens.** Design tokens are used for styling properties like colors, fonts, and border radii. They make our styles consistent and easy to update globally.
 
 Design tokens are simply a structured approach to using variables. There are two tiers in our system:
@@ -192,10 +189,8 @@ Design tokens are simply a structured approach to using variables. There are two
 }
 ```
 
-** Don't do this:**
-
 ```less
-/* ❌ Using primitives directly */
+/* ❌ Don't do this - Using primitives directly */
 .my-card {
   border-radius: @border-radius-lg;  // Use @border-radius-card instead 
 }
@@ -205,6 +200,10 @@ Design tokens are simply a structured approach to using variables. There are two
   border-radius: 50%;  // Use @border-radius-avatar instead
 }
 ```
+
+> [!NOTE]  
+> Design Tokens implementation began Dec 2025 and is WIP. [See progress](https://github.com/internetarchive/openlibrary/issues/11555) 
+
 
 #### Finding a css file
 
