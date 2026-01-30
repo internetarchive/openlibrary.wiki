@@ -21,7 +21,6 @@ New to Open Library development? Start here:
 
 Learn how the Open Library application is structured:
 
-*   [Identify **which file(s)** power each URL Endpoint](3_Backend/Endpoints)
 *   [Trace the **step-by-step** Lifecycle of a Network Request](misc/The-Lifecycle-of-a-Network-Request)
 *   [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
 *   [Understand Infogami](https://openlibrary.org/dev/docs/infogami)
