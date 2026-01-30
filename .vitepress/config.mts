@@ -3,7 +3,7 @@ import { withSidebar } from "vitepress-sidebar";
 import { pagefindPlugin } from 'vitepress-plugin-pagefind'
 
 // https://vitepress.dev/reference/site-config
-const vitePressOptions = {
+const vitePressConfigs = {
   title: "Open Library Docs", // Used in page title (like the tab) and metadata
   description: "A new docs experience for Open Library",
   lang: 'en-US',
@@ -45,4 +45,4 @@ const vitePressSidebarOptions = {
   excludeByGlobPattern: ["_Sidebar.md"], // Hide files from the sidebar
 };
 
-export default defineConfig(withSidebar(vitePressOptions, vitePressSidebarOptions));
+export default defineConfig(withSidebar(vitePressConfigs, vitePressSidebarOptions));
