@@ -28,7 +28,7 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 
 ## Build Process
 
-During local development, after making edits to CSS or JS, one must re-compile the build/static assets. There three ways to do this.
+During local development, after making edits to CSS or JS, one must re-compile the build/static assets. There are three ways to do this.
 
 ### One-off build of JS, CSS, and Vue components
 ```sh

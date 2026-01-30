@@ -28,7 +28,7 @@ from infogami import config
 
 # Fetching a patron's S3 keys
 
-Most privileges actions/requests Open Library takes on behalf of a patron will require their s3 keys:
+Most privileged actions/requests Open Library takes on behalf of a patron will require their s3 keys:
 
 ```py
 from openlibrary import accounts

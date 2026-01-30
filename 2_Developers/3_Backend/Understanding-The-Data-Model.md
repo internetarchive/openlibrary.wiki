@@ -2,7 +2,7 @@
 
 ## Adding new Tables
 
-Interested in adding new table to our schema? Check out this reference PR: https://github.com/internetarchive/openlibrary/pull/7928/files
+Interested in adding a new table to our schema? Check out this reference PR: https://github.com/internetarchive/openlibrary/pull/7928/files
 
 ## Querying for Data
 

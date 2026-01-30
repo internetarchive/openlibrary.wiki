@@ -38,7 +38,7 @@ If I recall @hank and @judec informed me the `openlibrary` metadata key is actua
 
 ## Retrieving Archive.org data for an Open Library identifier
 
-For any given `openlibrary_edition` one should be able to use this ID pull the MARC from Open Library to confirm if the metadata matches. Or even more easily — let’s say you have a book on archive.org called… `jungleauthoritat00sinc`
+For any given `openlibrary_edition` one should be able to use this ID to pull the MARC from Open Library to confirm if the metadata matches. Or even more easily — let’s say you have a book on archive.org called… `jungleauthoritat00sinc`
 
 And its metadata lists its `openlibrary_edition` as `OL3561303M`.
 

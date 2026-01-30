@@ -4,7 +4,7 @@ Welcome to the Open Library documentation guide. Whether you're searching for in
 
 ## Contributing to Open Library Documentation
 
-- Include an appropriate heading at the top each document like `# Documentation Guide`. This is necessary for better search. 
+- Include an appropriate heading at the top of each document like `# Documentation Guide`. This is necessary for better search. 
 - The sidebar is generated based on the file location, so make sure to place your documentation in the correct folder.
 - `index.md`'s first heading will be the name down in the sidebar for the parent folder.
 

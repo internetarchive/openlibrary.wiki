@@ -17,7 +17,7 @@
 
 ## Welcome
 
-Google Summer of Code (GSoC) is a global program (paid mentorship program) focused on bringing more developers into open source software development. Contributors with an open source organization on a 3 month programming project during their break from school. You can read more [on Google's GSoC website](https://summerofcode.withgoogle.com). The program is run by Google, which selects aligns organizations to mentor contributors on projects.
+Google Summer of Code (GSoC) is a global program (paid mentorship program) focused on bringing more developers into open source software development. Contributors work with an open source organization on a 3 month programming project during their break from school. You can read more [on Google's GSoC website](https://summerofcode.withgoogle.com). The program is run by Google, which selects aligns organizations to mentor contributors on projects.
 
 Candidates [see eligibility requirements](https://buildyourfuture.withgoogle.com/programs/summer-of-code) apply by submitting an application to one or more participating/mentoring organization. Open Library GSoC projects may span everything from writing bots to imports or organize books, to new crowd-source programs which allow patrons to fund and sponsor books they love for the library.
 
@@ -29,7 +29,7 @@ Internet Archive has participated in Google Summer of Code for 3+ years. Open Li
 
 Each year, the Internet Archive applies as an organization to participate in Google Summer of Code and most years we're accepted: we don't know in advance how many seats we will be awarded by Google. We first endorse certain proposals, google tells us how many seats the entire organization gets, and the Wayback Machine, Open Library, and Archive.org divide seats as available. Some years this means Open Library may not get a seat even if the Internet Archive is participating, but most years Open Library has received a seat (our team has worked with ~5 GSoC applicants).
 
-Assuming Open Library is given a GSoC seat: Typically, hundreds of candidates email us to inquire about GSoC. 25 or so set up the Open Library code base, join the community slack channel, make contributions to the project, and submit applications. So if you're very dedicated and invest time meeting mentors and working with them to understand the codebase and the project's needs and problems, you're chances are ~4% (1/25).
+Assuming Open Library is given a GSoC seat: Typically, hundreds of candidates email us to inquire about GSoC. 25 or so set up the Open Library code base, join the community slack channel, make contributions to the project, and submit applications. So if you're very dedicated and invest time meeting mentors and working with them to understand the codebase and the project's needs and problems, your chances are ~4% (1/25).
 
 ## Advice for Contributors
 
@@ -62,7 +62,7 @@ This forces each mentor to understand what may have changed in 50+ applications 
   * Good: "Based on the 2025 roadmap, I have reason to believe XXX is important. I don't want to develop too much of a proposal for an idea that is not needed. The elevator patch is, building ABC that can be used by XYZ and may have ZZZ impact"
   * Not great: "Can you help me come up with an idea? Is one of these good?"
   * Worse: "I have submitted an entire proposal for an idea that I didn't check with staff and now I want feedback"
-* Propose and detailed solution that staff mutually endorses
+* Propose a detailed solution that staff mutually endorses
 * Demonstrate that you are capable of programming (usually via links to github projects where you've done something similar), predicting problems (like performance, scale, other risks), and implementing the solutions you've identified
   * Therefore you might ask... "Is it a problem that XXX? Will the system need to scale to YYY?"
     * Adding 5 paragraphs to your proposal that predicts every possible problem is not going to help you, it's going to force staff to read a lot of unrelated stuff. So, this may be a good opportunity for a conversation, where a single question to staff may save them from having to read 4 paragraphs. That's thoughtful and a good use of time.

@@ -39,10 +39,10 @@ If you know the ISBN or [ASIN](https://en.wikipedia.org/wiki/Amazon_Standard_Ide
 
 ## Importing JSON
 
-The JSON Import API is the most common and flexible way for sufficiently privileged Open Library accounts to import a book into the Open Library. This is achieved by performing am **authenticated** POST with a JSON payload that matches our [book schema](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json) to the `/api/import` endpoint. Any developer can (and should) first test their import scripts locally by POSTing the same JSON to their local development server at http://localhost:8080/api/import.
+The JSON Import API is the most common and flexible way for sufficiently privileged Open Library accounts to import a book into the Open Library. This is achieved by performing an **authenticated** POST with a JSON payload that matches our [book schema](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json) to the `/api/import` endpoint. Any developer can (and should) first test their import scripts locally by POSTing the same JSON to their local development server at http://localhost:8080/api/import.
 
 > [!TIP]
-> When switching between `development` and `production` to run imports, not only will the URL change from from http://localhost:8080/api/import to https://openlibrary.org/api/import, but also the usernames, passwords, and other keys will need to be updated.
+> When switching between `development` and `production` to run imports, not only will the URL change from http://localhost:8080/api/import to https://openlibrary.org/api/import, but also the usernames, passwords, and other keys will need to be updated.
 
 ### Using Javascript
 

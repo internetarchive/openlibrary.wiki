@@ -100,7 +100,7 @@ When a single template becomes too large and unmanageable, or when the programme
 
 ## [Macros](https://openlibrary.org/dev/docs/infogami#anchor7)
 
-When refactoring  programmer may decide it makes sense to move the code to the `macros` directory. A `macro` is simply a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. You can read more about macros in our very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7). 
+When refactoring, a programmer may decide it makes sense to move the code to the `macros` directory. A `macro` is simply a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. You can read more about macros in our very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7). 
 
 Here's what the infogami edit UI looks like for a collection:
 <img width="610" alt="Screenshot 2024-09-04 at 8 31 02 AM" src="https://github.com/user-attachments/assets/a74e9582-5cc4-456b-bcdd-b5fcde5f50c7">

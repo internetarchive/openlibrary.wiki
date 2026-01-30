@@ -84,7 +84,7 @@ infogami._setup()
 from infogami import config
 from openlibrary.core import cache
 
-def my_function(arg1, arg2, kwarg1="a", "kwarg2="b"):
+def my_function(arg1, arg2, kwarg1="a", kwarg2="b"):
     return (arg1, arg2, kwarg1, kwarg2)
 
 # Create a cached version of `my_function`

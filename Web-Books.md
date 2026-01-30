@@ -17,7 +17,7 @@ Open Library Web Book Guidelines
 
 -   A book available in full to read online in your web browser. We prefer books that don't require downloading, but PDFs/EPUBs may be considered on a case-by-case basis, if they look like valuable, high-quality resources.
 -   Non-fiction books, educational books, or textbooks for now
--   Well-edited ; in a brief scan, there should not be any typos / grammatical errors
+-   Well-edited; in a brief scan, there should not be any typos / grammatical errors
 -   Long books: Currently we will only consider books longer than ~20 pages
 -   Is an official publication by or with permission from the author
 

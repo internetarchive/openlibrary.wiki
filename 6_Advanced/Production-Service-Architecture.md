@@ -2,7 +2,7 @@
 - 2019: `ol-mem[0-2]` trusty VMs have been reprovisioned as `ol-mem[3-5]` following the [Provisioning Guide](https://docs.openlibrary.org/6_Advanced/Provisioning-Guide.html)
 - Dec. 2020: Migration to Docker-based deployments based on docker compose
 - Jan. 2021: Upgrade to Infogami master and drop `docker-compose.infogami-local.yml`
-- Oct./Nov. 2021: Decomission ol-mem{3,4,5} on Ubuntu Xenial in favor of ol-mem{0,1,2} on Ubuntu Focal
+- Oct./Nov. 2021: Decommission ol-mem{3,4,5} on Ubuntu Xenial in favor of ol-mem{0,1,2} on Ubuntu Focal
 
 ## Server Types
 

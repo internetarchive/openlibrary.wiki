@@ -4,15 +4,15 @@ For legacy documentation, please check the [Open Library Archives](https://openl
 
 # Introduction
 
-Are you frustrated with the number of metadata mistakes on OpenLibrary editions, works, authors, etc? Do you notice the same problem happening over and over? Are you seeing a lot of duplicate Authors which should be merged or fake books which should be deleted? Are there books missing from OpenLibrary that you'd like to import from other sources? These are jobs for `bot accounts`.
+Are you frustrated with the number of metadata mistakes on Open Library editions, works, authors, etc? Do you notice the same problem happening over and over? Are you seeing a lot of duplicate Authors which should be merged or fake books which should be deleted? Are there books missing from OpenLibrary that you'd like to import from other sources? These are jobs for `bot accounts`.
 
-OpenLibrary `bot accounts` are used to make http POSTs to work, author, edition, subject, etc., pages in order to correct metadata or create/import new records (e.g. books, authors, bookcovers) in bulk. 
+Open Library `bot accounts` are used to make http POSTs to work, author, edition, subject, etc., pages in order to correct metadata or create/import new records (e.g. books, authors, bookcovers) in bulk. 
 
 # Applying for a `bot account`
 
 Follow these 2 steps to apply for a privileged `bot account`:
-1) First, [register a new OpenLibrary account](https://openlibrary.org/account/create) which meets the following guidelines:
-  - (a) Your `bot account` should be **different** from your personal OpenLibrary account
+1) First, [register a new Open Library account](https://openlibrary.org/account/create) which meets the following guidelines:
+  - (a) Your `bot account` should be **different** from your personal Open Library account
   - (b) the username of your new account should end with the word "Bot" (e.g. `WorkBot`, `ImportBot`).
   - These conventions allow us to [monitor / filter through `Recent Changes` by `bot`s](https://openlibrary.org/recentchanges#bots) to identify only those changes made by `bot account`s. (Since bots tend to repeat the same small operation with high frequency, they would overwhelm the list if shown alongside edits by humans.)
 2) Open a github issue and ask a site `admin` (e.g. @mekarpeles or @hornc as of 2019) to set your account to have `bot` privileges and to [add your account to the `"API" usergroup`](http://openlibrary.org/usergroup/api?m=edit)
@@ -43,7 +43,7 @@ Follow these 2 steps to apply for a privileged `bot account`:
 
 # `openlibrary-client` Library
 
-Instead of making POSTs to API endpoints directly using a `bot account`, the OpenLibrary community has created an official python client library called [`openlibrary-client`](https://github.com/internetarchive/openlibrary-client) which streamlines the process of making metadata updates and writing `bot`s. `Bot`s used to be written using the http://github.com/internetarchive/openlibrary/blob/master/openlibrary/api.py library, but this has been deprecated in favor of the much easier (and safer) `openlibrary-client`.
+Instead of making POSTs to API endpoints directly using a `bot account`, the Open Library community has created an official python client library called [`openlibrary-client`](https://github.com/internetarchive/openlibrary-client) which streamlines the process of making metadata updates and writing `bot`s. `Bot`s used to be written using the http://github.com/internetarchive/openlibrary/blob/master/openlibrary/api.py library, but this has been deprecated in favor of the much easier (and safer) `openlibrary-client`.
 
 - [Click here for instructions on installing and using the openlibrary-client](https://github.com/internetarchive/openlibrary-client).
 

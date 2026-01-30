@@ -17,7 +17,7 @@ Based on our current objectives and roadmap, we’re especially in need of volun
 
 ## Ways to Contribute
 
-If you are interested in helping an any of the following ways, we'd love to [hear from you](mailto:openlibrary-communications@archive.org)!
+If you are interested in helping in any of the following ways, we'd love to [hear from you](mailto:openlibrary-communications@archive.org)!
 
 * Writing social media posts for Bluesky and similar platforms 
 * Writing social media posts for our community LinkedIn page

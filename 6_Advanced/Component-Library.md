@@ -6,7 +6,7 @@ OpenLibrary does not have one of these yet, but we strive to do so, evolving the
 
 A component is a language agnostic block of HTML styled by CSS, which may or may not use JavaScript to enhance it. Some components will be rendered in Python on the server side, some will be rendered on JavaScript and some will be rendered in both.
 
-A component should be reusable. It should not make sure of id's in any way and if it does, these should be provided as parameters to the user of the component.
+A component should be reusable. It should not make use of id's in any way and if it does, these should be provided as parameters to the user of the component.
 
 # Specification for a component
 

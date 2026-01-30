@@ -1,7 +1,7 @@
 # Community Call Minutes
 
 Open Library hosts a weekly [Community Call](https://docs.openlibrary.org/1_Everyone/Community-Call.html).
-This document tracks of the minutes/notes.
+This document tracks the minutes/notes.
 
 See also: [Important Open Library Documents](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/)
 # Meeting Minutes by Year

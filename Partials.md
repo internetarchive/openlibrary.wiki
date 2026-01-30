@@ -2,7 +2,7 @@ Lazy loading components and Partials
 
 ## What are Partials?
 
-In Open Library, we often use an approach called "Lazy Loading" when we want enable the web page to render quickly with only the essential components it needs for it's initial display.
+In Open Library, we often use an approach called "Lazy Loading" when we want to enable the web page to render quickly with only the essential components it needs for its initial display.
 
 However, as the patron scrolls down the page, we may then want to load additional content "on the fly". When this happens, we need some way to load additional html for these components, and we use the **Partials** pattern to accomplish this.
 

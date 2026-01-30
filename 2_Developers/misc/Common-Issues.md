@@ -23,7 +23,7 @@
 ***
 ### Book covers
 
-By default, uploading book covers will work in the local development environment, but some of the existing books might 404 for their covers. This is expected, since now actual images are included in the test database.
+By default, uploading book covers will work in the local development environment, but some of the existing books might 404 for their covers. This is expected, since no actual images are included in the test database.
 
 If you use copydocs ([more info](https://github.com/internetarchive/openlibrary/wiki/Loading-Production-Book-Data)) to import books, these imported books will also 404 on their covers. For these, you can change `coverstore_public_url` in `conf/openlibrary.yml` to https://covers.openlibrary.org/ . This will change the web page to fetch covers from production instead of your local environment.
 

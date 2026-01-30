@@ -15,7 +15,7 @@ V0, which is in progress via [#8236](https://github.com/internetarchive/openlibr
 - Show wikidata photos as options in the author photo editor view
 - Display link to wikipedia on author pages (bonus for linking in the user's language)
 - Display link to author's official site
-- Display links to Goodreads/Twitter/FB/Insta/LinkedIn/Amazaon/etc as the community would find worthy
+- Display links to Goodreads/Twitter/FB/Insta/LinkedIn/Amazon/etc as the community would find worthy
 - An option to search for books with authors born in a certain place
 - Show some awards (tbd what is notable enough)
 - Incorporate alternative names into solr search for authors

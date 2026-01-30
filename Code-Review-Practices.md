@@ -1,4 +1,4 @@
-These are proposed code review guidelines ensure Open Library's code is effective, understandable, maintainable, and secure. They have not yet been ratified by the team.
+These are proposed code review guidelines to ensure Open Library's code is effective, understandable, maintainable, and secure. They have not yet been ratified by the team.
 
 1. - [ ] **Passes CI**; linters, tests, etc
 2. - [ ] Strings are **[internationalized](https://www.w3.org/International)** -- js
