@@ -28,7 +28,7 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 
 ## Build Process
 
-During local development, after making edits to CSS or JS, one must re-compile the build/static assets. There are three ways to do this.
+During local development, after making edits to CSS or JS, re-compile the build/static assets using one of the following methods.
 
 ### One-off build of JS, CSS, and Vue components
 ```sh
@@ -134,7 +134,7 @@ p { margin-bottom: 1rem; }
 .main-header { }
 ```
 
-**Avoid deep nesting.** Deeply nested selectors make the it difficult to trace where styles are coming from and lead to specificity battles. Keep nesting to a minimum.
+**Avoid deep nesting.** Deeply nested selectors make it difficult to trace where styles originate and lead to specificity battles. Keep nesting to a minimum.
 
 ```css
 /* ❌ Deeply nested - hard to track cascade */
@@ -237,19 +237,17 @@ $:render_template("lib/pagination", pagecount, pageindex, "/admin/loans?page=%(p
 
 ## Working with JavaScript
 
-Most javascript files for the Open Library project live in openlibrary/openlibrary/plugins/openlibrary/js. Most of the heavy application lifting is done by `ol.js`. All the custom JavaScripts are combined and includes as `all.js`.
+Most JavaScript files for the Open Library project live in `openlibrary/plugins/openlibrary/js`. The main application logic is handled by `ol.js`. All custom JavaScript files are combined and included as `all.js`.
 
 Open Library uses jQuery and Vue. Some third-party JavaScript libraries are combined and included as `vendor.js`. 
 
 ### Linking New Javascript Files to HTML Templates
 
-A guide by Jaye R.
-
-In this tutorial, I'll walk you through how to hook up a Javascript file to an HTML template in the Open Library code base. I will use my experience working on the 'Meet the Team' page on Open Library as an example.
+This tutorial explains how to connect a JavaScript file to an HTML template in the Open Library codebase, using the 'Meet the Team' page as an example.
 
 #### Step 1: Set up your environment
 
-This tutorial assumes you already have an HTML template and a route created to display it on your browser. Go ahead and run the docker commands to pull up a local instance of the page -- we'll use it later.
+This tutorial assumes you already have an HTML template and a route created to display it in your browser. Run the Docker commands to start a local instance of the page.
 
 #### Step 2: Find where the Javascript files live in the Open Library code
 
@@ -257,15 +255,15 @@ All the Javascript files can be found in a [`js` folder](https://github.com/inte
 
 #### Step 3: Create a Javascript file
 
-Inside the `js folder`, create a new Javascript file. Name it something meaningful -- what will this Javascript be doing? What page is it attached to?
+Inside the `js` folder, create a new JavaScript file with a meaningful name that describes its purpose and the page it attaches to.
 
-    Ex: team.js
+Example: `team.js`
 
-We'll come back to this file in a couple of steps. Next, let's take a closer look at the path the Javascript takes.
+Next, examine how JavaScript files are connected to templates.
 
 #### Step 4: Look at the `index.js` file
 
-This file is the gateway for the Javascript files on Open Library. If you scroll down, somewhere around line 68 is a comment that says `// Initialize some things` and beneath it is a line that says `jQuery`. The code block after it has a bunch of `if statements`. Those `if statements` are what we use to tell the HTML templates to load a Javascript file. A good example to look at is around line 490.
+This file is the gateway for JavaScript files in Open Library. Around line 68, locate the comment `// Initialize some things` and the `jQuery` line that follows. The subsequent code block contains `if` statements that determine which JavaScript files to load based on the HTML template. An example can be found around line 490.
 
 ```js
     // Add functionality for librarian merge request table:
@@ -281,13 +279,13 @@ This file is the gateway for the Javascript files on Open Library. If you scroll
     }
 ```
 
-Let's break this code down. In the first line, we are using DOM manipulation to grab an item from the HTML with a class of `librarian-queue-wrapper` and storing it in a variable called `librarianQueue`. Next, we check if that item exists on the DOM with an `if statement`. If it exists, we want to import the Javascript file associated with `librarianQueue`, which is located at `'./merge-request-table'`.
+This code uses DOM manipulation to select an HTML element with the class `librarian-queue-wrapper` and stores it in a variable called `librarianQueue`. The `if` statement checks whether this element exists in the DOM. If it does, the code imports the JavaScript file associated with `librarianQueue` from `'./merge-request-table'`.
 
 Underneath the import statement, we have another `if statement` and finally, a function from the Javascript file to initialize the librarian queue. If you want, check out the `merge-request-table` folder to see what the functions do. Otherwise, we'll continue setting up our own Javascript in the next step.
 
 #### Step 5: Create the link in the `index.js`
 
-We're going to do the same thing as the `librarianQueue` for the team page. There's a `div` on the team page template where the filtered cards will go -- I'll grab and use that in the `if statement`. If the `div` exists, import the Javascript on the `team` file we made earlier. Note that it's the location of the `team` file, not just the name.
+Apply the same pattern as `librarianQueue` for the team page. Locate the `div` in the team page template where the filtered cards will appear, and use it in the `if` statement. If the `div` exists, import the `team` JavaScript file. Note that the import path refers to the file location, not just the filename.
 
 ```js
     // Add functionality to the team page for filtering members:
@@ -315,14 +313,13 @@ This function will contain all of the Javascript the HTML template needs.
     }
 ```
 
-And that's it! When you build the Javascript with `docker compose run --rm home make js`, or with the watch script `docker compose run --rm home npm run-script watch`,
-and reload the HTML template in the browser you should see "Hooked up" in the console.
+After building the JavaScript with `docker compose run --rm home make js` or the watch script `docker compose run --rm home npm run-script watch`, reload the HTML template in the browser. You should see "Hooked up" in the console.
 
 <hr>
 
 ### vendor.js and third party libraries
 
-All third-party JavaScripts are added in the `vendor/js`_ directory in the repository and `static/build/vendor.js` is generated by combining these  JavaScripts. The files included in `static/build/vendor.js` are specified in a shell script `static/js/vendor.jsh`.
+All third-party JavaScript files are added to the `vendor/js` directory in the repository. The `static/build/vendor.js` file is generated by combining these JavaScript files, with the included files specified in the shell script `static/js/vendor.jsh`.
 
 To include a new third-party library:
 
@@ -336,11 +333,11 @@ $ make js
 
 ### all.js and custom JavaScripts
 
-All the custom JavaScript files are put in the repo at `openlibrary/plugins/openlibrary/js`. All these JavaScript files are combined to generate `build/js/all.js`.
+All custom JavaScript files are located at `openlibrary/plugins/openlibrary/js`. These files are combined to generate `build/js/all.js`.
 
-The order in which these files are included is determined by the sort order of the names. In general, it is a bad idea to depend on the order of files loaded.
+The inclusion order is determined by the sort order of filenames. Avoid depending on the load order of files.
 
-If you make any changes to any of the JavaScript files, see [Building CSS and JS](#building-css-and-js) to regenerate `build/js/all.js`.
+If you modify any JavaScript files, see [Building CSS and JS](#building-css-and-js) to regenerate `build/js/all.js`.
 
 <a name="routing-and-templates"></a>
 ## Routing and Templates
@@ -357,7 +354,7 @@ If you make any changes to any of the JavaScript files, see [Building CSS and JS
 
 ## Components
 
-As of Q3 2025, staff has been discussing standardizing around Lit as a lightweight framework for developing web components to manage our more intricate experiences. In preparation of such a move, we're beginning to document some of our existing candidate components here (which we hope will be useful irrespective of whether we adopt Lit):
+As of Q3 2025, the team is considering standardizing around Lit as a lightweight framework for developing web components to manage complex user experiences. In preparation for this potential transition, existing candidate components are being documented here:
 
 - [My Books Dropper](https://github.com/internetarchive/openlibrary/blob/f3f705066c53556778bf8e6e9a523d166f650629/components/my-book-dropper.md)
 
@@ -375,7 +372,7 @@ To add a new Router to Open Library, refer to the tutorial in our [plugins READM
 
 ## Partials
 
-In some cases, we may want a page to load quickly with a minimal template and then fetch more components using javascript after the page finishes loading. For instance, on the books page, we try to fetch and show book prices in a sidebar, but this component can be slow to load, so instead of fetching this data on the backend and returning it along with the template, we augment the template with javascript instructions to load a Partial after the minimal book page is finished loading:
+In some cases, a page should load quickly with a minimal template, then fetch additional components using JavaScript after the initial page load. For example, on the books page, book prices in the sidebar can be slow to load. Instead of fetching this data on the backend and returning it with the template, the template includes JavaScript instructions to load a Partial after the minimal book page finishes loading:
 
 <img width="244" alt="Screenshot 2024-05-07 at 11 44 58 AM" src="https://github.com/internetarchive/openlibrary/assets/978325/a2cab857-4650-40be-9173-7ccc3d4dfc79">
 
@@ -414,7 +411,7 @@ In order for the data-infused partial to be rendered within a template, you’ll
 
 Refer to: https://github.com/internetarchive/openlibrary/blob/master/docker/README.md
 
-While running the oldev container, gunicorn is configured to auto-reload modified files. To see the effects of your changes in the running container, the following apply:
+While running the oldev container, Gunicorn automatically reloads modified files. To see the effects of your changes:
 
 * Editing python files or web templates: see [Working with HTML](#working-with-html).
 * Working on frontend CSS or JS: see [Building CSS and JS](#building-css-and-js).
@@ -422,12 +419,12 @@ While running the oldev container, gunicorn is configured to auto-reload modifie
 
 ### Beware of bundle sizes
 
-When adding CSS content, while testing you may face an error such as this for example:
+When adding CSS content, you may encounter an error like this:
 
 ```text
  FAIL static/build/page-plain.css: 18.81KB > maxSize 18.8KB (gzip)
 ```
-This is telling you that your changes have increased the amount of CSS loaded, more than the required amount. This can lead to performance degradation so note that it should be avoided wherever possible (or be well justified!).
+This indicates that your changes have increased the CSS payload beyond the allowed limit. This can lead to performance degradation and should be avoided unless well justified.
 
 These problems are especially a concern for [CSS files on the critical path](https://www.smashingmagazine.com/2015/08/understanding-critical-css/). Always consider placing styles in an JavaScript entrypoint file e.g. `<file_name>--js.less` and load it inside `static/css/js-all.less` via `@import`. This CSS will only get loaded via JavaScript and has a much higher bundlesize threshold.
 
@@ -436,7 +433,7 @@ These problems are especially a concern for [CSS files on the critical path](htt
 We support both Firefox and Chromium-based browsers on desktop and mobile (IOS and Android).
 
 ### Internet Explorer 11
-As of May 14, 2021, Internet Explorer is in 10th (after Opera, Amazon Silk, and YaBrowser) with .32% (~1,172 patrons). Nearly of those all are IE11.
+As of May 14, 2021, Internet Explorer accounts for 0.32% of traffic (~1,172 patrons), ranking 10th behind Opera, Amazon Silk, and YaBrowser. Nearly all IE traffic is from IE11.
 
 In short:
 * Things should _function_ in IE11

@@ -12,11 +12,11 @@
 
 ### The Backend
 
-OpenLibrary is developed on top of the Infogami wiki system, which is itself built on top of the web.py Python web framework and the Infobase database framework.
+Open Library is built on the Infogami wiki system, which is itself built on the web.py Python web framework and the Infobase database framework.
 
 - [Overview of Backend Web Technologies](https://openlibrary.org/about/tech)
 
-Once you've read the overview of OpenLibrary Backend technologies, it's highly encouraged you read the developer primer which explains how to use Infogami (and its database, Infobase).
+After reading the overview of Open Library backend technologies, read the developer primer explaining how to use Infogami and its database, Infobase.
 
 - [Infogami Developer Tutorial](https://openlibrary.org/dev/docs/infogami)
 
@@ -30,7 +30,7 @@ If you want to dive into the source code for Infogami, see the [Infogami repo](h
 <a name="memcache"></a>
 ### Memcache
 
-- Infobase queries get cached in memcache. In the dev instance, there is a single-node memcache instance that you can test by connecting to it:
+- Infobase queries are cached in memcached. In the dev instance, a single-node memcached instance is available for testing:
 
 ```python
 $ docker compose run --rm home python
@@ -85,7 +85,7 @@ to **DELETE** a memcached entry:
 <a name="database"></a>
 ### Database
 
-- You should never work directly with the database, all the data are indeed managed by Open Library through *infobase*, but, if you are brave and curious, here you can find some useful info.
+- You should not work directly with the database. All data is managed by Open Library through *infobase*. However, if you need to access the database directly, the following information may be useful.
 
 - The first thing you have to know is that Open Library is based on a [triplestore](https://en.wikipedia.org/wiki/Triplestore) database running on *Postgres*.
 
@@ -103,7 +103,7 @@ Every raw contains:
 id | key | type | latest_revision | created | last_modified
 ---|-----|------|-----------------|---------|---------------
 
-- It is useful identify the `id` of some particular types: `/type/author` `/type/work` `/type/edition` `/type/user`
+- It is useful to identify the `id` of specific types: `/type/author`, `/type/work`, `/type/edition`, `/type/user`
 
 ```sql
 openlibrary=# SELECT * FROM thing WHERE key='/type/author' OR key='/type/edition' OR key='/type/work' OR key='/type/user';
@@ -145,7 +145,7 @@ openlibrary=# SELECT count(*) as count FROM thing WHERE type='22';
 | **WARNING: This section is very out of date and needs to be re-written. |
 | -- |
 
-Occasionally, new tables get added to the Open Library database and some existing tables get altered. Scripts are provided to migrate the existing dev instances to the new schema.
+Occasionally, new tables are added to the Open Library database and existing tables are altered. Scripts are provided to migrate existing dev instances to the new schema.
 
 To migrate an existing dev instance:
 
@@ -154,7 +154,7 @@ $ python setup.py shell
 $ python scripts/migrate_db.py
 ```
 
-This will look at the current database schema, identify its version, and upgrade it to the latest version.
+This examines the current database schema, identifies its version, and upgrades it to the latest version.
 
 <a name="using-the-open-library-website"></a>
 
@@ -164,7 +164,7 @@ This will look at the current database schema, identify its version, and upgrade
 | **WARNING: This section is likely out of date and might need to be re-written. |
 | -- |
 
-- Currently, we use reCAPTCHA v2, which validates users based on the "I'm not a robot" checkbox. 
+- Open Library uses reCAPTCHA v2, which validates users based on the "I'm not a robot" checkbox. 
 
 - To develop with reCAPTCHA v2 locally, for testing new user signups and edits that require a user to prove they are human, you will need to [sign up for a reCAPTCHA API key pair](https://www.google.com/recaptcha/admin#list) from Google Developers (Google account required): `https://developers.google.com/recaptcha/docs/display`
 
@@ -175,14 +175,14 @@ This will look at the current database schema, identify its version, and upgrade
 | **Label**   | *Local OL dev* |
 | **Domains** | *0.0.0.0* |
 
-- All reCAPTCHA v2 API keys work for local testing, so you do not need to enter the actual OpenLibrary domain. For example, `0.0.0.0` will work for the purpose of local development:
+- All reCAPTCHA v2 API keys work for local testing, so you do not need to enter the actual Open Library domain. For example, `0.0.0.0` works for local development:
 
 - Once you have generated the keys, add them to your local `conf/openlibrary.yml` file by filling in the public and private keys under the `plugin_recaptcha` section.
 
-- From within the Docker container, restart the Open Library service via `sudo systemctl restart ol-web`. You can simply run `docker compose restart` as well for the same.
+- From within the Docker container, restart the Open Library service with `sudo systemctl restart ol-web`, or run `docker compose restart`.
 
 ### Caching
-The home page is cached by default. To clear the cache of any page in cache run the following command:
+The home page is cached by default. To clear the cache for any page, run the following command:
 ```sh
 docker compose restart memcached
 ```

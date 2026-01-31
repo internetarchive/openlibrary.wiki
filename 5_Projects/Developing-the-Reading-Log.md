@@ -8,17 +8,17 @@ For information on using the My Books Dropper, [go here](https://docs.google.com
 
 ## The Patron's Experience
 
-When a patron clicks on their `My Book` main navigation button, they're brought to the url `/account/books` and shown `My Books` overview that provides a summary of their loans, lists, reading log, and more:
+When a patron clicks the `My Books` main navigation button, they are taken to `/account/books` and shown the `My Books` overview, which provides a summary of their loans, lists, reading log, and more:
 
 ![image](https://github.com/internetarchive/openlibrary/assets/978325/443c20ef-c8b0-4e61-986f-ade8ef7aaade)
 
 ## Templates
 
-The html template that renders the `My Books` experiences is called [books.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html). This base template is used to render a variety of different my books pages consists of a left sidebar menu that looks like this:
+The HTML template that renders the `My Books` experience is [books.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html). This base template renders various My Books pages and includes a left sidebar menu:
 
 ![image](https://github.com/internetarchive/openlibrary/assets/978325/f30466ce-ddf2-42e7-8582-438875b96b46)
 
-The `books.html` template also contains rules for deciding what primary content and sub-templates will be rendered to the right-side of the menu, e.g.:
+The `books.html` template also defines rules for determining which primary content and sub-templates are rendered to the right of the menu:
 
 ![image](https://github.com/internetarchive/openlibrary/assets/978325/3c2c28e8-5e8f-46ae-b7ee-3670a983271c)
 
@@ -37,9 +37,9 @@ The main `books.html` base template is used to render the patron's...
 
 ## Routing
 
-As explained in the Patron's Experience section above, when a patron clicks on their My Books button, they will be brought to `/account/books` which will then redirect to `/people/{openlibrary_username}/books`. The routers that handles these redirects is defined in https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/account.py#L792-L811. These redirects route to another set of routes defined in the mybooks.py plugin: https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23-L44. These routers essentially look for any url pattern of the form `/people/{openlibrary_username}/{path}` and uses a controller in the same file, a class called `MyBooksTemplate` (defined on https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L184-L368) to render the appropriate my books view (such as overview, loans, loan history, reading log, lists, an individual list, etc).  
+As explained in the Patron's Experience section, when a patron clicks the My Books button, they are taken to `/account/books`, which redirects to `/people/{openlibrary_username}/books`. The router that handles these redirects is defined in https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/account.py#L792-L811. These redirects route to another set of routes defined in the `mybooks.py` plugin: https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23-L44. These routers look for URL patterns of the form `/people/{openlibrary_username}/{path}` and use the `MyBooksTemplate` (defined at https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L184-L368) to render the appropriate My Books view (overview, loans, loan history, reading log, lists, an individual list, etc.).  
 
-Depending on the `{path}` specified within the url, different models may be used to prepare and fetch data and different sub-templates will ultimately be within the `books.html` base template. Within the `MyBooksTemplate`, a variable named `key` is used to make determinations based on the `{path}` about what data to fetch and what sub-templates to render .
+Depending on the `{path}` specified in the URL, different models may be used to prepare and fetch data, and different sub-templates will be rendered within the `books.html` base template. Within `MyBooksTemplate`, a variable named `key` is used to determine what data to fetch and which sub-templates to render based on the `{path}`.
 
 ## Example Data Flow
 
@@ -63,11 +63,11 @@ For a complete, minimal example of adding a new page or view to the My Books sys
 
 ## Extending the Reading Log: An (outdated) example
 
-NOTE: This section is now outdated as much of the routing and controller logic has been moved out of `plugins/upstream/account.py` and in to `plugins/upstream/mybooks.py`, into the `MyBooksTemplate`. Still, this section is useful to see how we went about extending the functionality of the Reading Log page to add the ability to search for books on your currently reading, want to read, and already reading shelves.
+**Note:** This section is outdated because much of the routing and controller logic has been moved from `plugins/upstream/account.py` to `plugins/upstream/mybooks.py` within `MyBooksTemplate`. This section remains useful for understanding how to extend the Reading Log functionality, such as adding the ability to search books on the Currently Reading, Want to Read, and Already Read shelves.
 
 In [#5080](https://github.com/internetarchive/openlibrary/issues/5080), you can read through a slightly unrealistic example of adding Search filtering capabilities to the Reading Log:
 
-By unrealistic, we mean that this proposal currently will not work as implemented because book titles, authors, and the other data we'd like to search for are not kept in our ReadingLog db table, only the OL identifiers. We may be able to achieve this with solr in the future. But assuming we did have the desired info in our database (and as a thought exercise):
+This proposal will not work as implemented because book titles, authors, and other searchable data are not stored in the ReadingLog database table—only the Open Library identifiers. This may be achievable with Solr in the future. But assuming we did have the desired info in our database (and as a thought exercise):
 
 1. First, we'd need to update the Reading Log html template (https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html) to include a search box (design task). For a first version, we'd probably use an html form which submits a GET search query , similar to what we have on the author's page: https://openlibrary.org/authors/OL7283091A
 ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (1)](https://user-images.githubusercontent.com/978325/115574144-38ef9c80-a276-11eb-9ff9-5c53f78e45cb.png). In the future, we might want to use javascript (similar to how we the real-time Search box works at the top of the website):

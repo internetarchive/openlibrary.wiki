@@ -1,6 +1,6 @@
 # Documentation Guide
 
-Welcome to the Open Library documentation guide. Whether you're searching for information related to Solr or wondering where to contribute new content, this document provides a comprehensive overview of our documentation sources and guidelines.
+Welcome to the Open Library documentation guide. Whether you are searching for information related to Solr or wondering where to contribute new content, this document provides a comprehensive overview of documentation sources and guidelines.
 
 ## Contributing to Open Library Documentation
 
@@ -17,7 +17,7 @@ Welcome to the Open Library documentation guide. Whether you're searching for in
 
 ### Editing Documentation Locally
 
-If you're using advanced features like embedding videos, you'll want to use this method instead of editing in the web interface.
+If you are using advanced features like embedding videos, use this method instead of editing in the web interface.
 
 1. Clone the Open Library wiki repository: `git clone https://github.com/internetarchive/openlibrary.wiki.git`.
 2. Install the pre-commit hooks: `pre-commit install`.
@@ -27,9 +27,9 @@ If you're using advanced features like embedding videos, you'll want to use this
 
 ## Search for Documentation
 
-When looking for information within Open Library's documentation, you have several options.
+When searching for information within Open Library's documentation, you have several options.
 
-Let's look at some examples for searching "solr":
+Here are examples for searching "solr":
 
 | Location | Description |
 | --- | --- |

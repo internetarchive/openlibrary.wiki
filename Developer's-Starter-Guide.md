@@ -15,13 +15,13 @@ Now you're ready to understand how the code is structured within Open Library.
 
 ## Approach
 
-Working backwards from what you see on the site. In this guide, we're going to work backwards from what visitors see on the Open Library website and then explore the sequence of actions (the "lifecycle") that takes place in order for the html to be served.
+This guide follows a "working backwards" approach, starting from what visitors see on the Open Library website and then exploring the sequence of actions (the "lifecycle") that takes place to serve the HTML.
 
 ## The Anatomy of the Site
 
 ### HTML Templates
 
-When a patron navigates through the Open Library website and requests pages (like the screenshot pictured below), the patron will be served "rendered" html content from the [`openlibrary/templates`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates) directory.
+When a patron navigates the Open Library website and requests pages (like the screenshot pictured below), the patron is served "rendered" HTML content from the [`openlibrary/templates`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates) directory.
 
 <img width="500" alt="Screenshot 2024-09-04 at 6 12 47 AM" src="https://github.com/user-attachments/assets/8f8de2d6-e255-492d-8552-3e11b69c50fc">
 
@@ -36,7 +36,7 @@ Here are a few examples of common templates:
 > [!NOTE]  
 > Some pages, like the /books page, are first-class "registered" [Infogami](https://openlibrary.org/dev/docs/infogami) [`types`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/type) and are powered through the Infogami wiki framework that runs Open Library. This is true for `books`, `authors`, `lists`, and a few other types. Because these are first-class registered types handled by infogami, You won't find [plugin](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) controllers for them in Open Library. Their html templates can be found in the special [`templates/type`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/type) directory. When Open Library notices a url containing a key for one of these special types, infogami fetches the corresponding object from the database and passes it as `page` straight into the template. So for the books page, which is [`templates/type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html), the `page` value defined in its [`$def with (page, ...)`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html#L1) header is actually a [`book` edition or work object](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/models.py#L44) whose properties are defined [here](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/models.py#L44).
 
-You may notice that most the html pages within the templates folder don't include the `<html>`, `<head>`, and `<footer>` sections of the website, just the contents of the body. This is because Open Library is set up such that nearly all `page` templates get automatically wrapped by the [`site`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/site.html) template.
+Most HTML pages within the templates folder do not include the `<html>`, `<head>`, and `<footer>` sections of the website—only the body content. Open Library automatically wraps nearly all `page` templates with the [`site`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/site.html) template.
 
 ### The Site Wrapper
 
@@ -53,7 +53,7 @@ The variable section of the `site` that changes depending on the requested `page
 
 ### How a Page Gets Rendered
 
-When we want to serve a rendered template to a visitor, we typically use the [`render_template()`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52) function. The first argument of `render_template` will be be the name of the page-specific html template we want to be rendered and injected into the `site` body. The rest of the parameters to `render_template`, after the filename of the template, are used to pass variables from python into the corresponding html template file, as defined in the template's header.
+To serve a rendered template to a visitor, use the [`render_template()`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52) function. The first argument is the name of the page-specific HTML template to render and inject into the `site` body. The remaining parameters pass variables from Python into the corresponding HTML template file, as defined in the template's header.
 
 For instance, imagine we have a simple template called `templates/book.html` which requires a `book_title`, a `bookcover_url`, and an `author_name`. Such a template might look like:
 
@@ -96,11 +96,11 @@ When we call `render_template('book', ...)` we are fetching the `templates/book.
 
 ## Managing Large Templates
 
-When a single template becomes too large and unmanageable, or when the programmer recognizes an opportunity to clean up a template by factoring-out common or shared pieces of logic, they may choose to break a template into smaller logical components and move them into their own separate micro-templates. These micro-templates can live beside other templates in the `templates/` directory. If these micro-templates are very self-contained and make sense to be rendered as their own widget, such the `QueryCarousel`, you might consider saving your template in the `macros` directory, which is folder of templates that have a few additional special properties.
+When a template becomes too large, or when common logic can be factored out, templates can be broken into smaller logical components and moved into separate micro-templates. These micro-templates can live in the `templates/` directory. If a micro-template is self-contained and functions as a standalone widget (such as `QueryCarousel`), consider saving it in the `macros` directory—a folder of templates with additional special properties.
 
 ## [Macros](https://openlibrary.org/dev/docs/infogami#anchor7)
 
-When refactoring, a programmer may decide it makes sense to move the code to the `macros` directory. A `macro` is simply a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. You can read more about macros in our very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7). 
+When refactoring, you may decide to move code to the `macros` directory. A `macro` is a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. For more information about macros, see the very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7). 
 
 Here's what the infogami edit UI looks like for a collection:
 <img width="610" alt="Screenshot 2024-09-04 at 8 31 02 AM" src="https://github.com/user-attachments/assets/a74e9582-5cc4-456b-bcdd-b5fcde5f50c7">
@@ -110,11 +110,11 @@ Here's what the page looks like when it's rendered with a macro:
 
 ## Next: Understanding controllers & routers
 
-So far, by extrapolating from what's written in this guide, we hope you've learned how you may be able to:
-1. Find the corresponding html template file for an Open Library webpage somewhere in the `templates/` directory
-2. How to make a change to the site wrapper, should you need to e.g. change the header or footer
-2. In theory, add a new template and render it... But from where?
+Based on this guide, you should now be able to:
+1. Find the corresponding HTML template file for an Open Library webpage in the `templates/` directory
+2. Make changes to the site wrapper (for example, modifying the header or footer)
+3. Add a new template and render it... But from where?
 
-The next step is learning where to add our `render_template(...)` code and how to connect a url that a patron visits with logic to respond to this request.
+The next step is learning where to add `render_template(...)` code and how to connect a URL that a patron visits with logic to respond to the request.
 
 To answer this question, you'll want to proceed to the [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme).
