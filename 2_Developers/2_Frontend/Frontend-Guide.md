@@ -358,6 +358,347 @@ As of Q3 2025, the team is considering standardizing around Lit as a lightweight
 
 - [My Books Dropper](https://github.com/internetarchive/openlibrary/blob/f3f705066c53556778bf8e6e9a523d166f650629/components/my-book-dropper.md)
 
+### Working with Web Components
+
+Open Library uses [Lit](https://lit.dev/) for building web components. Lit is a lightweight library that makes it easy to create fast, reactive components with declarative templates. Web components provide true encapsulation via Shadow DOM, meaning styles don't leak in or out, no need for BEM naming conventions.
+
+### Basic Component Structure
+
+Here's a minimal Lit component template:
+
+```js
+import { LitElement, html, css } from 'lit';
+
+/**
+ * A brief description of what this component does.
+ * 
+ * @element ol-example
+ * @fires ol-example:change - Fired when the value changes
+ * 
+ * @example
+ * <ol-example label="Click me"></ol-example>
+ */
+class OlExample extends LitElement {
+  static properties = {
+    /** The label text to display */
+    label: { type: String },
+    /** Whether the component is disabled */
+    disabled: { type: Boolean, reflect: true },
+  };
+
+  static styles = css`
+    :host {
+      display: block;
+    }
+    :host([disabled]) {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  `;
+
+  constructor() {
+    super();
+    this.label = '';
+    this.disabled = false;
+  }
+
+  render() {
+    return html`
+      <button @click=${this._handleClick}>
+        ${this.label}
+      </button>
+    `;
+  }
+
+  _handleClick() {
+    this.dispatchEvent(new CustomEvent('ol-example:change', {
+      detail: { label: this.label },
+      bubbles: true,
+      composed: true,
+    }));
+  }
+}
+
+customElements.define('ol-example', OlExample);
+```
+
+### API Design
+
+**Start narrow—it's easy to add, hard to remove.** Only expose properties and attributes that are immediately needed. A minimal API is easier to maintain and less likely to break.
+
+**Use kebab-case for attribute names.** HTML attributes are case-insensitive, so kebab-case is the standard convention and matches native HTML patterns.
+
+```js
+/* ✅ Kebab-case, semantic names */
+static properties = {
+  isOpen: { type: Boolean, attribute: 'is-open' },
+  maxResults: { type: Number, attribute: 'max-results' },
+};
+
+/* ❌ Avoid camelCase */
+static properties = {
+  isOpen: { type: Boolean, attribute: 'isOpen' },  // Won't work as expected
+};
+```
+
+**Boolean attributes should use presence = true.** Following HTML conventions, a boolean attribute's presence means true, and its absence means false. Don't require `="true"` or `="false"`.
+
+```html
+<!-- ✅ Boolean attribute patterns -->
+<ol-dialog open>...</ol-dialog>        <!-- open = true -->
+<ol-dialog>...</ol-dialog>             <!-- open = false -->
+<ol-button disabled>Click</ol-button>  <!-- disabled = true -->
+
+<!-- ❌ Don't require explicit true/false -->
+<ol-dialog open="true">...</ol-dialog>
+```
+
+### HTML & Semantics
+
+**Provide accessible names.** Every interactive element needs an accessible name. Prefer visible text, fall back to `aria-label` or `aria-labelledby` when needed.
+
+```js
+/* ✅ Accessible names */
+html`
+  <!-- Visible text provides the name -->
+  <button>Add to reading list</button>
+  
+  <!-- Icon-only button needs aria-label -->
+  <button aria-label="Close dialog">
+    <svg>...</svg>
+  </button>
+  
+  <!-- Reference another element's text -->
+  <h2 id="dialog-title">Confirm deletion</h2>
+  <div role="dialog" aria-labelledby="dialog-title">...</div>
+`
+```
+
+### Accessibility
+
+**Use appropriate ARIA roles.** Match the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) for the widget pattern you're implementing. Common patterns include dialog, menu, tabs, and combobox.
+
+```js
+/* ✅ Dialog with proper ARIA */
+render() {
+  return html`
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="title"
+    >
+      <h2 id="title">${this.heading}</h2>
+      <div>${this.content}</div>
+    </div>
+  `;
+}
+```
+
+**Use aria-live for dynamic announcements.** When content updates that users need to know about (like search results or error messages), use `aria-live` regions.
+
+```js
+/* ✅ Announce search results to screen readers */
+html`
+  <div aria-live="polite" aria-atomic="true">
+    ${this.results.length} results found
+  </div>
+`
+```
+
+**Use aria-busy during loading states.** This tells assistive technology to wait before announcing content.
+
+```js
+/* ✅ Loading state */
+html`
+  <div aria-busy=${this.loading}>
+    ${this.loading
+      ? html`<span>Loading...</span>`
+      : html`<ul>${this.items.map(item => html`<li>${item}</li>`)}</ul>`
+    }
+  </div>
+`
+```
+
+**Reflect interactive states with ARIA.** Use `aria-expanded`, `aria-selected`, `aria-pressed`, etc. to communicate state to assistive technology.
+
+```js
+/* ✅ Expandable section */
+html`
+  <button
+    aria-expanded=${this.isOpen}
+    aria-controls="panel"
+    @click=${() => this.isOpen = !this.isOpen}
+  >
+    ${this.heading}
+  </button>
+  <div id="panel" ?hidden=${!this.isOpen}>
+    ${this.content}
+  </div>
+`
+```
+
+### Keyboard Navigation
+
+**Ensure tab order matches visual order.** Don't use positive `tabindex` values. Use `tabindex="0"` to add non-interactive elements to the tab order, and `tabindex="-1"` for programmatic focus.
+
+**Enter and Space activate buttons.** Native `<button>` elements handle this automatically. If you use a non-button element, add keyboard handlers.
+
+```js
+/* ✅ Prefer native button */
+html`<button @click=${this._handleClick}>Action</button>`
+
+/* If you use a div */
+html`
+  <div
+    role="button"
+    tabindex="0"
+    @click=${this._handleClick}
+    @keydown=${(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this._handleClick();
+      }
+    }}
+  >
+    Action
+  </div>
+`
+```
+
+**Arrow keys navigate composite widgets.** For tabs, menus, and listboxes, arrow keys move between options while Tab moves focus out of the widget. Home/End jump to first/last items.
+
+**Escape closes overlays.** Dialogs, dropdowns, and popovers should close on Escape.
+
+```js
+connectedCallback() {
+  super.connectedCallback();
+  this._handleKeydown = (e) => {
+    if (e.key === 'Escape' && this.open) {
+      this.open = false;
+    }
+  };
+  document.addEventListener('keydown', this._handleKeydown);
+}
+
+disconnectedCallback() {
+  super.disconnectedCallback();
+  document.removeEventListener('keydown', this._handleKeydown);
+}
+```
+
+**Provide visible focus indicators.** Never remove focus outlines without providing an alternative. Use `:focus-visible` to show outlines only for keyboard navigation.
+
+```css
+/* ✅ Visible focus */
+button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* ❌ Never do this without an alternative */
+button:focus {
+  outline: none;
+}
+```
+
+**Trap focus in modal dialogs.** When a modal is open, Tab should cycle through focusable elements within the modal, not escape to the page behind.
+
+### Styling
+
+**Use Open Library design tokens.** Import tokens from our LESS files (`colors.less`, `font-families.less`, etc.) to maintain visual consistency. See the CSS section for details on semantic tokens.
+
+```js
+/* ✅ Use CSS custom properties mapped from tokens */
+static styles = css`
+  :host {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+  }
+  
+  button {
+    background: var(--color-primary);
+    border-radius: var(--border-radius-button);
+  }
+`;
+```
+
+### Events
+
+**Use CustomEvent with a detail payload.** This is the standard way to emit data from a component.
+
+```js
+/* ✅ CustomEvent with detail */
+this.dispatchEvent(new CustomEvent('ol-book:selected', {
+  detail: { 
+    bookId: this.bookId,
+    title: this.title,
+  },
+  bubbles: true,
+  composed: true, // Crosses shadow DOM boundary
+}));
+```
+
+**Use kebab-case event names with component prefix.** This prevents naming collisions and makes it clear which component emitted the event.
+
+```js
+/* ✅ Namespaced, kebab-case */
+'ol-search:submit'
+'ol-dialog:close'
+'ol-carousel:slide-change'
+
+/* ❌ Avoid generic or camelCase names */
+'submit'       // Conflicts with native event
+'slideChange'  // Inconsistent with HTML conventions
+```
+
+**Document all emitted events.** Include events in the component's JSDoc so consumers know what to listen for.
+
+```js
+/**
+ * Search input with autocomplete.
+ * 
+ * @element ol-search-input
+ * @fires ol-search:input - Fired on each keystroke, detail: { query: string }
+ * @fires ol-search:submit - Fired when search is submitted, detail: { query: string }
+ * @fires ol-search:clear - Fired when input is cleared
+ */
+```
+
+### Slots
+
+**Use slots for flexible content composition.** Slots allow consumers to inject content into your component.
+
+```js
+/* ✅ Named and default slots */
+render() {
+  return html`
+    <div class="card">
+      <header>
+        <slot name="header"></slot>
+      </header>
+      <div class="content">
+        <slot></slot> <!-- Default slot -->
+      </div>
+      <footer>
+        <slot name="footer"></slot>
+      </footer>
+    </div>
+  `;
+}
+```
+
+```html
+<!-- Usage -->
+<ol-card>
+  <h3 slot="header">Book Title</h3>
+  <p>Main content goes in the default slot.</p>
+  <button slot="footer">Borrow</button>
+</ol-card>
+```
+
+> [!NOTE]  
+> Web component adoption at Open Library began in 2024 and is ongoing. When modifying existing jQuery/vanilla JS widgets, consider whether migrating to a web component would be beneficial.
+
 ## URL Routing
 
 Are you trying to find an existing Router within our `plugins/`? You can try to [lookup the url pattern here](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#list-of-all-routes) or via https://dev.openlibrary.org/developers/routes to find out which view class is responsible for generating the template with which you wish to work. Some routes may pass through Open Library (to Infogami) and actually be handled generically by Infogami. This is true for routes like `/books/OL..M/:title` whose route patterns you can see registered at the bottom of `openlibrary/core/models.py`. You may note, most of the url routing is handled within [openlibrary/plugins](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins). Each view class specifies whether it returns json or if it returns a template. If it returns a template, the first argument should be the template's path (relative to the `templates/` directory) where it lives. The values following the template name are variables passed into the template (that the template will have access to). 
