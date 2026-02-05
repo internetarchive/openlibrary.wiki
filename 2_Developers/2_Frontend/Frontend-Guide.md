@@ -362,7 +362,7 @@ As of Q3 2025, the team is considering standardizing around Lit as a lightweight
 
 Open Library uses [Lit](https://lit.dev/) for building web components. Lit is a lightweight library that makes it easy to create fast, reactive components with declarative templates. Web components provide true encapsulation via Shadow DOM, meaning styles don't leak in or out, no need for BEM naming conventions.
 
-### Basic Component Structure
+#### Basic Component Structure
 
 Here's a minimal Lit component template:
 
@@ -422,7 +422,7 @@ class OlExample extends LitElement {
 customElements.define('ol-example', OlExample);
 ```
 
-### API Design
+#### API Design
 
 **Start narrow—it's easy to add, hard to remove.** Only expose properties and attributes that are immediately needed. A minimal API is easier to maintain and less likely to break.
 
@@ -453,7 +453,7 @@ static properties = {
 <ol-dialog open="true">...</ol-dialog>
 ```
 
-### HTML & Semantics
+#### HTML & Semantics
 
 **Provide accessible names.** Every interactive element needs an accessible name. Prefer visible text, fall back to `aria-label` or `aria-labelledby` when needed.
 
@@ -474,7 +474,7 @@ html`
 `
 ```
 
-### Accessibility
+#### Accessibility
 
 **Use appropriate ARIA roles.** Match the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) for the widget pattern you're implementing. Common patterns include dialog, menu, tabs, and combobox.
 
@@ -537,7 +537,7 @@ html`
 `
 ```
 
-### Keyboard Navigation
+#### Keyboard Navigation
 
 **Ensure tab order matches visual order.** Don't use positive `tabindex` values. Use `tabindex="0"` to add non-interactive elements to the tab order, and `tabindex="-1"` for programmatic focus.
 
@@ -603,7 +603,7 @@ button:focus {
 
 **Trap focus in modal dialogs.** When a modal is open, Tab should cycle through focusable elements within the modal, not escape to the page behind.
 
-### Styling
+#### Styling
 
 **Use Open Library design tokens.** Import tokens from our LESS files (`colors.less`, `font-families.less`, etc.) to maintain visual consistency. See the CSS section for details on semantic tokens.
 
@@ -622,7 +622,7 @@ static styles = css`
 `;
 ```
 
-### Events
+#### Events
 
 **Use CustomEvent with a detail payload.** This is the standard way to emit data from a component.
 
@@ -664,7 +664,7 @@ this.dispatchEvent(new CustomEvent('ol-book:selected', {
  */
 ```
 
-### Slots
+#### Slots
 
 **Use slots for flexible content composition.** Slots allow consumers to inject content into your component.
 
