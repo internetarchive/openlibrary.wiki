@@ -4,24 +4,24 @@ For legacy documentation, please check the [Open Library Archives](https://openl
 
 ## Introduction
 
-If you encounter recurring metadata errors on Open Library editions, works, or authors; notice duplicate authors that should be merged; find fake books that should be deleted; or want to import missing books from other sources, these tasks can be handled by `bot accounts`.
+If you encounter recurring metadata errors on Open Library editions, works, or authors; notice duplicate authors that should be merged; find fake books that should be deleted; or want to import missing books from other sources, these tasks can be handled by bot accounts.
 
-Open Library `bot accounts` make HTTP POSTs to work, author, edition, and subject pages to correct metadata or create/import new records (books, authors, book covers) in bulk. 
+Open Library bot accounts make HTTP POSTs to work, author, edition, and subject pages to correct metadata or create and import new records (books, authors, book covers) in bulk. 
 
 ## Applying for a Bot Account
 
-To apply for a privileged `bot account`:
+To apply for a privileged bot account:
 1. [Register a new Open Library account](https://openlibrary.org/account/create) that meets these guidelines:
-   - The `bot account` must be **separate** from your personal Open Library account.
+   - The bot account must be **separate** from your personal Open Library account.
    - The username must end with "Bot" (for example, `WorkBot`, `ImportBot`).
-   - These conventions enable [filtering `Recent Changes` by `bot`s](https://openlibrary.org/recentchanges#bots) to identify changes made by `bot account`s. Bots perform repetitive operations at high frequency and would overwhelm the list if shown alongside human edits.
-2. Open a GitHub issue and ask a site `admin` (for example, @mekarpeles or @hornc) to grant `bot` privileges to your account and [add it to the `"API" usergroup`](http://openlibrary.org/usergroup/api?m=edit).
+   - These conventions enable [filtering Recent Changes by bots](https://openlibrary.org/recentchanges#bots) to identify changes made by bot accounts. Bots perform repetitive operations at high frequency and would overwhelm the list if shown alongside human edits.
+2. Open a GitHub issue and ask a site admin (for example, @mekarpeles or @hornc) to grant bot privileges to your account and [add it to the "API" usergroup](http://openlibrary.org/usergroup/api?m=edit).
 
 # Getting Started: Rules
 
 **Question:** I have a bot account. Can I start fixing thousands of problems immediately?
 
-**Answer:** Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the https://github.com/internetarchive/openlibrary-bots repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as the reviewer. 
+**Answer:** Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the https://github.com/internetarchive/openlibrary-bots repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as a reviewer. 
 
 ***
 
@@ -33,7 +33,7 @@ To apply for a privileged `bot account`:
 
 **Question:** I have written a bot. Am I ready to run it?
 
-**Answer:** If your bot script is ready, fork the https://github.com/internetarchive/openlibrary-bots repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles have reviewed and approved your script, or your bot privileges may be revoked.
+**Answer:** If your bot script is ready, fork the https://github.com/internetarchive/openlibrary-bots repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles has reviewed and approved your script, or your bot privileges may be revoked.
 
 *** 
 
@@ -49,13 +49,13 @@ Instead of making POSTs directly to API endpoints using a `bot account`, use the
 
 ## Bot Account Etiquette
 
-Avoid using `bot accounts` directly for one-off changes from the command line. Instead, code changes into `bot scripts` and check them into the [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots) repository. This allows the team to review what changes were made, debug issues, and update or re-apply logic as needed.
+Avoid using bot accounts directly for one-off changes from the command line. Instead, code changes into bot scripts and check them into the [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots) repository. This allows the team to review what changes were made, debug issues, and update or re-apply logic as needed.
 
 ## Example Bots
 
-[Here's an example by @hornc of a `bot` which uses `openlibrary-client` for merging works/editions and updating records in bulk](https://github.com/hornc/catharbot).
+[Here's an example by @hornc of a bot that uses openlibrary-client for merging works and editions and updating records in bulk](https://github.com/hornc/catharbot).
 
-The following **legacy examples** used `api.py` (now deprecated) instead of `openlibrary-client`. They illustrate what Open Library `bot`s do, how they are written, and how they are used. Refer to the [openlibrary-client documentation](https://github.com/internetarchive/openlibrary-client) for modern examples:
+The following **legacy examples** used `api.py` (now deprecated) instead of openlibrary-client. They illustrate what Open Library bots do, how they are written, and how they are used. Refer to the [openlibrary-client documentation](https://github.com/internetarchive/openlibrary-client) for modern examples:
 
 - [Daniel's IdentifierBot](http://github.com/dmontalvo/IdentifierBot/blob/master/fastadder.py)
 - [Ben's Goodreads bot](https://github.com/internetarchive/openlibrary/blob/master/scripts/2010/04/import_goodreads_ids.py)
@@ -66,4 +66,4 @@ The following **legacy examples** used `api.py` (now deprecated) instead of `ope
 
 Migrated to https://github.com/internetarchive/openlibrary/issues/2863
 
-Also see [`Ideas for new bots`](https://github.com/internetarchive/openlibrary-bots/labels/Ideas%20for%20new%20bots)
+Also see [Ideas for new bots](https://github.com/internetarchive/openlibrary-bots/labels/Ideas%20for%20new%20bots).
