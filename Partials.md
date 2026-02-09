@@ -1,4 +1,4 @@
-Lazy loading components and Partials
+# Lazy Loading Components and Partials
 
 ## What are Partials?
 

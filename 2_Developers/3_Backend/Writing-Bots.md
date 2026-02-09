@@ -2,13 +2,13 @@
 
 For legacy documentation, please check the [Open Library Archives](https://openlibrary.org/dev/docs/bots?v=12). Most Bot code now lives at https://github.com/internetarchive/openlibrary-bots
 
-# Introduction
+## Introduction
 
 If you encounter recurring metadata errors on Open Library editions, works, or authors; notice duplicate authors that should be merged; find fake books that should be deleted; or want to import missing books from other sources, these tasks can be handled by `bot accounts`.
 
 Open Library `bot accounts` make HTTP POSTs to work, author, edition, and subject pages to correct metadata or create/import new records (books, authors, book covers) in bulk. 
 
-# Applying for a `bot account`
+## Applying for a Bot Account
 
 To apply for a privileged `bot account`:
 1. [Register a new Open Library account](https://openlibrary.org/account/create) that meets these guidelines:
@@ -41,17 +41,17 @@ To apply for a privileged `bot account`:
 
 **Answer:** Yes. If your bot adds new or updated metadata from files, commit those files with your script to https://github.com/internetarchive/openlibrary-bots.
 
-# `openlibrary-client` Library
+## openlibrary-client Library
 
 Instead of making POSTs directly to API endpoints using a `bot account`, use the official Python client library [`openlibrary-client`](https://github.com/internetarchive/openlibrary-client), which streamlines metadata updates and bot development. The older `openlibrary/api.py` library has been deprecated in favor of the easier and safer `openlibrary-client`.
 
 - [Click here for instructions on installing and using the openlibrary-client](https://github.com/internetarchive/openlibrary-client).
 
-# `Bot account` Etiquette 
+## Bot Account Etiquette
 
 Avoid using `bot accounts` directly for one-off changes from the command line. Instead, code changes into `bot scripts` and check them into the [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots) repository. This allows the team to review what changes were made, debug issues, and update or re-apply logic as needed.
 
-# Example `Bot`s
+## Example Bots
 
 [Here's an example by @hornc of a `bot` which uses `openlibrary-client` for merging works/editions and updating records in bulk](https://github.com/hornc/catharbot).
 
@@ -62,7 +62,8 @@ The following **legacy examples** used `api.py` (now deprecated) instead of `ope
 - [AMillarBot](http://openlibrary.org/people/AMillarBot)
 - [oclcBot, by Bruce Washburn](http://openlibrary.org/people/oclcBot)
 
-# `Bot` Opportunities
+## Bot Opportunities
+
 Migrated to https://github.com/internetarchive/openlibrary/issues/2863
 
 Also see [`Ideas for new bots`](https://github.com/internetarchive/openlibrary-bots/labels/Ideas%20for%20new%20bots)

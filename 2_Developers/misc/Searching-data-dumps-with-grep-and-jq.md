@@ -16,11 +16,15 @@ The file currently contains approximately 8,487,789 lines and continues to grow.
 
 If you search for items that appear on every line (such as key, type, author, or revision), the entire 3 GB file will be output. Use `-c` to get a count of matching lines instead.
 
-`rg -z -c type a.txt.gz`
+```sh
+rg -z -c type a.txt.gz
+```
 
 This takes about 5 seconds to complete. Most useful queries return overwhelming amounts of data, so you will want to limit the results further. If you ran the `Maurice Sendak` search above, you may have noticed it returned every line containing that name—including his Open Library author ID (OL366346A), Wikipedia page data, bios of people influenced by him, and authors who collaborated with him. The first search narrows results to a reasonable size, then you can refine the shortlist of entries.
 
-`rg -z 'Maurice Sendak' a.txt.gz | cut -f5 | jq .name`
+```sh
+rg -z 'Maurice Sendak' a.txt.gz | cut -f5 | jq .name
+```
 
 This extracts the 5th item on each line (the data in JSON format), then `jq` prints only the name from each entry.
 
@@ -34,7 +38,10 @@ This page can be expanded with worked examples for tasks useful to the Open Libr
 
 https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options 
 
-case insensitive searches: `rg -z -i 'irvine welsh' a.txt.gz`
+case insensitive searches:
+```sh
+rg -z -i 'irvine welsh' a.txt.gz
+```
 
 Useful regular expressions for matching things that can vary slightly in spelling, and using `-o` to only output the bits that match
 

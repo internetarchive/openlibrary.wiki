@@ -36,25 +36,29 @@ docker compose run --rm home npm run build-assets
 ```
 
 ### One-off build each time a change is made
-JS: 
+JS:
 ```sh
 docker compose run --rm home make js
 ```
-CSS: 
+
+CSS:
 ```sh
 docker compose run --rm home make css
 ```
 
 ### Use a watch script to monitor for changes and build as necessary
-JS 
+
+JS:
 ```sh
 docker compose run --rm home npm run-script watch
 ```
-CSS
+
+CSS:
 ```sh
 docker compose run --rm home npm run-script watch:css
 ```
-Vue
+
+Vue:
 ```sh
 docker compose run --rm home npx vue-cli-service build --watch --no-clean --mode production --dest static/build/components/production --target wc --name ol-CoversNew openlibrary/components/CoversNew.vue
 ```
@@ -323,13 +327,13 @@ All third-party JavaScript files are added to the `vendor/js` directory in the r
 
 To include a new third-party library:
 
-* Add that library in [vendor/js](http://github.com/internetarchive/openlibrary/tree/master/vendor/js) in the repository
-* Add an entry in [static/js/vendor.jsh](http://github.com/internetarchive/openlibrary/tree/master/static/upstream/js/vendor.jsh)
-* Generate `vendor.js` by running `make`:
-```sh
-$ make js
-```
-* Commit vendor.jsh and the library added to the repository
+1. Add that library in [vendor/js](http://github.com/internetarchive/openlibrary/tree/master/vendor/js) in the repository
+2. Add an entry in [static/js/vendor.jsh](http://github.com/internetarchive/openlibrary/tree/master/static/upstream/js/vendor.jsh)
+3. Generate `vendor.js` by running `make`:
+   ```sh
+   make js
+   ```
+4. Commit vendor.jsh and the library added to the repository
 
 ### all.js and custom JavaScripts
 
@@ -342,9 +346,9 @@ If you modify any JavaScript files, see [Building CSS and JS](#building-css-and-
 <a name="routing-and-templates"></a>
 ## Routing and Templates
 
-- OpenLibrary is rendered using [Templetor](http://webpy.org/docs/0.3/templetor) templates, part of the [web.py](http://webpy.org/) framework.
+- Open Library is rendered using [Templetor](http://webpy.org/docs/0.3/templetor) templates, part of the [web.py](http://webpy.org/) framework.
 
-- The repository you cloned on your local machine is mounted at /openlibrary in docker. If you make template changes to files locally, the OpenLibrary instance in the virtual machine should automatically pick up those changes.
+- The repository you cloned on your local machine is mounted at /openlibrary in docker. If you make template changes to files locally, the Open Library instance in the virtual machine should automatically pick up those changes.
 
 - The home page is rendered by [templates/home/index.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), and its controller is [plugins/openlibrary/home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L18).
 

@@ -39,7 +39,7 @@ If I recall @hank and @judec informed me the `openlibrary` metadata key is actua
 
 For any given `openlibrary_edition`, you can use this ID to pull the MARC record from Open Library to verify metadata matches. Alternatively, if you have a book on Archive.org (for example, `jungleauthoritat00sinc`) with an `openlibrary_edition` of `OL3561303M`, you can retrieve the JSON API data at https://openlibrary.org/books/OL3561303M.json to check the values without needing the MARC record.
 
-# OpenLibrary
+# Open Library
 ```json
 {
   covers: [253146],

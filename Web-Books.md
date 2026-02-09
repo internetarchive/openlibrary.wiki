@@ -1,4 +1,6 @@
-This is an outline for [#9625](https://github.com/internetarchive/openlibrary/issues/9625)
+# Web Books
+
+This is an outline for [#9625](https://github.com/internetarchive/openlibrary/issues/9625).
 
 First, read http://openlibrary.org/trusted-book-providers.
 
@@ -10,8 +12,7 @@ First, read http://openlibrary.org/trusted-book-providers.
 - Using the Import Queue to import Web Books
 - The json schema (providers) for Web Books
 
-Open Library Web Book Guidelines
-================================
+## Open Library Web Book Guidelines
 
 ### Current scope of web books
 
