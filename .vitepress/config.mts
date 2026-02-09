@@ -11,6 +11,9 @@ const vitePressConfigs = {
   ignoreDeadLinks: [/^https?:\/\/localhost/], // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar-@aom01.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
+  sitemap: {
+    hostname: 'https://docs.openlibrary.org/'
+  },
   vite: {
     build: { chunkSizeWarningLimit: 2000 }, // To avoid warnings in development
     plugins: [pagefindPlugin()]
@@ -19,13 +22,13 @@ const vitePressConfigs = {
     // This is a problem for our docker docs and contributing guide.
     // Perhaps when v2 of vitepress is out of alpha we can use the default search.
     // Until then you'll need to use the npm run docs:preview command to preview the docs with search
-},
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [{ text: "Home", link: "/" }],
     logo: "https://openlibrary.org/static/images/openlibrary-logo-tighter.svg",
     search: { provider: "local" },
-    siteTitle:  "Docs", // Used in the navbar on top left
+    siteTitle: "Docs", // Used in the navbar on top left
 
     socialLinks: [
       {
