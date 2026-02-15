@@ -630,6 +630,7 @@ static styles = css`
 
 **Use CustomEvent with an object detail payload.** This is the standard way to emit data from a component. Always wrap detail in an object so the payload stays extensible without breaking changes.
 
+```js
 /* ✅ CustomEvent with object detail */
 this.dispatchEvent(new CustomEvent('ol-book-select', {
   detail: { 
@@ -639,6 +640,7 @@ this.dispatchEvent(new CustomEvent('ol-book-select', {
   bubbles: true,
   composed: true, // Crosses shadow DOM boundary
 }));
+```
 
 **Use kebab-case event names with ol-<component>-<action> format.** This prevents naming collisions and makes it clear which component emitted the event.
 
