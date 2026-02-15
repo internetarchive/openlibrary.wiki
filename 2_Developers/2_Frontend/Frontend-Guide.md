@@ -626,6 +626,50 @@ static styles = css`
 `;
 ```
 
+#### Events
+
+**Use CustomEvent with an object detail payload.** This is the standard way to emit data from a component. Always wrap detail in an object so the payload stays extensible without breaking changes.
+
+```js
+/* ✅ CustomEvent with object detail */
+this.dispatchEvent(new CustomEvent('ol-book-select', {
+  detail: { 
+    bookId: this.bookId,
+    title: this.title,
+  },
+  bubbles: true,
+  composed: true, // Crosses shadow DOM boundary
+}));
+```
+
+**Use kebab-case event names with `ol-<component>-<action>` format.** This prevents naming collisions and makes it clear which component emitted the event.
+
+```js
+/* ✅ Namespaced, kebab-case: ol-<component>-<action> */
+'ol-search-submit'
+'ol-dialog-close'
+'ol-carousel-slide-change'
+
+/* ❌ Avoid generic, camelCase, or colon-separated names */
+'submit'         // Conflicts with native event
+'slideChange'    // Inconsistent with HTML conventions
+'update:page'    // Vue convention, not standard for web components
+'ol-search:submit' // Colons are not part of the convention
+```
+
+**Document all emitted events.** Include events in the component's JSDoc so consumers know what to listen for.
+
+```js
+/**
+ * Search input with autocomplete.
+ * 
+ * @element ol-search-input
+ * @fires ol-search-input - Fired on each keystroke. detail: { query: string }
+ * @fires ol-search-submit - Fired when search is submitted. detail: { query: string }
+ * @fires ol-search-clear - Fired when input is cleared
+ */
+```
+
 #### Slots
 
 **Use slots for flexible content composition.** Slots allow consumers to inject content into your component.
