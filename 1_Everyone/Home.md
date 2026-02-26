@@ -9,11 +9,11 @@ You can read more about the vision and mission of the Open Library [here](https:
 
 You can read our full [year-by-year history here](https://docs.openlibrary.org/History.html)
 
-# Meet the Team
+## Meet the Team
 
 As of 2024, the Open Library program is directed by Mek Karpeles and staffed by Drini Cami, Jim Champ, and Scott Barnes, with significant support from Lisa Seaberg from Patron Services. The project enjoys contributions from volunteers spanning more than 20 nations.
 
-# Frequently Asked Questions
+## Frequently Asked Questions
 
 Don't see what you're looking for? Check [questions asked by contributors on Github](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+cache+label%3A%22Type%3A+Question%22+) or [submit your own question](https://github.com/internetarchive/openlibrary/issues/new?assignees=&labels=Type%3A+Question%2C+Needs%3A+Triage%2C+Needs%3A+Lead%2C+Needs%3A+Community+Discussion&projects=&template=question_template.md&title=)
 
@@ -29,11 +29,11 @@ Don't see what you're looking for? Check [questions asked by contributors on Git
 - How do I find the right [CSS file](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#working-with-css) to add style rules?
 - [How do I rebuild css & js assets after I make changes?](https://docs.openlibrary.org/2_Developers/2_Frontend/Frontend-Guide.html#building-css-and-js)
 
-# Recipes
+## Recipes
 
 Please see the [Coding Recipes](../Coding-Recipes.md) guide for coding recipes, magic incantations, and other patterns.
 
-# Fellowships
+## Fellowships
 
 The Internet Archive’s Open Library Fellowship is a flexible, self-designed independent study which pairs volunteers with mentors to lead development of a high impact feature for OpenLibrary.org.
 
@@ -41,10 +41,10 @@ Most fellowship programs last one or more months and are flexible, according to 
 
 [List of Fellowship Opportunities](https://github.com/orgs/internetarchive/projects/9/views/1)
 
-## Funding Opportunities
+### Funding Opportunities
 
 Occasionally, funding for fellowships is made possible through Google Summer of Code or Internet Archive Summer of Code & Design.
 
-## Expressing Interest
+### Expressing Interest
 
 If you’re interested in contributing as an Open Library Fellow and receiving mentorship, you can [apply using this form](https://docs.google.com/forms/d/1mVTLDfDd0RM7c7ZaX6qyuTW3A3tZ4BafuzxvkYf2NDE/edit) or email <openlibrary@archive.org> for more information.

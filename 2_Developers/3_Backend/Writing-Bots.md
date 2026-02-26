@@ -18,7 +18,7 @@ To apply for a privileged bot account:
    - These conventions enable [filtering Recent Changes by bots](https://openlibrary.org/recentchanges#bots) to identify changes made by bot accounts. Bots perform repetitive operations at high frequency and would overwhelm the list if shown alongside human edits.
 2. Open a GitHub issue and ask a site admin (for example, @mekarpeles or @hornc) to grant bot privileges to your account and [add it to the "API" usergroup](http://openlibrary.org/usergroup/api?m=edit).
 
-# Getting Started: Rules
+## Getting Started: Rules
 
 **Question:** I have a bot account. Can I start fixing thousands of problems immediately?
 
@@ -42,17 +42,17 @@ To apply for a privileged bot account:
 
 **Answer:** Yes. If your bot adds new or updated metadata from files, commit those files with your script to <https://github.com/internetarchive/openlibrary-bots>.
 
-## openlibrary-client Library
+### openlibrary-client Library
 
 Instead of making POSTs directly to API endpoints using a `bot account`, use the official Python client library [`openlibrary-client`](https://github.com/internetarchive/openlibrary-client), which streamlines metadata updates and bot development. The older `openlibrary/api.py` library has been deprecated in favor of the easier and safer `openlibrary-client`.
 
 - [Click here for instructions on installing and using the openlibrary-client](https://github.com/internetarchive/openlibrary-client).
 
-## Bot Account Etiquette
+### Bot Account Etiquette
 
 Avoid using bot accounts directly for one-off changes from the command line. Instead, code changes into bot scripts and check them into the [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots) repository. This allows the team to review what changes were made, debug issues, and update or re-apply logic as needed.
 
-## Example Bots
+### Example Bots
 
 [Here's an example by @hornc of a bot that uses openlibrary-client for merging works and editions and updating records in bulk](https://github.com/hornc/catharbot).
 
@@ -63,7 +63,7 @@ The following **legacy examples** used `api.py` (now deprecated) instead of open
 - [AMillarBot](http://openlibrary.org/people/AMillarBot)
 - [oclcBot, by Bruce Washburn](http://openlibrary.org/people/oclcBot)
 
-## Bot Opportunities
+### Bot Opportunities
 
 Migrated to <https://github.com/internetarchive/openlibrary/issues/2863>
 

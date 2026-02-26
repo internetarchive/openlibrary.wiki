@@ -1,26 +1,26 @@
 # Disaster History Log
 
-# Post-Mortems
+## Post-Mortems
 
 This is a legacy document. In 2022, we migrated our process to use [Postmortem Issues](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+label%3A%22Type%3A+Post-Mortem%22) on github.
 
-## How-To
+### How-To
 
 When something goes wrong/unplanned on openlibrary.org, it’s recommended to open a new issue of Type: Post-Mortem (using the issue template -- which should automatically set [Type: Post-Mortem](https://github.com/internetarchive/openlibrary/issues?utf8=%E2%9C%93&q=label%3A%22Type%3A+Post-Mortem%22+) and Priority: 0 and to make sure yourself or someone else is the assignee as the designated notetaker and/or person responsible leading effort.  Please also specify an Affects: label to help others search and/or get up to speed.
 
-## History
+### History
 
 We used to track brief notes about outages and ops issues on <https://github.com/internetarchive/openlibrary/wiki/Disaster-History-Log>. The goal was a searchable log of past events (in case of a repeat emergency). On 2019-12-27 @cdrini + @mekarpeles decided to switch to using github issues with [Type: Post-Mortem](https://github.com/internetarchive/openlibrary/issues?utf8=%E2%9C%93&q=label%3A%22Type%3A+Post-Mortem%22+)  labels to document issues as they are happening (and to post retro reflections).
 
 Outage scenarios in descending order of occurrence:
 
-## Failing BWB Price Lookups
+### Failing BWB Price Lookups
 
 2019-12-27 15:15 PT: `ol-web3` and `ol-web4` failing fetch betterworldbooks prices
 
 BWB switched their product API (e.g. '<https://products.betterworldbooks.com/service.aspx?ItemId=9780142410752>') to only use https (for PCI compliance reasons) and this was breaking Open Library and `urllib2`. The issue was documented in <https://github.com/internetarchive/openlibrary/pull/2779> and we solved by switching to `requests`. When deployed, this still didn't fix on production. The solution was to upgrade `pip` on production machines and installing the latest `pyopenssl` and `cryprography`.
 
-## OpenLibrary Blacklisted by ElasticSearch
+### OpenLibrary Blacklisted by ElasticSearch
 
 2019-03-28 (and the week thereof): **Overloaded ElasticSearch** <https://docs.google.com/document/d/1toBEk01cJ0uUyfOFIxrASlFzX9aPIML3vdj4WAXrxyY/edit#> Open Library was experiencing unresponsive web heads (ol-web3, ol-web4) via haproxy. The reason for the outage was that recent changes have been made with Archive.org Elastic Search so that clients who make many concurrent requests get demoted and queued, so that these requests do not take priority over users making individual requests. It's hypothesized that Open Library (as a whole) is somehow being treated as a single client (instead of Open Library's clients being passed through and treated as individual end-users) and presumably this is resulting in Open Library being penalized for its high volume of searches. The end result is ol-web3 and ol-web4 search requests queue are being queued to the point of the Open Library service becoming unresponsive. Sam was able to discover the issue by attaching `strace` to a single thread of `ol-home` and notice the process was hanging on search dispatch to Archive.org Elastic Search. The solution required unblocking Elastic Search on Archive.org's side. On the ol-web3, debug went like:
 

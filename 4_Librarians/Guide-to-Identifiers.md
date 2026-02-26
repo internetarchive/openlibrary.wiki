@@ -26,7 +26,7 @@ The following tables list Author Identifiers and Edition Identifiers, including 
 | HTID | Hathi Trust ID | e.g. HT123456789 | [Hathi Trust Data](https://www.hathitrust.org/data) |
 | Google ID | Google Books ID | zyTCAlFPjgYC | [Google Books Partner Help](https://support.google.com/books/partner/answer/3474239) |
 
-# Open Library identifiers on Archive.org
+## Open Library identifiers on Archive.org
 
 Archive.org and Open Library items were previously connected using a metadata field called `openlibrary` on Archive.org and a field called `ocaid` on Open Library (short for `Open Content Alliance ID`; see <https://en.wikipedia.org/wiki/Open_Content_Alliance>).
 
@@ -34,11 +34,11 @@ These `openlibrary` IDs became stale and were rarely used. Two new fields were a
 
 If I recall @hank and @judec informed me the `openlibrary` metadata key is actually being used in certain places within our derive pipelines — this code has never been updated to use `openlibrary_edition` and `openlibrary_work`.
 
-## Retrieving Archive.org data for an Open Library identifier
+### Retrieving Archive.org data for an Open Library identifier
 
 For any given `openlibrary_edition`, you can use this ID to pull the MARC record from Open Library to verify metadata matches. Alternatively, if you have a book on Archive.org (for example, `jungleauthoritat00sinc`) with an `openlibrary_edition` of `OL3561303M`, you can retrieve the JSON API data at <https://openlibrary.org/books/OL3561303M.json> to check the values without needing the MARC record.
 
-# Open Library
+## Open Library
 
 ```json
 {
@@ -54,7 +54,7 @@ For any given `openlibrary_edition`, you can use this ID to pull the MARC record
 }
 ```
 
-# Archive.org identifiers
+## Archive.org identifiers
 
 ```xml
 <isbn>9780393977790</isbn>

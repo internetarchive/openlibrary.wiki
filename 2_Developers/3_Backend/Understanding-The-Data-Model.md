@@ -36,13 +36,13 @@ At its core, Infobase relies on two tables: `things` and `data`:
 
 Infogami injects a utility called `site` into web.py's `web.ctx` variable (see [web.py ctx documentation](https://webpy.org/cookbook/ctx)), which maintains information and connections specific to the current client. The `web.ctx.site` utility handles queries and joins, allowing you to request any key from the `things` table, fetch its corresponding data, and leverage the models and functions defined for that thing's type.
 
-# Infogami Database Schema
+## Infogami Database Schema
 
 Every Infogami page on Open Library (anything with a URL) has an associated type. Each type contains a schema that defines which fields can be used and their formats. These schemas generate view and edit templates, which can be further customized as needed. Infogami provides a generic way to create new types through its wiki interface.
 
 Aside from the tables listed [here](#open-library-feature-tables), Open Library essentially has **only two database tables**. By default, they provide basic functionality through Infogami.
 
-## Thing table
+### Thing table
 
 The `thing` table defines [types](https://openlibrary.org/dev/docs/infogami#anchor5) such as editions, works, authors, users, and languages. It also tracks instances of things by their identifiers, registering their IDs in the table.
 
@@ -55,7 +55,7 @@ id       |      key      | type | latest_revision |          created           |
    4     | /type/text    |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
    5     | /type/int     |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
 
-### Data table
+#### Data table
 
 The `data` table maps each type to all associated data.
 
@@ -67,13 +67,13 @@ Entry in a sample data table
 
 Read further about Infogami and type on: <https://openlibrary.org/dev/docs/infogami>
 
-# Open Library Feature Tables
+## Open Library Feature Tables
 
 Open Library has a number of additional tables that are used to support a variety of features.  The DDL for these tables can be found [here](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
 
 ![Screenshot from 2023-12-14 11-19-48](https://github.com/internetarchive/openlibrary/assets/28732543/9542a554-8d6c-4d78-ad7d-c41845ec9af8)
 
-## `bookshelves` and `bookshelves_books`
+### `bookshelves` and `bookshelves_books`
 
 ![Screenshot from 2023-12-14 11-20-02](https://github.com/internetarchive/openlibrary/assets/28732543/2c9f654a-d926-4faf-9db0-499fcc0bf6ae)
 
@@ -81,13 +81,13 @@ These tables store the books on patrons' "Want to Read", "Currently Reading", an
 
 [`bookshelves.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/bookshelves.py) provides functions which interact with the reading log tables.
 
-## `yearly_reading_goals`
+### `yearly_reading_goals`
 
 ![yearly_reading_goals](https://github.com/internetarchive/openlibrary/assets/28732543/51a29f03-25fd-4286-8423-23ae3c8dba1d)
 
 This table stores the target number of books a patron commits to reading in a given year. Functions that interact with the `yearly_reading_goals` table are in [`yearly_reading_goals.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/yearly_reading_goals.py).
 
-## `bookshelves_events`
+### `bookshelves_events`
 
 ![check_ins](https://github.com/internetarchive/openlibrary/assets/28732543/38fdd1e8-07ce-445b-9ca8-2621b54e00e3)
 
@@ -95,7 +95,7 @@ A patron can track the last date they finished any book on their "Already Read" 
 
 Related code can be found in [`bookshelves_events.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/bookshelves_events.py).
 
-## `observations`
+### `observations`
 
 ![observations](https://github.com/internetarchive/openlibrary/assets/28732543/8a1fcfb1-30df-4f58-99f3-a0efb757b09a)
 
@@ -103,19 +103,19 @@ Patrons can provide structured reviews by attaching pre-defined tags to a work. 
 
 The code that interacts with this table, as well as the definitions for the tags, are found in [`observations.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/observations.py).
 
-## `booknotes`
+### `booknotes`
 
 ![booknotes](https://github.com/internetarchive/openlibrary/assets/28732543/41986736-6fdc-4bb6-9bbf-1544fa4ff60e)
 
 A patron can add private notes to any work. The `booknotes` table stores these notes. [`booknotes.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/booknotes.py) contains the code that interacts with this table.
 
-## `ratings`
+### `ratings`
 
 ![ratings](https://github.com/internetarchive/openlibrary/assets/28732543/9f9f000c-9cdc-4aa7-a022-bd4c1855266b)
 
 Patrons can submit star ratings for works. The `ratings` table stores these ratings. See [`ratings.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ratings.py) for related code.
 
-## `community_edits_queue`
+### `community_edits_queue`
 
 ![merge_queue](https://github.com/internetarchive/openlibrary/assets/28732543/9dc1c072-176d-4f54-96b4-3b2ea582a744)
 

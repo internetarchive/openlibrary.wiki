@@ -75,11 +75,11 @@ This forces each mentor to understand what may have changed in 50+ applications 
   * Good: "The Call For Proposals asks for Flask, but there are some cases where the application may benefit from responding asynchronously to requests. For this reason, would a proposal be considered that proposes FastAPI? Otherwise, if staff understands the limitations, I will happily use Flask
   * Not Great: "Can you please review my proposal again and tell me if it's ok now"
 
-# Drafting a Proposal
+## Drafting a Proposal
 
 We're not looking for you to have all the answers. We're looking for honesty, integrity, and well reasoned ideas that are achievable to implement and demonstrate that you have these [fellowship qualities](#fellowship-qualities)
 
-## Requirements
+### Requirements
 
 Your proposal should be **focused**, **thematic**, **realistic**, **timely**, **high-impact**, and **metric-driven**:
 
@@ -94,7 +94,7 @@ e.g.
 * Here are the risks (what could go wrong)
 * Here are my open questions (for mentors)
 
-## Walkthrough
+### Walkthrough
 
 What Does a Good Proposal Look Like?
 
@@ -154,24 +154,24 @@ Show that you have the relevant experience or skills, understand the risks, and 
 
 > Success means establishing a new distribution channel to receive donations, promoting long-term sustainability. We also hope to improve and democratize our holdings by empowering thousands of patrons to participate in book sponsorship. Success looks like 1000 new books that were previously unavailable becoming available for the world and patrons having a way to crowdfund books that may otherwise be inaccessible to them. It hopefully inspires other libraries to try similar programs where patrons have the ability to more directly impact library holdings, which strengthens the whole library ecosystem. We will want analytics in place to see how often the `Sponsor` button is clicked versus how often it converts, as a baseline for how much time we invest supporting the feature.
 
-## Sample
+### Sample
 
 You can view a sample proposal template [here](https://docs.google.com/document/d/1FkKxvI6sbi7Nj42WdVmkHwiycPR3PR_VV44cwHPCOnM/edit#heading=h.z6ne0og04bp5).
 
-## Tips
+### Tips
 
 1. Your application **should not** just be a collection of issues. Group issues into logical themes. For instance, "my theme for phase one of my roadmap is making Open Library more accessible to people in non-US countries".
 2. Ask lots of questions -- some of your ideas may be easy in principle, but hard because Open Library's code base can be difficult to work with, an issue may take longer than expected! Ask mentors how long they think an issue will take, it's one of the most important pieces of value they can offer.
 3. Consider creating Open Library issues proposing features you'd like to include in your application. Get feedback from the community and see whether it's something they also value and will support.
 4. Have an idea of what success means / looks like from the very beginning. How will you know if you've won? Brewster suggests one strategy is, "start with the aspirational blog post and work backwards".
 
-# Selection Process
+## Selection Process
 
 When evaluating GSoC candidates, we create a table and individually rank proposals on a scale of 1-5. We dark out our scores so that other mentors are not influenced by our scores while performing their own independent evaluations. When all staff have voted, we tally up the results and discuss the top candidates.
 
 While evaluating, staff considers aspects like whether the applicant demonstrates [Fellowship Qualities](#fellowship-qualities) and satisfies the [Fellowship Checklist](#fellowship-checklist):
 
-## Fellowship Qualities
+### Fellowship Qualities
 
 When selecting fellows, we try to identify individuals who demonstrate:
 
@@ -181,7 +181,7 @@ When selecting fellows, we try to identify individuals who demonstrate:
 * **Problem Solving**: Figuring out how things work
 * **Communication**: asking as soon as one is blocked or needs help understanding how something works, with the right context and steps one has taken, and taking notes so others can also learn.
 
-## Fellowship Checklist
+### Fellowship Checklist
 
 * [ ] Follows code of conduct and demonstrates commitment to the open source ethos
 * [ ] Demonstrates ability to complete technical tasks mentioned in their proposal
