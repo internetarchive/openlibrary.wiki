@@ -324,7 +324,7 @@ fetch("http://localhost:8080/api/import/ia?identifier=whitenightsother00dostiala
 .then(response => console.log(JSON.stringify(response)))
 ```
 
-#### Python import using `requests`
+#### Python import using `requests` (API)
 
 Note: this requires you to have an existing `requests.session` to use. See [API Authentication](#python-and-requests) details.
 
@@ -342,7 +342,7 @@ response.text  # Verify output
 '{"success": true, "edition": {"key": "/books/OL20M", "status": "matched"}, "work": {"key": "/works/OL10W", "status": "matched"}}'
 ```
 
-#### Using [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
+#### Import using [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
 
 Note: this assumes you already have an authenticated session with `olclient`. See [API Authentication](#openlibrary-client) for details.
 
