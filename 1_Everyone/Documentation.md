@@ -1,28 +1,28 @@
 # Documentation Guide
 
-Welcome to the Open Library documentation guide. Whether you are searching for information related to Solr or wondering where to contribute new content, this document provides a comprehensive overview of documentation sources and guidelines.
+Welcome to the Open Library documentation guide. This document explains where to find documentation and how to contribute new content.
 
 ## Contributing to Open Library Documentation
 
-- Include an appropriate heading at the top of each document like `# Documentation Guide`. This is necessary for better search.
-- The sidebar is generated based on the file location, so make sure to place your documentation in the correct folder.
-- `index.md`'s first heading will be the name down in the sidebar for the parent folder.
+- **Add a top-level heading** to each document (for example, `# Documentation Guide`). This improves search and readability.
+- **Place files in the correct folder.** The sidebar is generated from the documentation file structure, so location determines where content appears.
+- **Use `index.md` to label a section.** The **first heading** in an `index.md` file becomes the sidebar label for its parent folder.
 
-### Via the Web Interface
+## Editing Documentation Locally
 
-1. Visit the [Open Library GitHub Wiki](https://github.com/internetarchive/openlibrary/wiki).
-2. Find the file you want to edit, and click the **Edit** button on the top right-hand corner of the page.
-3. Make your changes, describe them in the **Commit changes** section at the bottom of the page, and click **Save**.
+Use local editing when you need advanced features (such as embedded videos) or prefer not to edit in the web interface.
 
-### Editing Documentation Locally
-
-If you are using advanced features like embedding videos, use this method instead of editing in the web interface.
-
-1. Clone the Open Library wiki repository: `git clone https://github.com/internetarchive/openlibrary.wiki.git`.
-2. Install the pre-commit hooks: `pre-commit install`.
-3. Install the dependencies: `npm i`, and start the documentation server: `npm run docs:dev`.
-4. Open your web browser and navigate to [http://localhost:5173](http://localhost:5173) to view the documentation.
-5. Once you've finished making changes, commit them: `git commit -m "<your commit message>"`.
+1. Clone the Open Library wiki repository:
+   `git clone https://github.com/internetarchive/openlibrary.wiki.git`
+2. Install pre-commit hooks:
+   `pre-commit install`
+3. Install dependencies and start the documentation server:
+   `npm i`
+   `npm run docs:dev`
+4. Test the changes in your browser:
+   [http://localhost:5173](http://localhost:5173)
+5. Commit your changes:
+   `git commit -m "<your commit message>"`
 
 ## Search for Documentation
 
@@ -32,7 +32,7 @@ Here are examples for searching "solr":
 
 | Location                                                                                                     | Description                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Docs Site](https://internetarchive.github.io/openlibrary/)                                                  | Your starting point for documentation. Most guides and instructions are here.                                                                                                                                                                             |
+| [Docs Site](https://docs.openlibrary.org/)                                                                   | Your starting point for documentation. Most guides and instructions are here.                                                                                                                                                                             |
 | [Codebase](https://github.com/internetarchive/openlibrary)                                                   | Markdown docs found directly in the source code.                                                                                                                                                                                                          |
 | [GitHub Repository](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=pullrequests) | Search PRs, Issues, Commits, etc to see how and why things were changed.                                                                                                                                                                                  |
 | [Internet Archive's GitHub org](https://github.com/search?q=org%3Ainternetarchive%20solr&type=code)          | Related repos: [open-library-client](https://github.com/internetarchive/openlibrary-client), [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots), [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians) |
