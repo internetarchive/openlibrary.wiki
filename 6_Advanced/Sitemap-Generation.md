@@ -15,42 +15,50 @@ for more details, you can see <https://openlibrary.org/developers/dumps>.
 
 To generate the Sitemap, execute this code on ol-home:
 
-    ssh ol-home
-    cd /1/var/tmp  # this way you can rsync it from rsync://ol-home/var_1/tmp/
-    python /1/var/lib/openlibrary/deploy/openlibrary/openlibrary/data/sitemap.py ol_dump_works_latest.txt.gz
-    # or is this the right script? /opt/openlibrary/openlibrary/scripts/2009/01/sitemaps/sitemap.py
+```bash
+ssh ol-home
+cd /1/var/tmp  # this way you can rsync it from rsync://ol-home/var_1/tmp/
+python /1/var/lib/openlibrary/deploy/openlibrary/openlibrary/data/sitemap.py ol_dump_works_latest.txt.gz
+# or is this the right script? /opt/openlibrary/openlibrary/scripts/2009/01/sitemaps/sitemap.py
+```
 
 ## Making Sitemaps Live
 
 After the sitemap is generated you need to place it in /1/var/lib/openlibrary/sitemaps
 as defined in /olsystem/etc/nginx/sites-available/openlibrary.conf on ol-www1.
 
-    location ~ ^/static/(docs|tour|sitemaps|jsondumps|images/shelfview|sampledump.txt.gz)(/.*)?$ {
-        root /1/var/lib/openlibrary/sitemaps;
-        autoindex on;
-        rewrite ^/static/(.*)$ /$1 break;
-    }
+```nginx
+location ~ ^/static/(docs|tour|sitemaps|jsondumps|images/shelfview|sampledump.txt.gz)(/.*)?$ {
+    root /1/var/lib/openlibrary/sitemaps;
+    autoindex on;
+    rewrite ^/static/(.*)$ /$1 break;
+}
+```
 
 You can do this using rsync:
 
-    sudo rsync -av rsync://ol-home/var_1/tmp/sitemaps/sitemaps /1/var/lib/openlibrary/sitemaps/
+```bash
+sudo rsync -av rsync://ol-home/var_1/tmp/sitemaps/sitemaps /1/var/lib/openlibrary/sitemaps/
+```
 
 ## Verify Sitemaps Available
 
-    curl -I https://openlibrary.org/static/sitemaps/siteindex.xml.gz
+```http
+curl -I https://openlibrary.org/static/sitemaps/siteindex.xml.gz
 
-    HTTP/1.1 200 OK
-    Server: nginx/1.1.19
-    Date: Wed, 04 Feb 2015 16:48:50 GMT
-    Content-Type: text/plain
-    Content-Length: 14689
-    Last-Modified: Wed, 04 Feb 2015 12:48:06 GMT
-    Connection: keep-alive
-    Accept-Ranges: bytes
+HTTP/1.1 200 OK
+Server: nginx/1.1.19
+Date: Wed, 04 Feb 2015 16:48:50 GMT
+Content-Type: text/plain
+Content-Length: 14689
+Last-Modified: Wed, 04 Feb 2015 12:48:06 GMT
+Connection: keep-alive
+Accept-Ranges: bytes
+```
 
 ## Verify Sitemaps have been copied to appropriate hosts
 
-```sh
+```bash
 #!/bin/bash
 
 SITEINDEX="/1/var/lib/openlibrary/sitemaps/sitemaps/siteindex.xml.gz"
@@ -60,9 +68,7 @@ for SERVER in $SERVERS; do
     echo "Sitemaps on $SERVER were last updated on ${LAST_UPDATED}."
 done
 echo "Ensure that the file dates on servers ($SERVERS) are the first day of the current month."
-```
 
-```txt
 Sitemaps on ol-covers0 were last updated on 2023-07-01.
 Sitemaps on ol-www0 were last updated on 2023-07-01.
 Ensure that the file dates on servers (ol-covers0 ol-www0) are the first day of the current month.
