@@ -245,7 +245,7 @@ If everything looks right, you can write out an explanation of your changes usin
 
 Pull requests often receive feedback; to make [requested changes](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-pull-requests) to your existing pull request:
 
-**1. Make sure your branch is up to date with master:**
+### 1. Make sure your branch is up to date with master
 
 ```sh
 git switch master
@@ -253,7 +253,7 @@ git pull --ff-only upstream master
 git push origin master
 ```
 
-**2. Switch to your branch:**
+### 2. Switch to your branch
 
 ```sh
 git switch your-branch-name
@@ -262,9 +262,9 @@ git rebase master
 
 For more on rebasing, see [Working on Your Branch](#working-on-your-branch).
 
-**3. Make your changes and commit (same as step 3 above)**
+### 3. Make your changes and commit (same as step 3 above)
 
-**4. Push your changes up:**
+### 4. Push your changes up
 
 ```sh
 git push origin HEAD

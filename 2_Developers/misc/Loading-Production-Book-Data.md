@@ -15,7 +15,7 @@ Before you begin, ensure you have:
 
 The import process requires two commands: one to enter your `web` container and one to run the script.
 
-**1. Connect to the Web Container**
+### 1. Connect to the Web Container
 
 From the root of your project directory, open an interactive shell inside the `web` Docker container:
 
@@ -23,7 +23,7 @@ From the root of your project directory, open an interactive shell inside the `w
 docker compose exec -e PYTHONPATH=. web bash
 ```
 
-**2. Run the `copydocs.py` Script**
+### 2. Run the `copydocs.py` Script
 
 Once you have a shell session inside the container, run the script with the ID of the record you want to import.
 

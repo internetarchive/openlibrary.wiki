@@ -68,7 +68,7 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
 
 ### 2020-03-X?
 
-**ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS**
+#### ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS
 
 - <https://docs.docker.com/engine/reference/commandline/tag>
 To do a rollback on `ol-home0`:
@@ -163,7 +163,7 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
 - [ ] Copy files out Docker image and put them on `ol-www1`
 - [ ] Run `~/are_servers_in_sync.sh` to ensure the three servers have the same Docker latest.
 
-**ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS**
+### ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS 2
 
 - <https://docs.docker.com/engine/reference/commandline/tag>
 To do a rollback on `ol-home0`:
