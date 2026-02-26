@@ -22,7 +22,7 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 - **controllers**: in `/openlibrary/plugins/` (maps urls [via regex] → classes w/ GET + POST functions which receive/serve content to clients)
 - **templates**: in `/openlibrary/templates` and `openlibrary/macros`. Macros are special template components because they can be rendered (by librarians + admins) within infogami wiki pages using the syntax:
 
-```
+```text
 {{macros()}}
 ```
 
