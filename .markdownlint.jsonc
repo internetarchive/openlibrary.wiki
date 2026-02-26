@@ -8,7 +8,6 @@
   // This one we need to keep disabled for how we do github flavor
   "MD028": false,
   // TODO: ONE BY one we need to determine if we'll fix these
-  "MD040": false,
   "MD041": false,
   "MD045": false,
   "MD046": false,
