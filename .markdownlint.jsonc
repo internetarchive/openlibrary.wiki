@@ -11,7 +11,6 @@
   // <script setup>, YAML frontmatter, or blockquote callouts before the heading
   "MD041": false,
   // TODO: ONE BY one we need to determine if we'll fix these
-  "MD045": false,
   "MD046": false,
   "MD051": false,
   "MD055": false,

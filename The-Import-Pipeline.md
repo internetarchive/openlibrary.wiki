@@ -19,7 +19,7 @@ In the case of (1) and (3), a final step is performed called "Perform Import / U
 
 ## Import Pipeline Flowchart
 
-<img src="https://user-images.githubusercontent.com/978325/216481234-7c185d46-f369-47d9-bb4e-7474897388e0.png" width="75%" height="75%">
+![Import Pipeline Flowchart](https://user-images.githubusercontent.com/978325/216481234-7c185d46-f369-47d9-bb4e-7474897388e0.png)
 
 ## Automated Import Pipeline
 
