@@ -353,7 +353,7 @@ All custom JavaScript files are located at `openlibrary/plugins/openlibrary/js`.
 
 The inclusion order is determined by the sort order of filenames. Avoid depending on the load order of files.
 
-If you modify any JavaScript files, see [Building CSS and JS](#building-css-and-js) to regenerate `build/js/all.js`.
+If you modify any JavaScript files, see [Building CSS and JS](#build-process) to regenerate `build/js/all.js`.
 
 <a name="routing-and-templates"></a>
 
@@ -775,7 +775,7 @@ Refer to: <https://github.com/internetarchive/openlibrary/blob/master/docker/REA
 While running the oldev container, Gunicorn automatically reloads modified files. To see the effects of your changes:
 
 - Editing python files or web templates: see [Working with HTML](#working-with-html).
-- Working on frontend CSS or JS: see [Building CSS and JS](#building-css-and-js).
+- Working on frontend CSS or JS: see [Building CSS and JS](#build-process).
 - Adding or changing core dependencies => you will most likely need to rebuild both olbase and oldev images. This shouldn't happen too frequently. If you are making this sort of change, you will know exactly what you are doing.
 
 ### Beware of bundle sizes

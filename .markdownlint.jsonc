@@ -12,7 +12,6 @@
   "MD041": false,
   // TODO: ONE BY one we need to determine if we'll fix these
   "MD046": {"style": "fenced"},
-  "MD051": false,
   "MD055": false,
   "MD056": false,
   "MD059": false

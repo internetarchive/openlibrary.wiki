@@ -52,7 +52,7 @@ While the body of each Open Library page may present differently, most pages sha
 
 The top-level html page that is used to define and render the overall structure of every Open Library page is [`templates/site.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site.html). In its definition, this main `site` template calls out to other modular, specific "sub-templates" (such as the [3 described above](#site-subtemplate-examples)) defined within the `templates/site` and `templates/lib` directories, which combine to form the "site". You can [read more](https://webpy.org/cookbook/layout_template) about this "layout template" philosophy in the official web.py documentation, the micro web framework used by Open Library.
 
-The variable section of the `site` that changes depending on the requested `page` is the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39). This `page` is an html template that gets passed in to the `site`. You may wish to review examples in the [Page Templates](#Page_Templates) section.
+The variable section of the `site` that changes depending on the requested `page` is the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39). This `page` is an html template that gets passed in to the `site`. You may wish to review examples in the [Page Templates](#html-templates) section.
 
 ### How a Page Gets Rendered
 

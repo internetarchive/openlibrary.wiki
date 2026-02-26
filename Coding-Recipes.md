@@ -1,7 +1,6 @@
 # Coding Recipes
 
 * [Setup](#the-magic-incantation)
-* [Caching a Function](#Using-Cache)
 * [Fetching Things in Bulk](#fetching-things-in-bulk)
 
 ## The Magic Incantation

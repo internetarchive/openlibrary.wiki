@@ -22,7 +22,7 @@ Before continuing, check our [Performance Monitoring Guide](https://docs.google.
 1. Is [CPU load high on web nodes](https://grafana.us.archive.org/d/b7a222a0-d4fe-49a4-a5c4-b071ce756fda/ol-cluster-load?orgId=1&refresh=1m) and/or is there a [spike in # of transactions](https://sentry.archive.org/organizations/ia-ux/alerts/rules/details/23/)?
     - [Handling Abuse & DDOS (Denial of Service Attack)](https://github.com/internetarchive/olsystem/wiki/DDOS-Guide)
 2. Are `ol-mem*` slow to ssh into? We may want to `/etc/init.d/memcached restart` or even [manually restart bare-metal](https://gnt-webmgr.us.archive.org/cluster/cluster1#virtual_machines) if ssh hangs for more than 3 minutes
-3. Does [homepage cache](#Homepage_Errors) look weird?
+3. Does [homepage cache](#homepage-errors) look weird?
 
 ### Spam
 
@@ -127,7 +127,3 @@ _Solution:_ You can use this the url to hit to clear the homepage memcache entry
 - If there's a database problem, sorry (`ol-db0` primary, `ol-db1` replication, `ol-backup1`)
 - If we're seeing `ol-web1` and `ol-web2` offline, it may be network, upstream, DNS, or a breaking dependency, CHECK [NAGIOS](https://monitor.archive.org/cgi-bin/nagios3/status.cgi?hostgroup=24.openlibrary&style=detail) + alert #ops + #openlibrary. Check the logs in `/var/log/openlibrary/` (esp. `upstart.log`)
 - If you notice a disk filling up rapidly or almost out of space... CREATE A BASILISK FILE (an empty 2GB placeholder `dd`'d file that we can delete and have the ability to `ls`, etc)
-
-- [Is the server having trouble after rebooting?](#Handling_Server_Reboot)
-- [Is OpenLibrary getting slammed with traffic, crawlers, or bad actors?](#Handling_DDOS)
-- [Is Search Overloading archive.org elastic search upstream?](#Overloaded_Search)

@@ -28,7 +28,7 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
   * [Import production data into your local environment](https://docs.openlibrary.org/2_Developers/misc/Loading-Production-Book-Data.html)
   * [Create new users](https://docs.openlibrary.org/6_Advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.html#creating-and-logging-into-new-users)
 * **Lookup Common [Recipes](Coding-Recipes)**  
-  * [Use cache](Using-Cache), [cookies](#setting--unsetting-a-cookie-on-login-or-registration), [fetching from db](https://docs.openlibrary.org/Coding-Recipes.html#fetching-things-in-bulk)
+  * [Use cache](Using-Cache), [cookies](Coding-Recipes#setting--unsetting-a-cookie-on-login-or-registration), [fetching from db](https://docs.openlibrary.org/Coding-Recipes.html#fetching-things-in-bulk)
 * **Participate in the Community**  
   * [Request for a slack invite](https://openlibrary.org/volunteer)
   * [Attend Weekly Community Calls, Tues @ 9a PT](https://docs.openlibrary.org/1_Everyone/Community-Call.html)
@@ -44,7 +44,7 @@ Welcome to the Open Library Handbook! Here you will learn **how to**...
 
 ---
 
-[**Project Management**](#project-management)
+[**Project Management**](2_Developers/index.md#project-management)
 
 1. [Directory of Projects](https://docs.google.com/document/d/1Kliq7Hs8qpTCtAAp7LKSS8ULenX7l5hQADdo3Y6O8Is/)  
 2. [Important Documents by Year](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/)

@@ -5,7 +5,7 @@ Do you have a data set of 10 or even 10,000 books you'd like to import into the 
 This documentation is intended for **developers** writing scripts to programmatically import books and authors into Open Library using the Import APIs.
 
 > [!TIP]
-> If you are a **librarian** and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](#Import-Manually).
+> If you are a **librarian** and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](https://openlibrary.org/librarians).
 
 > [!TIP]
 > If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](https://docs.openlibrary.org/The-Import-Pipeline.html) docs.
@@ -295,7 +295,7 @@ In order for this entire process to work correctly and not produce bad data, we'
 #### Ongoing Automatic Imports
 
 Most qualifying Archive.org books are automatically imported into Open Library through a process calls **ImportBot**. [ImportBot](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py) is a script in the `scripts/` directory which is continuously run via a supervisorctl task on an internal machine called `ol-home`. The script makes a privileged call to [`core/ia.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L358) which queries Archive.org for books which meet import criteria (i.e. have a MARC record, have the right digitization `repub-state`, etc). The call to `core/ia.py`'s `get_candidate_ocaids` returns a list of `ocaids` which are batch-submitted using a queue to <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py> --
-See #3 on [Import Code-Paths](#Import-Code-Paths) above.
+See #3 on [Batch import by JSONL](#batch-importing-jsonl) above.
 
 #### Direct Import by OCAID
 
