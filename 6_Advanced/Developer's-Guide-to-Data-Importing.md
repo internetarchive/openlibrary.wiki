@@ -166,7 +166,7 @@ Here's a list of sourced we've historically imported. Many of the data sets them
 - <https://openlibrary.org/dev/docs/data> - a list of major sources we've imported
 - <https://openlibrary.org/about/help>
 
-# API Authentication for Imports
+## API Authentication for Imports
 
 If you're trying to write a script which uses the import API endpoints on Open Library to import book data, your script will need to first perform authentication.
 
@@ -177,9 +177,9 @@ The manner of your app's authentication depends:
 
 The API examples below assume you have followed the directions in this section to do whatever steps are necessary for authentication.
 
-# NEEDS CLEANUP
+## NEEDS CLEANUP
 
-## Python and `requests`
+### Python and `requests`
 
 The only difference between production and development is the URL of the host: <https://openlibrary.org> for production, and <http://localhost:8080> for development.
 
@@ -210,7 +210,7 @@ At this point, you should be able to see your cookie in `session.cookies`:
 
 If you see a cookie corresponding your user, you can now use `session.post()` to `POST` to the appropriate API.
 
-## openlibrary-client
+### openlibrary-client
 
 See [openlibrary-client configuration](https://github.com/internetarchive/openlibrary-client?tab=readme-ov-file#configuration) for directions on how to install `openlibrary-client` and log in on both production and development.
 
@@ -223,7 +223,7 @@ Follow the configuration directions on the openlibrary-client GitHub repository.
 '/people/openlibrary%2C2024-03-21T05%3A03%3A00%2C10172%5a657abb15a5c469936ec86f420f7b39'
 ```
 
-## `curl`
+### `curl`
 
 Although `curl` lacks the concept of a session, it can store a cookie for later use.
 
@@ -247,9 +247,9 @@ localhost       FALSE   /       FALSE   0       pd
 
 Once this is done, call `curl` with `-b cookies.txt` to use the cookie.
 
-# Import APIs
+## Import APIs
 
-## Submitting ISBNs in Bulk (not currently an option)
+### Submitting ISBNs in Bulk (not currently an option)
 
 Ultimately, we'd like to create an ongoing ISBN import pipeline which discovers book isbns as they are published and imports their metadata into openlibrary.org. This requires 3 steps:
 
@@ -259,7 +259,7 @@ Ultimately, we'd like to create an ongoing ISBN import pipeline which discovers 
 
 improve a general purpose openlibrary.org endpoint which takes `isbn` (10, 13) and imports an item onto Open Library using our Amazon Affiliate API -- this includes logic to make sure only books (i.e. non-book items on amazon, like CDs) get imported and we avoid duplicating existing authors, works, and editions.
 
-### Discovering ISBNS
+#### Discovering ISBNS
 
 We'll want to write bots to discover isbns in web content, such as catalogs and APIs. These bots will live in a dedicated repo called `openlibrary-bots` (<https://github.com/internetarchive/openlibrary-bots>). Each bot will have its own directory in the project with a README.md explaining how to run the bot to harvest isbns. I imagine the community will work on several bots (Amazon bots, Goodreads bots, Google Books bots, Better World Books bots, etc) which continuously look at sources at some regular interval to discover new isbns.
 
@@ -276,28 +276,28 @@ For instance, let’s say we want to create a bot which discovers isbns from Ama
 4) Create a new Archive.org item within the <https://archive.org/details/ol_data> collection named after your bot or data source, where your isbns will live (e.g. for our example `amazon-new-arrivals-bot` consider making a new item on Archive.org called `amazon-new-arrivals-isbns` within the `ol_data` collection). Add the url of this bot's archive.org item (where isbns will get uploaded/submitted) to the bot README.
 5) Add a few basic unit tests to ensure the software is working correctly (e.g. it works correctly against a static amazon page)
 
-#### Submitting ISBNs in Bulk
+##### Submitting ISBNs in Bulk
 
 Please do not run this list of isbns directly against our <https://openlibrary.org/isbn/:isbn`> API because it is highly rate-limited. Instead, @hornc is writing a [`modern-import-bot`](https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot) designed to take safely lists of isbns (from a specified archive.org item) and queue the isbns up to be safely imported into Open Library.
 
 As a result, once your bot has collected a list of isbns for a certain time period, the first step is to upload the isbns to its Archive.org item (which should have been created in step #1 and named according to the bot which generated the isbns -- e.g. <https://archive.org/details/amazon-new-arrivals-isbns> within the <https://archive.org/details/ol_data> collection) as `<date>_<source>_isbns.csv` -- e.g. `2019-06-25_amazon_isbns.csv`
 
-#### Updating ISBN Import
+##### Updating ISBN Import
 
 In order for this entire process to work correctly and not produce bad data, we'll need to first make change to the isbn import endpoint to prevent duplication. For instance, to make sure only books (i.e. non-book items on amazon, like CDs) get imported and we avoid duplicating existing authors, works, and editions.
 
-## Import by OCAID
+### Import by OCAID
 
-### Background
+#### Background
 
 `ocaid` stands for [Open Content Alliance Identifier](https://en.wikipedia.org/wiki/Open_Content_Alliance). The name was coined when Internet Archive and other groups institutions around the world worked together to create an ID system they could universally share for accessing books. Today, `ocaid` means the equivalent of Archive.org identifier. When you go to, e.g., <https://archive.org/details/ol_data>, `ol_data` is the `ocaid` / Archive.org identifier. This section deals with importing Archive.org book items (by their `ocaid` / Archive.org identifier) into Open Library.
 
-### Ongoing Automatic Imports
+#### Ongoing Automatic Imports
 
 Most qualifying Archive.org books are automatically imported into Open Library through a process calls **ImportBot**. [ImportBot](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py) is a script in the `scripts/` directory which is continuously run via a supervisorctl task on an internal machine called `ol-home`. The script makes a privileged call to [`core/ia.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L358) which queries Archive.org for books which meet import criteria (i.e. have a MARC record, have the right digitization `repub-state`, etc). The call to `core/ia.py`'s `get_candidate_ocaids` returns a list of `ocaids` which are batch-submitted using a queue to <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py> --
 See #3 on [Import Code-Paths](#Import-Code-Paths) above.
 
-### Direct Import by OCAID
+#### Direct Import by OCAID
 
 If you are sufficiently privileged, you can import an Archive.org id into Open Library using the <https://openlibrary.org/api/import/ia> endpoint (which will require [authentication](Developer's-Guide-to-Data-Importing#api-authentication-for-imports)). This endpoint works both on production and in the local development environment, with the development endpoint being located at <http://localhost:8080/api/import/ia>.
 
@@ -308,7 +308,7 @@ By default, the only required argument is `identifier`, which specifies the `oca
 - `require_marc`: requires a [MARC record](#marc-records). Defaults to true.
 - `force_import`: force the record to import. Defaults to false.
 
-#### JavaScript import using `fetch`
+##### JavaScript import using `fetch`
 
 Once you have [authenticated](Developer's-Guide-to-Data-Importing#api-authentication-for-imports) and logged into the relevant account on production/development via the web browser in which you're running the JavaScript, you can import an ocaid using the following recipe:
 
@@ -324,7 +324,7 @@ fetch("http://localhost:8080/api/import/ia?identifier=whitenightsother00dostiala
 .then(response => console.log(JSON.stringify(response)))
 ```
 
-#### Python import using `requests` (API)
+##### Python import using `requests` (API)
 
 Note: this requires you to have an existing `requests.session` to use. See [API Authentication](#python-and-requests) details.
 
@@ -342,7 +342,7 @@ response.text  # Verify output
 '{"success": true, "edition": {"key": "/books/OL20M", "status": "matched"}, "work": {"key": "/works/OL10W", "status": "matched"}}'
 ```
 
-#### Import using [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
+##### Import using [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
 
 Note: this assumes you already have an authenticated session with `olclient`. See [API Authentication](#openlibrary-client) for details.
 
@@ -357,7 +357,7 @@ r = ol.session.post(import_url, data=import_data)
 r.text  # Verify import
 ```
 
-#### Shell import using `curl`
+##### Shell import using `curl`
 
 Note: this requires your session cookie in `cookies.txt`. see [API Authentication](#curl) for details.
 
@@ -371,13 +371,13 @@ Importing [whitenightsother00dostiala](https://archive.org/details/whitenightsot
 {"success": true, "edition": {"key": "/books/OL20M", "status": "matched"}, "work": {"key": "/works/OL10W", "status": "matched"}}
 ```
 
-### Bulk Import by OCAID
+#### Bulk Import by OCAID
 
 Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by ocaid.
 
 **NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://docs.openlibrary.org/6_Advanced/archive.org-↔-Open-Library-synchronisation.html). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
-## Batch importing JSONL
+### Batch importing JSONL
 
 Sufficiently privileged patrons can make use of a bulk import endpoint at `/import/batch/new`, which accepts a plain text file of JSONL, with one import per line, e.g.:
 
@@ -388,9 +388,9 @@ Sufficiently privileged patrons can make use of a bulk import endpoint at `/impo
 
 Such imports will be pre-validated so one can see in advance which records may be problematic. `#` characters are also allowed at the start of the line as a comment, even though this is not valid JSONL. Imports should be formatted according to the [import schema](https://github.com/internetarchive/openlibrary-client/tree/master/olclient/schemata). For the notes associating the PR that added this feature, see <https://github.com/internetarchive/openlibrary/pull/8122>.
 
-## MARC Records
+### MARC Records
 
-### Bulk MARC Import
+#### Bulk MARC Import
 
 We are in the process of expanding the `api/import/ia` endpoint functionality.
 
@@ -405,7 +405,7 @@ e.g. <http://www.archive.org/download/trent_test_marc/180221_ItemID_Test_001.mrc
 5. We'll have to exposed a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (w/o IA book item)
 6. Add `"local_id": ["urn:trent:12345"]`key to openlibrary book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API from
 
-### Importing Partner MARCs with Local ID Barcodes
+#### Importing Partner MARCs with Local ID Barcodes
 
 **Cold Start:** If we’re creating an instance of Open Library service from scratch, before the following instructions, we’ll first need to create a new infogami `thing` called `local_ids` which is of type `page`. Next:
 
@@ -424,7 +424,7 @@ urn_prefix: foo
 
 - save, and you should be ready to start importing MARCs using the following instructions: <https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#import-by-archiveorg-reference>
 
-## Goals
+### Goals
 
 Here is a list of generally expressed goals for importing:
 
@@ -438,11 +438,11 @@ Here is a list of generally expressed goals for importing:
 
 These are high level areas. To make concrete progress we need to identify some specific goals, collect some data, identify tradeoffs, and prioritise between these categories, then break down into specific tasks.
 
-## Metrics
+### Metrics
 
 In order to measure progress and gaps, we need some metrics...
 
-### Basic starting point -- where are we?
+#### Basic starting point -- where are we?
 
 - How many books are we currently importing now and over the recent past?
   - graph imports per month using `add_book` query?
@@ -454,11 +454,11 @@ In order to measure progress and gaps, we need some metrics...
 - What is being searched for and not found by users?
 - Overlap stats with partner data (needs requirement details)
 
-## Published dates in Open Library -- books with ISBN (14M out of 25M) @ July 2019
+### Published dates in Open Library -- books with ISBN (14M out of 25M) @ July 2019
 
 ![Editions by publication year graph for July 2019](https://docs.google.com/spreadsheets/d/e/2PACX-1vRXTYkmE6wRV82Z-zJaCsPAJ91SBIEWOyCaPCK1U89c379_Ing4RReHsnTX_0JiShyDnySLgjd5ejKN/pubchart?oid=723822477&format=image)
 
-## Sources of import metadata
+### Sources of import metadata
 
 - Libraries, MARC data
   - PROs:
@@ -478,7 +478,7 @@ In order to measure progress and gaps, we need some metrics...
 
 IDEA: Define a bookseller metadata quality threshold. Heuristics to decide whether we want to import a record?
 
-## Quality issues
+### Quality issues
 
 - Duplicate records (Author, Work, Edition)
 - Conflated records
@@ -491,44 +491,44 @@ IDEA: Define a bookseller metadata quality threshold. Heuristics to decide wheth
   - Misaligned metadata (good values in incorrect fields, multiple values in one field etc.)
   - Mismatched identifiers contribute to conflation issues
 
-## Current state
+### Current state
 
 _.. notes written, pending .._
 
-## Other issues related to importing
+### Other issues related to importing
 
 - Add book UI
   - Consolidate add_book endpoints
   - UI add book should use and leverage the import API checks and available fields for consistency and code maintainability
   - <https://github.com/internetarchive/openlibrary/issues/1163>
 
-## Related resources
+### Related resources
 
 - Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
 - <https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html>
 - <https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html#importing>
 - <https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot>
 
-### Historical -- we likely want to resume the intent of these efforts
+#### Historical -- we likely want to resume the intent of these efforts
 
 - <https://openlibrary.org/dev/docs/data>
 - <https://openlibrary.org/about/help>
 - <https://openlibrary.org/about/requirements>
 
-# Unified Import System
+## Unified Import System
 
 How we'd like an unified import system to behave:
 
 1. We have a single cron container on ol-home0 which queries for, or fetches, data from sources (archive.org, partners / nytimes / openstax / bwb) and submit either archive.org IDs or json book records to a queue managed by scripts/manage-imports.py
 2. A service container on ol-home `ImportBot` continuously listens for new batches and imports them into Open Library.
 
-## Challenges
+### Challenges
 
 1. manage-imports.py currently only works on archive.org IDs (imports IA items) rather than on json data.
 2. When we fetch a day of changes from Archive.org during our daily cron-check, it's easy for us to submit a batch to the `ImportBot` service. But when we fetch large volumes of monthly partner data which has millions of records, it's unclear how we should batch this and submit it to the `ImportBot` and how to know which [batches] are failing or succeeding. Do we submit 5000 batches of 1000 (e.g. 5M)?
 3. `import_item` table only supports archive_id right now, what if it supported `data` as an alternative column and what would happen if this table had hundreds of millions of records.
 
-## IA Import Bot
+### IA Import Bot
 
 Video walkthrough here: (how OL Imports work) <https://archive.org/details/openlibrary-tour-2020/ol_imports_comprehensive.mp4>
 See code: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L313-L399>
@@ -536,7 +536,7 @@ See code: <https://github.com/internetarchive/openlibrary/blob/master/openlibrar
 - There is a thing called the ImportBot daemon. It runs 24/7 checking the ImportQueue for new batches of ~1,000 records. These batches can include ia or any number of partner records.
 - There's also a cron job (i.e. a timed linux job) which runs IA Imports once a day. This cron job calls the code above (i.e. get_candidate_ocaids) to fetch archive.org IDs (i.e. ocaids) and submits them to the ImportQueueto be processed by [1]
 
-## Overview of Known Data Sources
+### Overview of Known Data Sources
 
 _Penguin Books_
 <https://developer.penguinrandomhouse.com/docs/read/enhanced_prh_api>
