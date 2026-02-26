@@ -2,21 +2,21 @@
 
 ## Table of Contents
 
-* [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
-* [Tuning & Improving Search Accuracy](Solr#improving-search-accuracy)
-  * [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
-  * [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
-* [Re-indexing Solr Guide](https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#readme) (solr-builder)
-* [Smarter Search Blog Post](https://blog.openlibrary.org/2022/12/21/search-is-getting-smarter-on-open-library/) (2022)
+- [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
+- [Tuning & Improving Search Accuracy](Solr#improving-search-accuracy)
+  - [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
+  - [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
+- [Re-indexing Solr Guide](https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#readme) (solr-builder)
+- [Smarter Search Blog Post](https://blog.openlibrary.org/2022/12/21/search-is-getting-smarter-on-open-library/) (2022)
 
 ### Solr on Open Library
 
 [Apache Solr](https://solr.apache.org/) is used to power the search box, but is also used internally by the system and is intrinsic to the correct operation of the system. Some examples of places that it's used include:
 
-* Searching and search results!
-* Enumerating the list of works for an author
-* Autocomplete by author name when editing a work and selecting authors
-* Various "top" things like the top items to list in a carousel, an author's top work or subjects, etc.
+- Searching and search results!
+- Enumerating the list of works for an author
+- Autocomplete by author name when editing a work and selecting authors
+- Various "top" things like the top items to list in a carousel, an author's top work or subjects, etc.
 
 Proper operation of the Open Library Solr instance requires that it be updated when authors, works, and editions are edited or the search index will not correctly reflect the underlying database.
 
@@ -54,7 +54,7 @@ Check the current value of the key populated by this endpoint that the updater s
 
 The [scripts/solr_updater.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/solr_updater.py) file listens for edits from infogami, and updates the solr index accordingly.
 
-* Forcing a restart if solr-updater stuck in restart loop:
+- Forcing a restart if solr-updater stuck in restart loop:
 
 ```sh
 ### NOTE THE DATE!! Set that to where you want to restart from.
@@ -120,8 +120,8 @@ Once you have made the code changes, perform a full reindex to incorporate the n
 
 #### Additional Considerations
 
-* If you need to cross-reference data from external sources like archive.org or Wikidata, additional data retrieval steps may be required.
-* Keep in mind that the order of fields in your Solr schema can affect search results. Be aware of the field ordering if it's relevant to your change.
+- If you need to cross-reference data from external sources like archive.org or Wikidata, additional data retrieval steps may be required.
+- Keep in mind that the order of fields in your Solr schema can affect search results. Be aware of the field ordering if it's relevant to your change.
 
 See this video (<https://archive.org/details/openlibrary-tour-2020/2022-01-10-openlibrary-adding-fields-to-solr-search-engine.mp4>):
 
@@ -201,19 +201,19 @@ To understand what is involved in updating a record in solr, lets restrict to wo
 
 The work record should appear in search results, when any one the following terms are used in the search query:
 
-* title of the work
-* title of any of its editions (could be in other languages)
-* ISBN or any other ID of the editions
-* name of the the authors
-* (and some more)
+- title of the work
+- title of any of its editions (could be in other languages)
+- ISBN or any other ID of the editions
+- name of the the authors
+- (and some more)
 
 To get all this information, the solr document needs information from the following sources:
 
-* The work record from OL database
-* All the edition records belonged to that work
-* All the author records belonged to that work
-* Data about all the records which have been marked as redirect to any of the above records
-* IA metadata for each edition having a scan
+- The work record from OL database
+- All the edition records belonged to that work
+- All the author records belonged to that work
+- Data about all the records which have been marked as redirect to any of the above records
+- IA metadata for each edition having a scan
 
 Getting these individually is inefficient. Some efforts have been made to speed this up by:
 

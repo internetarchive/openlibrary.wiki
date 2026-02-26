@@ -6,25 +6,25 @@ The following tables list Author Identifiers and Edition Identifiers, including 
 
 ## Author Identifiers
 
-| ID | Description | Example | Docs |
-|-----|-----|-----|-----|
-| OLID | Open Library author record | OL1234A | [Open Library API](https://openlibrary.org/developers/api) |
-| LCAuth | Library of Congress authority ID | [https://id.loc.gov/authorities/no2013090983](https://id.loc.gov/authorities/no2013090983) | [Library of Congress Authorities](https://id.loc.gov) |
-| VIAF ID | Virtual International Authority File identifier | e.g. 12345678 | [VIAF](https://viaf.org) |
-| ISNI | International Standard Name Identifier | e.g. 000000012146438X | [ISNI](http://www.isni.org/) |
-| ORCID | Open Researcher and Contributor ID | 0000-0001-2345-6789 | [ORCID](https://orcid.org) |
-| WD ID | Wikidata item identifier | Q6290611 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) |
+| ID      | Description                                     | Example                                                                                    | Docs                                                         |
+| ------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| OLID    | Open Library author record                      | OL1234A                                                                                    | [Open Library API](https://openlibrary.org/developers/api)   |
+| LCAuth  | Library of Congress authority ID                | [https://id.loc.gov/authorities/no2013090983](https://id.loc.gov/authorities/no2013090983) | [Library of Congress Authorities](https://id.loc.gov)        |
+| VIAF ID | Virtual International Authority File identifier | e.g. 12345678                                                                              | [VIAF](https://viaf.org)                                     |
+| ISNI    | International Standard Name Identifier          | e.g. 000000012146438X                                                                      | [ISNI](http://www.isni.org/)                                 |
+| ORCID   | Open Researcher and Contributor ID              | 0000-0001-2345-6789                                                                        | [ORCID](https://orcid.org)                                   |
+| WD ID   | Wikidata item identifier                        | Q6290611                                                                                   | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) |
 
 ### Edition Identifiers
 
-| ID | Description | Example | Docs |
-|-----|-----|-----|-----|
-| OCLCid | OCLC control number | e.g. 12345678 | [OCLC Help](https://help.oclc.org/Discovery_and_Reference/WorldCat-org/WorldCat-org_Item_Details_screen/About_the_Item_Details_screen) |
-| LCCN | Library of Congress Control Number | e.g. 2002022641 | [LCCN Namespace](https://www.loc.gov/marc/lccn-namespace.html) |
-| OLID | Open Library ID | OL234M | [Open Library API](https://openlibrary.org/developers/api) |
-| OCAID | Open Content Alliance ID (Archive.org item identifier) | e.g. 12345678 | [Archive.org](https://archive.org) |
-| HTID | Hathi Trust ID | e.g. HT123456789 | [Hathi Trust Data](https://www.hathitrust.org/data) |
-| Google ID | Google Books ID | zyTCAlFPjgYC | [Google Books Partner Help](https://support.google.com/books/partner/answer/3474239) |
+| ID        | Description                                            | Example          | Docs                                                                                                                                   |
+| --------- | ------------------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| OCLCid    | OCLC control number                                    | e.g. 12345678    | [OCLC Help](https://help.oclc.org/Discovery_and_Reference/WorldCat-org/WorldCat-org_Item_Details_screen/About_the_Item_Details_screen) |
+| LCCN      | Library of Congress Control Number                     | e.g. 2002022641  | [LCCN Namespace](https://www.loc.gov/marc/lccn-namespace.html)                                                                         |
+| OLID      | Open Library ID                                        | OL234M           | [Open Library API](https://openlibrary.org/developers/api)                                                                             |
+| OCAID     | Open Content Alliance ID (Archive.org item identifier) | e.g. 12345678    | [Archive.org](https://archive.org)                                                                                                     |
+| HTID      | Hathi Trust ID                                         | e.g. HT123456789 | [Hathi Trust Data](https://www.hathitrust.org/data)                                                                                    |
+| Google ID | Google Books ID                                        | zyTCAlFPjgYC     | [Google Books Partner Help](https://support.google.com/books/partner/answer/3474239)                                                   |
 
 ## Open Library identifiers on Archive.org
 
@@ -42,15 +42,15 @@ For any given `openlibrary_edition`, you can use this ID to pull the MARC record
 
 ```json
 {
-  covers: [253146],
-  ocaid: "jungleauthoritat00sinc",
-  key: "/books/OL3561303M",
-  identifiers: {
-    goodreads: ["54855"],
-    librarything: ["3414"]
+  "covers": [253146],
+  "ocaid": "jungleauthoritat00sinc",
+  "key": "/books/OL3561303M",
+  "identifiers": {
+    "goodreads": ["54855"],
+    "librarything": ["3414"]
   },
-  lccn: ["2002026536"],
-  isbn_10: ["039397779X"],
+  "lccn": ["2002026536"],
+  "isbn_10": ["039397779X"]
 }
 ```
 

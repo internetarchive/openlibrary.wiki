@@ -4,7 +4,7 @@ The Design Pattern Library audits all the different types of components that exi
 
 ## Inspiration
 
-Inspired by [Wikimedia's style guide]( https://design.wikimedia.org/style-guide/visual-style.html ).
+Inspired by [Wikimedia's style guide](https://design.wikimedia.org/style-guide/visual-style.html).
 
 ## How to Contribute
 
@@ -611,7 +611,7 @@ Used when loading the carousel for changing covers for a book. Possibly reusable
 
 ### SubNav
 
-A list of navigation links (tabs) that  appear under the title e.g. [Recent changes](https://openlibrary.org/recentchanges). When one is selected it should be bolded.
+A list of navigation links (tabs) that appear under the title e.g. [Recent changes](https://openlibrary.org/recentchanges). When one is selected it should be bolded.
 
 <img width="626" alt="Screen Shot 2020-03-28 at 10 50 05 AM" src="https://user-images.githubusercontent.com/148752/77829855-eaf37e00-70e1-11ea-94b0-f0773830b9b3.png">
 (Note the title "Recent Changes" should not be considered part of the component.

@@ -6,19 +6,19 @@ It's been a while since I've looked at this, but the mangling _is_ lossy, and wh
 
 ## Conversions
 
-| mangled | correction | source |
-|---------|------------|--------|
-| `©♭`    | `é` (e-acute)   | |
-| `©`     | `à` (a-grave) OR `É`  | <https://openlibrary.org/works/OL17679814W/Trait%C2%A9%E2%99%AD_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaire_d%27anatomie?edition=key%3A/books/OL26283189M>  and <https://openlibrary.org/works/OL36423630W/D%C2%A9%E2%99%ADmonstrations_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaires_de_botanique_%C2%A9_l%27usage_de_l%27%C2%A9cole_Royale_V%C2%A9%E2%99%ADt%C2%A9%E2%99%ADrinaire?edition=key%3A/books/OL49214802M>|
-| `©·`    | `è` (e-grave) ??!  | |
-| `©Ł`    | combining grave | |
-| `©Ø`    | combing acute   | |
-| `©ʻ`    | combining cedilla | <https://openlibrary.org/works/OL738281W/Trait%C2%A9%C3%98es_de_l%C2%A9%C3%98egislation_civile_et_p%C2%A9%C3%98enale?edition=key%3A/books/OL7074539M> |
-| `©·`    | combining umlaut ??! | |
-| `©ø`    | combining under-dot  | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M> |
-| `©Æ`    | combining bar ??     | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M> |
-| `Ã©`    | `é` (e-acute)                | <https://openlibrary.org/works/OL24875145W/Trait%C3%83%C2%A9_d%27hygi%C3%83%C2%A8ne_publique_et_priv%C3%83%C2%A9e?edition=key%3A/books/OL33065425M> |
-| `Ã¨`    | `è` (e-grave)  | <https://openlibrary.org/works/OL24875145W/Trait%C3%83%C2%A9_d%27hygi%C3%83%C2%A8ne_publique_et_priv%C3%83%C2%A9e?edition=key%3A/books/OL33065425M> |
+| mangled | correction           | source                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `©♭`    | `é` (e-acute)        |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `©`     | `à` (a-grave) OR `É` | <https://openlibrary.org/works/OL17679814W/Trait%C2%A9%E2%99%AD_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaire_d%27anatomie?edition=key%3A/books/OL26283189M> and <https://openlibrary.org/works/OL36423630W/D%C2%A9%E2%99%ADmonstrations_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaires_de_botanique_%C2%A9_l%27usage_de_l%27%C2%A9cole_Royale_V%C2%A9%E2%99%ADt%C2%A9%E2%99%ADrinaire?edition=key%3A/books/OL49214802M> |
+| `©·`    | `è` (e-grave) ??!    |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `©Ł`    | combining grave      |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `©Ø`    | combing acute        |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `©ʻ`    | combining cedilla    | <https://openlibrary.org/works/OL738281W/Trait%C2%A9%C3%98es_de_l%C2%A9%C3%98egislation_civile_et_p%C2%A9%C3%98enale?edition=key%3A/books/OL7074539M>                                                                                                                                                                                                                                                        |
+| `©·`    | combining umlaut ??! |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `©ø`    | combining under-dot  | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M>                                                                                                                                                                                                                                                                                                                                    |
+| `©Æ`    | combining bar ??     | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M>                                                                                                                                                                                                                                                                                                                                    |
+| `Ã©`    | `é` (e-acute)        | <https://openlibrary.org/works/OL24875145W/Trait%C3%83%C2%A9_d%27hygi%C3%83%C2%A8ne_publique_et_priv%C3%83%C2%A9e?edition=key%3A/books/OL33065425M>                                                                                                                                                                                                                                                          |
+| `Ã¨`    | `è` (e-grave)        | <https://openlibrary.org/works/OL24875145W/Trait%C3%83%C2%A9_d%27hygi%C3%83%C2%A8ne_publique_et_priv%C3%83%C2%A9e?edition=key%3A/books/OL33065425M>                                                                                                                                                                                                                                                          |
 
 ## Scale
 
@@ -26,16 +26,16 @@ Mangled `©♭` represents `é` (e-acute), there are other variations but e-acut
 
 Looking for counts of mangled e-acute records in OL dumps:
 
-| Type  | Count | Command |
-|-------|-------|---------|
-| Authors | 1,542 | `zgrep -c "\\\u00a9\\\u266" ol_dump_authors_2023-08-31.txt.gz` |
-| Works  | 8,974 | `zgrep -c "\\\u00a9\\\u266" ol_dump_works_2023-08-31.txt.gz` |
+| Type     | Count  | Command                                                         |
+| -------- | ------ | --------------------------------------------------------------- |
+| Authors  | 1,542  | `zgrep -c "\\\u00a9\\\u266" ol_dump_authors_2023-08-31.txt.gz`  |
+| Works    | 8,974  | `zgrep -c "\\\u00a9\\\u266" ol_dump_works_2023-08-31.txt.gz`    |
 | Editions | 11,486 | `zgrep -c "\\\u00a9\\\u266" ol_dump_editions_2023-08-31.txt.gz` |
 
 I _think_ the MARC mangling in this way is reversible because the mangling is non-lossy. There _may_ be exceptions. I have a vague recollection that sometimes it is not fully reversible, but that could be another form of MARC mangling, and there are many.
 
 The other issue first reported is of diacritic characters being dropped leaving a space, e.g. <https://openlibrary.org/authors/OL4459814A/Heinrich_Schro_der>
-`Heinrich Schro der` for Heinrich Schröder.  This example does not have an archive.org scan, and does not appear to have a duplicate work or edition. It's unclear whether the author is duplicated or not since there isn't enough disambiguating info (i.e. dates or ids).
+`Heinrich Schro der` for Heinrich Schröder. This example does not have an archive.org scan, and does not appear to have a duplicate work or edition. It's unclear whether the author is duplicated or not since there isn't enough disambiguating info (i.e. dates or ids).
 
 ```sh
 zgrep "[0-9]\s2008" ol_dump_authors_2023-08-31.txt.gz | egrep "[a-z] [a-z]" | grep -v "\\\u" | grep "[a-z] [a-z]"

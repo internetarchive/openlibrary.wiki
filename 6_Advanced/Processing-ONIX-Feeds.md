@@ -209,37 +209,37 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 - **Full Path:** /Product/Title/TitleText
 - **Accompanying Fields**: TitleType
 
-| Title Type Code Value | Title Type Code Description |
-| --------------------- | --------------------------- |
-|         00            |        Undefined            |
-|         01            |    Distinctive Title        |
-|         02            | ISSN Key Title of Serial    |
-|         03            | Title in Original Language  |
-|         04            |   Title Acronymn    |
-|         05            |        Abbreviated Title            |
-|         06            |     Title in other language     |
-|         07            |   Thematic title of journal issue      |
-|         08            |   Former title       |
-|         10            |        Distributor's title            |
+| Title Type Code Value | Title Type Code Description     |
+| --------------------- | ------------------------------- |
+| 00                    | Undefined                       |
+| 01                    | Distinctive Title               |
+| 02                    | ISSN Key Title of Serial        |
+| 03                    | Title in Original Language      |
+| 04                    | Title Acronymn                  |
+| 05                    | Abbreviated Title               |
+| 06                    | Title in other language         |
+| 07                    | Thematic title of journal issue |
+| 08                    | Former title                    |
+| 10                    | Distributor's title             |
 
 ### 2. PublisherName = publisher
 
 - **Full Path:** /Product/Publisher/PublisherName
 - **Accompanying Fields**: PublishingRole
 
-| Publishing Role Code Value | Publishing Role Code Description |
-| --------------------- | --------------------------- |
-|         01            |    Publisher        |
-|         02            | Co Publisher    |
-|         03            | Sponsor  |
-|         04            |   Publisher of original language version    |
-|         05            |   Host/distributor of electronic content        |
-|         06            |    Published for/on behalf of     |
-|         07            |   Published in association with      |
-|         08            |   Published on behalf of     |
-|         09            |   New or acquiring publisher        |
+| Publishing Role Code Value | Publishing Role Code Description       |
+| -------------------------- | -------------------------------------- |
+| 01                         | Publisher                              |
+| 02                         | Co Publisher                           |
+| 03                         | Sponsor                                |
+| 04                         | Publisher of original language version |
+| 05                         | Host/distributor of electronic content |
+| 06                         | Published for/on behalf of             |
+| 07                         | Published in association with          |
+| 08                         | Published on behalf of                 |
+| 09                         | New or acquiring publisher             |
 
-### 3. CountryOfPublication = country where published  (Great Britain)
+### 3. CountryOfPublication = country where published (Great Britain)
 
 - **Full Path:** /Product/CountryOfPublication
 
@@ -254,39 +254,39 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 - **Accompanying Fields**: MediaFileTypeCode
 
 | Media File Type Code Value | Media File Type Code Description |
-| --------------------- | --------------------------- |
-|         01            |    URL        |
-|         02            | DOI    |
-|         03            | PURL  |
-|         04            |   URN    |
-|         05            |   FTP Address        |
-|         06            |    filename     |
+| -------------------------- | -------------------------------- |
+| 01                         | URL                              |
+| 02                         | DOI                              |
+| 03                         | PURL                             |
+| 04                         | URN                              |
+| 05                         | FTP Address                      |
+| 06                         | filename                         |
 
 - **Accompanying Fields**: MediaFileFormatCode
 
 | Media File Format Code Value | Media File Format Code Description |
-| --------------------- | --------------------------- |
-|         02            |  GIF   |
-|         03            | JPEG  |
-|         05            |   TIF        |
+| ---------------------------- | ---------------------------------- |
+| 02                           | GIF                                |
+| 03                           | JPEG                               |
+| 05                           | TIF                                |
 
 - **Accompanying Fields**: MediaFileLinkTypeCode
 
 | Media File Link Type Code Value | Media File Link Type Code Description |
-| --------------------- | --------------------------- |
-|         01            |    URL        |
-|         02            | DOI    |
-|         03            | PURL  |
-|         04            |   URN    |
-|         05            |   FTP Address        |
-|         06            |    filename     |
+| ------------------------------- | ------------------------------------- |
+| 01                              | URL                                   |
+| 02                              | DOI                                   |
+| 03                              | PURL                                  |
+| 04                              | URN                                   |
+| 05                              | FTP Address                           |
+| 06                              | filename                              |
 
 - Language = Language (there may be more than one)
 - Measure = the physical book dimensions which we can add
 
 Some of the fields will need to be discussed:
 
-1. Contributor: We *definitely* want this data, it will be very valuable for creating new authors and merging authors. But, contributor could be author, editor (could be a lot of things). Question: Which means # author? We need to ask @cory
+1. Contributor: We _definitely_ want this data, it will be very valuable for creating new authors and merging authors. But, contributor could be author, editor (could be a lot of things). Question: Which means # author? We need to ask @cory
 2. Series: We'll want to ask #openlibrary-g how we want to handle `series` (the title and number)
 3. ProductIDTypes: We'll need to ask @cory for a list of ProductIDTypes (e.g. which of these is ISBN?) Suffice to say, a book may have multiple of these IDs and we'll want to add them
 4. Subject we'll have to ask (where/how to lookup the subject code)

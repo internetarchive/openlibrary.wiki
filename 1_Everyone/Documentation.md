@@ -30,23 +30,23 @@ When searching for information within Open Library's documentation, you have sev
 
 Here are examples for searching "solr":
 
-| Location | Description |
-| --- | --- |
-| [Docs Site](https://internetarchive.github.io/openlibrary/) | Your starting point for documentation. Most guides and instructions are here. |
-| [Codebase](https://github.com/internetarchive/openlibrary) | Markdown docs found directly in the source code. |
-| [GitHub Repository](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=pullrequests) | Search PRs, Issues, Commits, etc to see how and why things were changed. |
-| [Internet Archive's GitHub org](https://github.com/search?q=org%3Ainternetarchive%20solr&type=code) | Related repos: [open-library-client](https://github.com/internetarchive/openlibrary-client), [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots), [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians) |
-| Google Docs | Find [community call](/1_Everyone/Community-Call.md) notes, project briefs, and discussions. |
-| [OpenLibrary.org pages](https://www.google.com/search?q=solr+site%3Aopenlibrary.org) | OL homepage, help pages, etc. |
-| [blog.openlibrary.org](https://blog.openlibrary.org) | Announcements and big changes |
-| [Internet Archive videos](https://archive.org/details/openlibrary-tour-2020) | Watch tutorials and tours for a hands-on overview. |
-| Slack | Search for archived discussions and troubleshooting tips. |
+| Location                                                                                                     | Description                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Docs Site](https://internetarchive.github.io/openlibrary/)                                                  | Your starting point for documentation. Most guides and instructions are here.                                                                                                                                                                             |
+| [Codebase](https://github.com/internetarchive/openlibrary)                                                   | Markdown docs found directly in the source code.                                                                                                                                                                                                          |
+| [GitHub Repository](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary+solr&type=pullrequests) | Search PRs, Issues, Commits, etc to see how and why things were changed.                                                                                                                                                                                  |
+| [Internet Archive's GitHub org](https://github.com/search?q=org%3Ainternetarchive%20solr&type=code)          | Related repos: [open-library-client](https://github.com/internetarchive/openlibrary-client), [openlibrary-bots](https://github.com/internetarchive/openlibrary-bots), [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians) |
+| Google Docs                                                                                                  | Find [community call](/1_Everyone/Community-Call.md) notes, project briefs, and discussions.                                                                                                                                                              |
+| [OpenLibrary.org pages](https://www.google.com/search?q=solr+site%3Aopenlibrary.org)                         | OL homepage, help pages, etc.                                                                                                                                                                                                                             |
+| [blog.openlibrary.org](https://blog.openlibrary.org)                                                         | Announcements and big changes                                                                                                                                                                                                                             |
+| [Internet Archive videos](https://archive.org/details/openlibrary-tour-2020)                                 | Watch tutorials and tours for a hands-on overview.                                                                                                                                                                                                        |
+| Slack                                                                                                        | Search for archived discussions and troubleshooting tips.                                                                                                                                                                                                 |
 
 ## Where to Contribute New Content
 
-| Criteria | Recommended Contribution Location |
-| --- | --- |
-| Content closely related to code or technical operations | Within the Open Library repository |
-| Content focused on readers of Open Library (e.g. editions vs works) | openlibrary.org |
-| Content related to onboarding, how things work, etc. that is relevant to technical contributors | GitHub Wiki |
-| Content that requires collaboration between multiple stakeholders | Google Docs |
+| Criteria                                                                                        | Recommended Contribution Location  |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Content closely related to code or technical operations                                         | Within the Open Library repository |
+| Content focused on readers of Open Library (e.g. editions vs works)                             | openlibrary.org                    |
+| Content related to onboarding, how things work, etc. that is relevant to technical contributors | GitHub Wiki                        |
+| Content that requires collaboration between multiple stakeholders                               | Google Docs                        |

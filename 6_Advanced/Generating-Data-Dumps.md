@@ -6,26 +6,26 @@ Successful data dumps are transferred to <https://archive.org/details/ol_exports
 
 Data dumps should be created on `ol-home0` within the `openlibrary-cron-jobs-1` Docker container.
 
-* `docker-compose.production.yml` defines `cron-jobs` Docker container.
-* That container uses `docker/ol-cron-start.sh` to submit the cron jobs.
-* The jobs are defined in `olsystem/etc/cron.d/openlibrary.ol_home0`.
+- `docker-compose.production.yml` defines `cron-jobs` Docker container.
+- That container uses `docker/ol-cron-start.sh` to submit the cron jobs.
+- The jobs are defined in `olsystem/etc/cron.d/openlibrary.ol_home0`.
 
 Data dumps (e.g. ol_dump.txt.gz) may be manually regenerated on `ol-home0` within the `openlibrary-cron-jobs-1` Docker container:
 
 ## Run an out-of-cycle Open Library Data Dump (Aug. 2022)
 
 1. Log into the host `ol-home0`
-2. `tmux`  # The data dumps are a long-running process and `tmux` enables reconnecting to a host that has been disconnected.
+2. `tmux` # The data dumps are a long-running process and `tmux` enables reconnecting to a host that has been disconnected.
 3. `cd /opt/openlibrary`
-4. `docker ps`  # To ensure that `openlibrary-cron-jobs-1` is up and running
+4. `docker ps` # To ensure that `openlibrary-cron-jobs-1` is up and running
 5. `docker exec -it -uroot openlibrary-cron-jobs-1 bash`
-6. `crontab -l | less`  # to see the ol data dumps command
-7. `ls /1/var/tmp/dumps`  # to see if there are data files that should be deleted
-    1. We kept the raw database dump `data.txt.gz`
-    2. We `rm -r oldumpsort` because we wanted to rebuild that
-    3. We replaced the date logic with a date string
-    4. We removed `—overwrite` to skip some early steps like extracting `data.txt.gz` from postgres
-8. `cd /opt/openlibrary`  # just to be sure
+6. `crontab -l | less` # to see the ol data dumps command
+7. `ls /1/var/tmp/dumps` # to see if there are data files that should be deleted
+   1. We kept the raw database dump `data.txt.gz`
+   2. We `rm -r oldumpsort` because we wanted to rebuild that
+   3. We replaced the date logic with a date string
+   4. We removed `—overwrite` to skip some early steps like extracting `data.txt.gz` from postgres
+8. `cd /opt/openlibrary` # just to be sure
 9. `PSQL_PARAMS=‘-h ol-db1 openlibrary’ TMPDIR=‘/1/var/tmp’ OL_CONFIG=‘/olsystem/etc/openlibrary.yml’ su openlibrary -c “/openlibrary/scripts/oldump.sh 2022-07-31 —archive”`
 10. Debug with `top` and also with `zcat /1/var/tmp/dumps_2022-07-31.txt.gz | head | less`
 
@@ -33,7 +33,7 @@ Data dumps (e.g. ol_dump.txt.gz) may be manually regenerated on `ol-home0` withi
 
 1. Log into the host `ol-home0`
 2. `docker logs openlibrary-cron-jobs-1 2>&1 | grep openlibrary.dump | less`
-    * Or to follow the logs during the process: `docker logs openlibrary-cron-jobs-1 --follow`
+   - Or to follow the logs during the process: `docker logs openlibrary-cron-jobs-1 --follow`
 
 ## Related Issues
 
@@ -98,11 +98,11 @@ you@ol-home:/1/var/tmp$ source /opt/openlibrary/venv/bin/activate # Activate vir
 XXX: This script returns exceptions!
 Each denormalized Work dump record/row is a JSON document with the following fields:
 
-* work – The work documents
-* editions – List of editions that belong to this work
-* authors – All the authors of this work
-* ia – IA metadata for all the ia items referenced in the editions as a list
-* duplicates – dictionary of duplicates (key -> it’s duplicates) of work and edition docs mentioned above
+- work – The work documents
+- editions – List of editions that belong to this work
+- authors – All the authors of this work
+- ia – IA metadata for all the ia items referenced in the editions as a list
+- duplicates – dictionary of duplicates (key -> it’s duplicates) of work and edition docs mentioned above
 
 ```bash
 you@ol-home:/1/var/tmp$ source /opt/openlibrary/venv/bin/activate # Activate virtual environment

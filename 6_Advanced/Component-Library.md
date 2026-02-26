@@ -22,7 +22,7 @@ A component should be reusable. It should not make use of id's in any way and if
 
 JavaScript progressively enhances such components to add functionality (for example changing a link to open a dialog instead).
 
-#### When a component is progressively enhanced it  must not cause [reflow or repaint](https://javascript.tutorialhorizon.com/2015/06/06/what-are-reflows-and-repaints-and-how-to-avoid-them/)
+#### When a component is progressively enhanced it must not cause [reflow or repaint](https://javascript.tutorialhorizon.com/2015/06/06/what-are-reflows-and-repaints-and-how-to-avoid-them/)
 
 This is important as it keeps the experience smooth.
 
@@ -45,11 +45,17 @@ class UI:
 
 #### Components must be scoped and cannot have side effects on things outside their scope
 
-When considering the DOM tree, a component should not be able to access any parent elements. Likewise another component cannot make modifications to it.  This means a component cannot bind events to document.body for example. This is important as it avoids unexpected conflicting behaviours, for example consider the following example where a list widget registers an event to close itself, but a SearchBar stops propagation preventing that event from ever occurring:
+When considering the DOM tree, a component should not be able to access any parent elements. Likewise another component cannot make modifications to it. This means a component cannot bind events to document.body for example. This is important as it avoids unexpected conflicting behaviours, for example consider the following example where a list widget registers an event to close itself, but a SearchBar stops propagation preventing that event from ever occurring:
 
 ```js
-function SearchBar() { $( 'body' ).on( 'click', (ev) => ev.stopPropagation() ); }
-function ListWidget() { $( 'html' ).on( 'click', (ev) => { this.closeListWidget(); } ); }
+function SearchBar() {
+  $("body").on("click", (ev) => ev.stopPropagation());
+}
+function ListWidget() {
+  $("html").on("click", (ev) => {
+    this.closeListWidget();
+  });
+}
 new SearchBar();
 new ListWidget();
 ```
@@ -59,10 +65,14 @@ new ListWidget();
 We will probably want to use something like Redux to manage application state, but while we refactor and in the absence of such as library we should at least ensure that components keep their own state. This means that other components should not be changing.
 
 ```js
-function SearchBar() { this.state = { foo: 1 }; }
+function SearchBar() {
+  this.state = { foo: 1 };
+}
 const sb = new SearchBar();
 // bad!
-function Bar() { sb.state.foo = 2 }
+function Bar() {
+  sb.state.foo = 2;
+}
 ```
 
 #### Components are event-driven

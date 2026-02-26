@@ -16,7 +16,7 @@ See also: [Important Open Library Documents](https://docs.google.com/document/d/
 - [2019](https://docs.google.com/document/d/16eAABOSLrmCbOkRbwVXzis2x4dz2gEQWJsXK-crDCqg/)
 - 2018-2017 - See below
 
-***
+---
 
 # Table of Contents
 
@@ -96,18 +96,18 @@ nealk
 
 ## This Week
 
-- Salman: OL client familiarity  , import records, starting with wishlist import
- Bots repo; adding bots (NYT bot). Readme. etc. Pending PR for python3 to Catharbot.
+- Salman: OL client familiarity , import records, starting with wishlist import
+  Bots repo; adding bots (NYT bot). Readme. etc. Pending PR for python3 to Catharbot.
 
 - Drini: Goodreads, Shelfari books, Goodreads Work Edition modelling and diagram -- pros and cons of approaches.
 
 - Tabish, planning to work on social share of reading, looking for small issues to pick up
-   Salman metions Recaptca issue as a possibility to work on.
+  Salman metions Recaptca issue as a possibility to work on.
 
 - Mek: Creating steps required to (a) create canonical books pages (b) breaking down `wishlist` import
 
 - Charles: PR update for merge authors undo fix, Modern Greek translation branch. FRBR modelling
-(Drini confirmed with example of one ISBN with many covers)
+  (Drini confirmed with example of one ISBN with many covers)
 
 ## Todo
 
@@ -142,7 +142,7 @@ nealk
 - @mek finishing `openlibrary.php` bridge + corresponding `openlibrary` changes -- this will allow developer vagrant to connect to fake/mocked lending endpoint
 - @Tabish working on fb + twitter graph metadata for the Reading Log page(s)
 - @Galen Mancino + @mek to discuss next steps:
--- `add a book` (choose identifier first, fetch data accordingly? include upload -> IA?)
+  -- `add a book` (choose identifier first, fetch data accordingly? include upload -> IA?)
 - @mek to draft ol wiki page to organize notes around `canonical book page`
 - @mek to fix OL -> IA activation to redirect to Open Library login (using @jnelson's updates to xauth) #accessible-epub-g #834
 - @mek to fix `works` page to rm `loan_status` and use `availability v2` #844
@@ -314,22 +314,22 @@ Charles, Drini, Mek
 - [DONE] @mek: solr updater logs for @charles
 - @charles - organize metadata tasks
 
-1) Trigger update of archive.org items from IA
+1. Trigger update of archive.org items from IA
 
 ## 2017-08-29 Community Call
 
 ### Attendees
 
 - Justine De Caires @jdecked
--- reactifying the open library experience on the refactor/beta branch
--- exploring carousel designs
--- confused widget (the call to action widget on editions and works pages)
--- You can find design resources [here](https://docs.openlibrary.org/3_Designers/Design-Pattern-Library.html)!
+  -- reactifying the open library experience on the refactor/beta branch
+  -- exploring carousel designs
+  -- confused widget (the call to action widget on editions and works pages)
+  -- You can find design resources [here](https://docs.openlibrary.org/3_Designers/Design-Pattern-Library.html)!
 - Charles Horn @charles
--- Unorphaned 10,000 OL editions (attaching them to existing works). Work + Edition IDs still need to be imported into Archive.org. Maybe we can create an approved admin endpoint w/ baked-in s3 keys to update an edition's work/edition olid on Archive.org?
+  -- Unorphaned 10,000 OL editions (attaching them to existing works). Work + Edition IDs still need to be imported into Archive.org. Maybe we can create an approved admin endpoint w/ baked-in s3 keys to update an edition's work/edition olid on Archive.org?
 - Mek @mek
--- `feature/editions-works-availability-v2` - Working on availability v2 integration into work and editions
--- `refactor/move-work-editions-standalone` - Proposal for new routing, moving editions table from works to its own page
+  -- `feature/editions-works-availability-v2` - Working on availability v2 integration into work and editions
+  -- `refactor/move-work-editions-standalone` - Proposal for new routing, moving editions table from works to its own page
 
 ## 2017-05-16 Community Call
 
@@ -359,8 +359,8 @@ Charles, Drini, Mek
 
 ### Agenda
 
-- *Done* this week
-- *Goals* this week
+- _Done_ this week
+- _Goals_ this week
 
 ### Done this week
 
@@ -511,10 +511,10 @@ Tuesday, 10:30am PDT
 - Detected bad Author merges
 - Recaptcha2; wants to allow people to more easily edit
 
-1) [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) - contributing to document obscure endpoints (seeing which new APIs we need to build)
-2) Administrative Document - documenting processes & practices for merging works, etc.
-3) Updating openlibrary-client
-4) Cross-Linking Authors & Works (VIAF, Wikidata, OL) w/ David
+1. [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) - contributing to document obscure endpoints (seeing which new APIs we need to build)
+2. Administrative Document - documenting processes & practices for merging works, etc.
+3. Updating openlibrary-client
+4. Cross-Linking Authors & Works (VIAF, Wikidata, OL) w/ David
 
 **Skyler**
 
@@ -530,12 +530,12 @@ Tuesday, 10:30am PDT
 
 ### Updates
 
-1) Vagrant Fixes (auth)
-2) Removed link to kindle download (broken)
-3) Bots & admin features
-4) Metadata prep for @dvd
-5) OPDS this week
-6) TODO: fixing Lists (works shows 0 editions)
+1. Vagrant Fixes (auth)
+2. Removed link to kindle download (broken)
+3. Bots & admin features
+4. Metadata prep for @dvd
+5. OPDS this week
+6. TODO: fixing Lists (works shows 0 editions)
 
 ### Folks
 
@@ -546,13 +546,13 @@ Tuesday, 10:30am PDT
 
 ### Todos, opportunities, and blockers
 
-1) Getting David access to MARCs, the metatools repo, and a very short overview of the tools / process
-2) Getting @nicholaskinloch and @irenem access to data (happy to do an in person google analytics session, or see what we need to do in order to get the data y'all need)
-3) Following up with @charles about administrative metadata features (possibly updating openlibrary-client to have special functions for `bot` users, like work merge)
-4) Following up with David re: List bug (Works show 0 editions)
-5) Getting a design group together + making Open Library responsive
-6) Entertaining the idea of letting users answer questions / customize their accounts (e.g. location, age, etc) to help with recommendations
-7) Catching up w/ @skylerbunny to identify other problems/bugs of interest
+1. Getting David access to MARCs, the metatools repo, and a very short overview of the tools / process
+2. Getting @nicholaskinloch and @irenem access to data (happy to do an in person google analytics session, or see what we need to do in order to get the data y'all need)
+3. Following up with @charles about administrative metadata features (possibly updating openlibrary-client to have special functions for `bot` users, like work merge)
+4. Following up with David re: List bug (Works show 0 editions)
+5. Getting a design group together + making Open Library responsive
+6. Entertaining the idea of letting users answer questions / customize their accounts (e.g. location, age, etc) to help with recommendations
+7. Catching up w/ @skylerbunny to identify other problems/bugs of interest
 
 ## 2017-03-08 Community Call
 

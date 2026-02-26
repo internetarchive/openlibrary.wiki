@@ -9,7 +9,7 @@ Fork the Open Library repository using the GitHub UI by logging in to GitHub, go
 
 ### Clone the forked repository on to your local computer
 
-This creates a local copy of your own fork of the Open Library repository, in a directory called *openlibrary*. Your fork on the GitHub servers is a remote called *origin*. By default, you are looking at the *master* branch.
+This creates a local copy of your own fork of the Open Library repository, in a directory called _openlibrary_. Your fork on the GitHub servers is a remote called _origin_. By default, you are looking at the _master_ branch.
 
 Make sure you `git clone` openlibrary using `ssh` instead of `https` as git submodules (e.g. `infogami` and `acs`) may not fetch correctly otherwise.
 
@@ -105,14 +105,14 @@ You can then create a new branch for your issue:
 git switch -c 1234/fix/fix-the-thing
 ```
 
-Or, if you are returning to work on a previously created branch, rebase* with master:
+Or, if you are returning to work on a previously created branch, rebase\* with master:
 
 ```sh
 git switch existing-branch-name
 git rebase master
 ```
 
-\***Note:** Rebasing is the equivalent of "lifting" all the commits in your branch, and placing them on top of the latest master. It effectively changes the *base* of your branch/commits. If you encounter any errors in the rebase process, see the [troubleshooting guide](#troubleshooting-your-pull-request).
+\***Note:** Rebasing is the equivalent of "lifting" all the commits in your branch, and placing them on top of the latest master. It effectively changes the _base_ of your branch/commits. If you encounter any errors in the rebase process, see the [troubleshooting guide](#troubleshooting-your-pull-request).
 
 You can confirm everything is up to date by running `git status` and/or visiting your remote master branch at `github.com/your-username/openlibrary`, where you should see the following:
 <img width="777" alt="OL_Git_UpdatedMaster" src="https://github.com/internetarchive/openlibrary/assets/79802377/1c47c7dd-d56e-4098-8924-8689bd91b8a1">
@@ -167,15 +167,15 @@ When you're done working and try to push your branch with `git push origin HEAD`
 
 <img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/8eaa623b-eff9-4d81-8099-e40bfea732de">
 
-This usually means that, as a result of the rebase, you'll need to force push* your updates:
+This usually means that, as a result of the rebase, you'll need to force push\* your updates:
 
 ```sh
 git push -f origin HEAD
 ```
 
-\***Note:** While regular pushing just adds new commits to the remote branch, force pushing *replaces* the commits on the remote branch with the commits on your local branch, effectively re-writing the remote commit history. Sometimes when you perform a rebase, you will have to force push to your branch.
+\***Note:** While regular pushing just adds new commits to the remote branch, force pushing _replaces_ the commits on the remote branch with the commits on your local branch, effectively re-writing the remote commit history. Sometimes when you perform a rebase, you will have to force push to your branch.
 
-If so, be sure to **force push with care:** You should *only* force push if working on one of your own branches. If working on a branch which other people are also pushing to, force pushing is dangerous because it can override others' work. In that case, use `--force-with-lease`; this will force push *only* if someone else hasn't made any changes to the branch.
+If so, be sure to **force push with care:** You should _only_ force push if working on one of your own branches. If working on a branch which other people are also pushing to, force pushing is dangerous because it can override others' work. In that case, use `--force-with-lease`; this will force push _only_ if someone else hasn't made any changes to the branch.
 
 If none of the above solved the issue, you can consult a staff member or the issue's lead, and/or see [Troubleshooting your Pull Request](#troubleshooting-your-pull-request).
 
@@ -274,14 +274,14 @@ git push origin HEAD
 
 <img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/4f546ed0-02ed-4f34-8b98-91361e660768">
 
-This usually means you need to *force-push* your changes as a result of the rebase:
+This usually means you need to _force-push_ your changes as a result of the rebase:
 
 ```sh
 git push -f origin HEAD
 ```
 
 To learn more, see [Working on Your Branch](#working-on-your-branch).
-  
+
 ## Troubleshooting Your Pull Request
 
 **Note:** If you encounter any errors you don't understand and/or don't want to try working through this troubleshooting guide yourself, feel free to reach out to the issue's lead, who can best case guide you to the correct resources or worst case just make any necessary fixes on your remote branch for you.
@@ -487,7 +487,7 @@ Conflicting changes will be highlighted, and you'll have three main options:
 3. Custom/Combination --
 
 - To use a combination of the two changes, i.e. `<p>Hi world!</p>`, select "Resolve in Merge Editor" which will open this view:
-![Full Merge Editor](https://github.com/internetarchive/openlibrary/assets/140550988/b04f8f34-dfd3-4c7d-abf6-bd82405558df)
+  ![Full Merge Editor](https://github.com/internetarchive/openlibrary/assets/140550988/b04f8f34-dfd3-4c7d-abf6-bd82405558df)
 - Either select "Accept Combination" or edit the result text directly to match the desired combination
 - Select "Complete Merge"
 - You'll see your resulting change ready to go in the source control tab, with your previous commit message already filled in, and you can just hit "Continue" to re-commit and finish up
@@ -510,13 +510,13 @@ Sometimes you'll want to rearrange/reword/combine commits to keep the history ne
 git rebase -i master
 ```
 
-| Info |
-| --- |
+| Info                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The `-i` is for interactive. The command is also specified often as something like `git rebase -i HEAD~2`. `HEAD` refers to the current, latest commit in your branch; `~2` goes back 2 in the history, so you'll be manipulating the last 2 commits. `git rebase -i master` lets you manipulate all the commits on your branch. |
 
-| Info |
-| --- |
-| By default, `git` will open up an editor in your terminal (likely `vim`). If you would rather use VS Code, run `git config --global core.editor "code"` once, and then `git` will always use VS Code when prompting for a rebase, or a commit message. |
+| Info                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| By default, `git` will open up an editor in your terminal (likely `vim`). If you would rather use VS Code, run `git config --global core.editor "code"` once, and then `git` will always use VS Code when prompting for a rebase, or a commit message.                                                                                                                                                                                                                                                       |
 | If you happen to find yourself stuck in `vim` and don't know how to get out, press `ggdG:wq` (in order: `g` for "go to", `g` for "top of file", `d` for delete, `G` for "to bottom of file". So `ggdG` is for "go to the top of the file, and delete everything". This is how you cancel `git rebase -i`. Then: `:` for "enter command-line mode", `w` for "save", `q` for "quit". So `wq` is "save and quit". If you're interested in learning more about `vim`, see <https://vim.fandom.com/wiki/Tutorial> |
 
 This will open a text editor, and let you edit all the commits that your branch has. It will look something like this:
@@ -583,7 +583,7 @@ If your commit fails any of the checks, there are two things that may happen:
 All you need to do in this case is add the change to staging and commit again. The check should pass, and you should now be able to push your changes.
 
 1. The check will simply fail, your staged changes will not be committed, and you'll see an error message like this:
-<img width="561" alt="Failed mypy example" src="https://github.com/internetarchive/openlibrary/assets/140550988/bb5a6118-6e51-4710-9d6d-c1a542410b5e">
+   <img width="561" alt="Failed mypy example" src="https://github.com/internetarchive/openlibrary/assets/140550988/bb5a6118-6e51-4710-9d6d-c1a542410b5e">
 
 This means that the problem requires human intervention, which means that you can fix the problem locally, using the error message info and/or guidance from the issue's lead, and then re-commit and push your changes as needed.
 
@@ -595,7 +595,7 @@ Prerequisites:
 
 Although a complete discussion of managing Python's versions and Python's virtual environments is outside the scope of this discussion, it is likely worth creating a virtual environment for each Python project on which you work. See Python's own documentation about [`venv`](https://docs.python.org/3/library/venv.html) for one such approach to managing virtual environments. Additionally, if your `python3 --version` doesn't match the version specified in `.pre-commit-config.yaml`, consider [`pyenv`](https://github.com/pyenv/pyenv) on Linux, macOS, or Windows Subsystem for Linux, or [`pyenv-win`](https://github.com/pyenv-win/pyenv-win) on Windows outside of the Windows Subsystem for Linux.
 
-*Note:* this will install a `git` commit hook that will run prior to every commit. As there are times where one may simply wish to commit code, even if it will fail the linting, **one can override commit hooks with `git commit --no-verify`**. For more on `pre-commit`, see <https://pre-commit.com/>.
+_Note:_ this will install a `git` commit hook that will run prior to every commit. As there are times where one may simply wish to commit code, even if it will fail the linting, **one can override commit hooks with `git commit --no-verify`**. For more on `pre-commit`, see <https://pre-commit.com/>.
 
 To enable `pre-commit`, run the following in your local shell outside of Docker:
 

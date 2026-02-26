@@ -8,8 +8,8 @@ This guide provides a step-by-step process for using the `copydocs.py` script to
 
 Before you begin, ensure you have:
 
-* A running local development environment (Docker).
-* The ID of the record you want to import. You can find this in the URL of any page on [openlibrary.org](https://openlibrary.org) (e.g., `/authors/**OL1385865A**`).
+- A running local development environment (Docker).
+- The ID of the record you want to import. You can find this in the URL of any page on [openlibrary.org](https://openlibrary.org) (e.g., `/authors/**OL1385865A**`).
 
 ## How to Import a Record
 
@@ -82,9 +82,9 @@ By default, your local environment does not have access to the production book c
 2. Locate the `coverstore_url` setting.
 3. Change its value to the production URL:
 
-    ```yaml
-    coverstore_url: https://covers.openlibrary.org
-    ```
+   ```yaml
+   coverstore_url: https://covers.openlibrary.org
+   ```
 
 > **⚠️ Important**
 >

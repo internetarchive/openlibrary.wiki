@@ -34,11 +34,11 @@ In Open Library, the feature flags are specified in the openlibrary.yml file as 
 
 ```yml
 features:
-    merge-authors: enabled
-    lists: admin
-    lending_v2:
-        filter: usergroup
-        usergroup: beta-users
+  merge-authors: enabled
+  lists: admin
+  lending_v2:
+    filter: usergroup
+    usergroup: beta-users
 ```
 
 The value of a feature flag is called a filter. A filter can be specified either as its name or as a dict containing its name and parameters. For example, the following 2 example mean the same.
@@ -54,35 +54,41 @@ features:
 
 Available filters are:
 
-* enabled
-    Enabled for all users.
+- enabled
 
-* disabled
-    Disabled for all users.
+  Enabled for all users.
 
-* loggedin
-    Enabled only for logged-in users.
+- disabled
 
-* admin
-    Enabled for admin users.
+  Disabled for all users.
 
-* usergroup
-    Enabled for the users part of the specified usergroup.
+- loggedin
+
+  Enabled only for logged-in users.
+
+- admin
+
+  Enabled for admin users.
+
+- usergroup
+
+  Enabled for the users part of the specified usergroup.
 
 ```yml
 lending_v2:
-    filter: usergroup
-    usergroup: beta-users
+  filter: usergroup
+  usergroup: beta-users
 ```
 
-* queryparam
-    Enabled only if the url has a specified query parameter.
+- queryparam
+
+  Enabled only if the url has a specified query parameter.
 
 ```yml
 debug:
-    filter: queryparam
-    name: debug
-    value: true
+  filter: queryparam
+  name: debug
+  value: true
 ```
 
 ## How `queryparam` works

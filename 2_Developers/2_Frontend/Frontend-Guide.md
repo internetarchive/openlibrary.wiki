@@ -113,48 +113,63 @@ Check out the [CSS directory README](https://github.com/internetarchive/openlibr
 ```css
 /* BEM Example */
 /* Block */
-.book-card { }
+.book-card {
+}
 
 /* Element (part of the block) */
-.book-card__title { }
-.book-card__cover { }
+.book-card__title {
+}
+.book-card__cover {
+}
 
 /* Modifier (variation of block or element) */
-.book-card--featured { }
-.book-card__title--large { }
+.book-card--featured {
+}
+.book-card__title--large {
+}
 ```
 
 **Avoid styling bare HTML elements.**
 
 ```css
 /* ❌ Affects every paragraph globally */
-p { margin-bottom: 1rem; }
+p {
+  margin-bottom: 1rem;
+}
 
 /* ✅ Acceptable: in a prose/content context that's explicitly opted into */
-.prose p { margin-bottom: 1em; }
+.prose p {
+  margin-bottom: 1em;
+}
 
 /* ✅ Preferred: explicit class */
-.book-description__text { margin-bottom: 1em; }
+.book-description__text {
+  margin-bottom: 1em;
+}
 ```
 
 **Avoid IDs for styling.** IDs have high specificity and are meant for JavaScript hooks or anchor links, not styling.
 
 ```css
 /* ❌ High specificity, hard to override */
-#main-header { }
+#main-header {
+}
 
 /* ✅ Lower specificity, reusable */
-.main-header { }
+.main-header {
+}
 ```
 
 **Avoid deep nesting.** Deeply nested selectors make it difficult to trace where styles originate and lead to specificity battles. Keep nesting to a minimum.
 
 ```css
 /* ❌ Deeply nested - hard to track cascade */
-.book-list .book-card .book-card__title { }
+.book-list .book-card .book-card__title {
+}
 
 /* ✅ Flat structure - easy to find and override */
-.book-card__title { }
+.book-card__title {
+}
 ```
 
 **Avoid magic numbers, use design tokens.** Design tokens are used for styling properties like colors, fonts, and border radii. They make our styles consistent and easy to update globally.
@@ -201,12 +216,12 @@ Design tokens are simply a structured approach to using variables. There are two
 ```less
 /* ❌ Don't do this - Using primitives directly */
 .my-card {
-  border-radius: @border-radius-lg;  // Use @border-radius-card instead 
+  border-radius: @border-radius-lg; // Use @border-radius-card instead
 }
 
 /* ❌ Hardcoding values */
 .profile-pic {
-  border-radius: 50%;  // Use @border-radius-avatar instead
+  border-radius: 50%; // Use @border-radius-avatar instead
 }
 ```
 
@@ -236,17 +251,16 @@ Open Library uses templetor syntax in our HTML. See its documentation first: <ht
 Here are some quick/useful snippets:
 
 ```html
-$# Rendering sanitized text vs. HTML; replace `$` with `$:` in any of the following statements
-$cond(True, 'a < 3', '')
-$# Renders as:
-a &lt; 3
-$:cond(True, '<li>x</li>', '')
-$# Renders as:
+$# Rendering sanitized text vs. HTML; replace `$` with `$:` in any of the
+following statements $cond(True, 'a < 3', '') $# Renders as: a &lt; 3
+$:cond(True, '
+<li>x</li>
+', '') $# Renders as:
 <li>x</li>
 
-$# Rendering other macros/templates
-$:macros.EditButtons(comment="")
-$:render_template("lib/pagination", pagecount, pageindex, "/admin/loans?page=%(page)s")
+$# Rendering other macros/templates $:macros.EditButtons(comment="")
+$:render_template("lib/pagination", pagecount, pageindex,
+"/admin/loans?page=%(page)s")
 ```
 
 ## Working with JavaScript
@@ -280,17 +294,18 @@ Next, examine how JavaScript files are connected to templates.
 This file is the gateway for JavaScript files in Open Library. Around line 68, locate the comment `// Initialize some things` and the `jQuery` line that follows. The subsequent code block contains `if` statements that determine which JavaScript files to load based on the HTML template. An example can be found around line 490.
 
 ```js
-    // Add functionality for librarian merge request table:
-    const librarianQueue = document.querySelector('.librarian-queue-wrapper')
+// Add functionality for librarian merge request table:
+const librarianQueue = document.querySelector(".librarian-queue-wrapper");
 
+if (librarianQueue) {
+  import(
+    /* webpackChunkName: "merge-request-table" */ "./merge-request-table"
+  ).then((module) => {
     if (librarianQueue) {
-        import(/* webpackChunkName: "merge-request-table" */'./merge-request-table')
-            .then(module => {
-                if (librarianQueue) {
-                    module.initLibrarianQueue(librarianQueue)
-                }
-            })
+      module.initLibrarianQueue(librarianQueue);
     }
+  });
+}
 ```
 
 This code uses DOM manipulation to select an HTML element with the class `librarian-queue-wrapper` and stores it in a variable called `librarianQueue`. The `if` statement checks whether this element exists in the DOM. If it does, the code imports the JavaScript file associated with `librarianQueue` from `'./merge-request-table'`.
@@ -302,17 +317,16 @@ Underneath the import statement, we have another `if statement` and finally, a f
 Apply the same pattern as `librarianQueue` for the team page. Locate the `div` in the team page template where the filtered cards will appear, and use it in the `if` statement. If the `div` exists, import the `team` JavaScript file. Note that the import path refers to the file location, not just the filename.
 
 ```js
-    // Add functionality to the team page for filtering members:
-    const teamCards = document.querySelector('.teamCards_container')
+// Add functionality to the team page for filtering members:
+const teamCards = document.querySelector(".teamCards_container");
 
+if (teamCards) {
+  import("./team").then((module) => {
     if (teamCards) {
-        import('./team')
-            .then(module => {
-                if (teamCards) {
-                    module.initTeamFilter()
-                }
-            })
+      module.initTeamFilter();
     }
+  });
+}
 ```
 
 We haven't actually made the `initTeamFilter` function yet, so let's do that in the next step.
@@ -322,9 +336,9 @@ We haven't actually made the `initTeamFilter` function yet, so let's do that in 
 This function will contain all of the Javascript the HTML template needs.
 
 ```js
-    export function initTeamFilter() {
-        console.log("Hooked up")
-    }
+export function initTeamFilter() {
+  console.log("Hooked up");
+}
 ```
 
 After building the JavaScript with `docker compose run --rm home make js` or the watch script `docker compose run --rm home npm run-script watch`, reload the HTML template in the browser. You should see "Hooked up" in the console.
@@ -384,14 +398,14 @@ Open Library uses [Lit](https://lit.dev/) for building web components. Lit is a 
 Here's a minimal Lit component template:
 
 ```js
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css } from "lit";
 
 /**
  * A brief description of what this component does.
- * 
+ *
  * @element ol-example
  * @fires ol-example:change - Fired when the value changes
- * 
+ *
  * @example
  * <ol-example label="Click me"></ol-example>
  */
@@ -415,28 +429,26 @@ class OlExample extends LitElement {
 
   constructor() {
     super();
-    this.label = '';
+    this.label = "";
     this.disabled = false;
   }
 
   render() {
-    return html`
-      <button @click=${this._handleClick}>
-        ${this.label}
-      </button>
-    `;
+    return html` <button @click=${this._handleClick}>${this.label}</button> `;
   }
 
   _handleClick() {
-    this.dispatchEvent(new CustomEvent('ol-example:change', {
-      detail: { label: this.label },
-      bubbles: true,
-      composed: true,
-    }));
+    this.dispatchEvent(
+      new CustomEvent("ol-example:change", {
+        detail: { label: this.label },
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 }
 
-customElements.define('ol-example', OlExample);
+customElements.define("ol-example", OlExample);
 ```
 
 #### API Design
@@ -462,9 +474,12 @@ static properties = {
 
 ```html
 <!-- ✅ Boolean attribute patterns -->
-<ol-dialog open>...</ol-dialog>        <!-- open = true -->
-<ol-dialog>...</ol-dialog>             <!-- open = false -->
-<ol-button disabled>Click</ol-button>  <!-- disabled = true -->
+<ol-dialog open>...</ol-dialog>
+<!-- open = true -->
+<ol-dialog>...</ol-dialog>
+<!-- open = false -->
+<ol-button disabled>Click</ol-button>
+<!-- disabled = true -->
 
 <!-- ❌ Don't require explicit true/false -->
 <ol-dialog open="true">...</ol-dialog>
@@ -479,16 +494,16 @@ static properties = {
 html`
   <!-- Visible text provides the name -->
   <button>Add to reading list</button>
-  
+
   <!-- Icon-only button needs aria-label -->
   <button aria-label="Close dialog">
     <svg>...</svg>
   </button>
-  
+
   <!-- Reference another element's text -->
   <h2 id="dialog-title">Confirm deletion</h2>
   <div role="dialog" aria-labelledby="dialog-title">...</div>
-`
+`;
 ```
 
 #### Accessibility
@@ -519,7 +534,7 @@ html`
   <div aria-live="polite" aria-atomic="true">
     ${this.results.length} results found
   </div>
-`
+`;
 ```
 
 **Use aria-busy during loading states.** This tells assistive technology to wait before announcing content.
@@ -530,10 +545,11 @@ html`
   <div aria-busy=${this.loading}>
     ${this.loading
       ? html`<span>Loading...</span>`
-      : html`<ul>${this.items.map(item => html`<li>${item}</li>`)}</ul>`
-    }
+      : html`<ul>
+          ${this.items.map((item) => html`<li>${item}</li>`)}
+        </ul>`}
   </div>
-`
+`;
 ```
 
 **Reflect interactive states with ARIA.** Use `aria-expanded`, `aria-selected`, `aria-pressed`, etc. to communicate state to assistive technology.
@@ -544,14 +560,12 @@ html`
   <button
     aria-expanded=${this.isOpen}
     aria-controls="panel"
-    @click=${() => this.isOpen = !this.isOpen}
+    @click=${() => (this.isOpen = !this.isOpen)}
   >
     ${this.heading}
   </button>
-  <div id="panel" ?hidden=${!this.isOpen}>
-    ${this.content}
-  </div>
-`
+  <div id="panel" ?hidden=${!this.isOpen}>${this.content}</div>
+`;
 ```
 
 #### Keyboard Navigation
@@ -562,7 +576,7 @@ html`
 
 ```js
 /* ✅ Prefer native button */
-html`<button @click=${this._handleClick}>Action</button>`
+html`<button @click=${this._handleClick}>Action</button>`;
 
 /* If you use a div */
 html`
@@ -571,7 +585,7 @@ html`
     tabindex="0"
     @click=${this._handleClick}
     @keydown=${(e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         this._handleClick();
       }
@@ -579,7 +593,7 @@ html`
   >
     Action
   </div>
-`
+`;
 ```
 
 **Arrow keys navigate composite widgets.** For tabs, menus, and listboxes, arrow keys move between options while Tab moves focus out of the widget. Home/End jump to first/last items.
@@ -631,7 +645,7 @@ static styles = css`
     font-family: var(--font-body);
     color: var(--color-text-primary);
   }
-  
+
   button {
     background: var(--color-primary);
     border-radius: var(--border-radius-button);
@@ -645,29 +659,31 @@ static styles = css`
 
 ```js
 /* ✅ CustomEvent with object detail */
-this.dispatchEvent(new CustomEvent('ol-book-select', {
-  detail: { 
-    bookId: this.bookId,
-    title: this.title,
-  },
-  bubbles: true,
-  composed: true, // Crosses shadow DOM boundary
-}));
+this.dispatchEvent(
+  new CustomEvent("ol-book-select", {
+    detail: {
+      bookId: this.bookId,
+      title: this.title,
+    },
+    bubbles: true,
+    composed: true, // Crosses shadow DOM boundary
+  }),
+);
 ```
 
 **Use kebab-case event names with `ol-<component>-<action>` format.** This prevents naming collisions and makes it clear which component emitted the event.
 
 ```js
 /* ✅ Namespaced, kebab-case: ol-<component>-<action> */
-'ol-search-submit'
-'ol-dialog-close'
-'ol-carousel-slide-change'
+"ol-search-submit";
+"ol-dialog-close";
+"ol-carousel-slide-change";
 
 /* ❌ Avoid generic, camelCase, or colon-separated names */
-'submit'         // Conflicts with native event
-'slideChange'    // Inconsistent with HTML conventions
-'update:page'    // Vue convention, not standard for web components
-'ol-search:submit' // Colons are not part of the convention
+"submit"; // Conflicts with native event
+"slideChange"; // Inconsistent with HTML conventions
+"update:page"; // Vue convention, not standard for web components
+"ol-search:submit"; // Colons are not part of the convention
 ```
 
 **Document all emitted events.** Include events in the component's JSDoc so consumers know what to listen for.
@@ -675,7 +691,7 @@ this.dispatchEvent(new CustomEvent('ol-book-select', {
 ```js
 /**
  * Search input with autocomplete.
- * 
+ *
  * @element ol-search-input
  * @fires ol-search-input - Fired on each keystroke. detail: { query: string }
  * @fires ol-search-submit - Fired when search is submitted. detail: { query: string }
@@ -744,29 +760,29 @@ In order for the data-infused partial to be rendered within a template, you’ll
 
 **What files do I need?**
 
- 1. The template - the html file in the [templates folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates) where you intend the partial to render
- 2. The partial - an html file in the [macros folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/macros)
- 3. The partial’s JS - a js file in the [js folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/openlibrary/js) that makes the call to the partials endpoint and receives the data to load into the partial
- 4. [index.js](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/js/index.js) - the js file that connects the partial to its JS file
- 5. [partials.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/partials.py) - the python file where the Partials endpoint lives. The JS file makes a call to this endpoint, passing in the macro or placeholder. The GET function makes a call to the backend, then calls the macro with the returned data, and returns the data-infused macro back to the partial’s JS.
+1. The template - the html file in the [templates folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates) where you intend the partial to render
+2. The partial - an html file in the [macros folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/macros)
+3. The partial’s JS - a js file in the [js folder](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/openlibrary/js) that makes the call to the partials endpoint and receives the data to load into the partial
+4. [index.js](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/js/index.js) - the js file that connects the partial to its JS file
+5. [partials.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/partials.py) - the python file where the Partials endpoint lives. The JS file makes a call to this endpoint, passing in the macro or placeholder. The GET function makes a call to the backend, then calls the macro with the returned data, and returns the data-infused macro back to the partial’s JS.
 
 **How to get these files to interact?**
 
- 1. Connect the Template to the Partial (2 methods)
+1. Connect the Template to the Partial (2 methods)
 
-- Placeholder: Create an HTML element with an id in the file where you’d like the Partial to render.  
+- Placeholder: Create an HTML element with an id in the file where you’d like the Partial to render.
 - Eg: Here in the [work_search.html](https://github.com/merwhite11/openlibrary/blob/2df06de69aa9cf555377af1a2b90ad467de35aff/openlibrary/templates/work_search.html#L126) template, the div with the id “fulltext-search-suggestion” serves as a placeholder for where the [Fulltext-Search-Suggestion](https://github.com/merwhite11/openlibrary/blob/1001/feature/fulltext-search-box/openlibrary/macros/FulltextSearchSuggestion.html) partial will be inserted.
-- Direct call: Directly call the partial in the template, passing in the parameters  
+- Direct call: Directly call the partial in the template, passing in the parameters
 - Eg: In [view.html](https://github.com/internetarchive/openlibrary/blob/3cb7cfeb658f6e97b05f23e4e248ac9d0a8db3a8/openlibrary/templates/type/edition/view.html#L317) template, the [AffiliateLinks](https://github.com/merwhite11/openlibrary/blob/1001/feature/fulltext-search-box/openlibrary/macros/AffiliateLinks.html) partial is called directly.
-  
- 1. Connect the Partial placeholder or the Partial itself to the Partial’s JS
+
+1. Connect the Partial placeholder or the Partial itself to the Partial’s JS
 
 - This connection takes place in [index.js](https://github.com/merwhite11/openlibrary/blob/2df06de69aa9cf555377af1a2b90ad467de35aff/openlibrary/plugins/openlibrary/js/index.js#L551)
 - The element with the id we assigned to the placeholder/partial above is selected
 - The partial's JS file is imported and the init function called
 
- 1. Connect the Partial’s JS to the Partial endpoint
-    - The [Partial’s JS](https://github.com/internetarchive/openlibrary/blob/37db01e97fafaeec1f36951050b06f836442ca71/openlibrary/plugins/openlibrary/js/affiliate-links.js#L54) makes a call to the [Partial endpoint](https://github.com/internetarchive/openlibrary/blob/ef6ebcbe537145bf383bf2ff71f087b2056cfae1/openlibrary/plugins/openlibrary/partials.py#L148). The call returns the data-infused partial to the partial’s js where it’s added to the template or the placeholder on the template.
+1. Connect the Partial’s JS to the Partial endpoint
+   - The [Partial’s JS](https://github.com/internetarchive/openlibrary/blob/37db01e97fafaeec1f36951050b06f836442ca71/openlibrary/plugins/openlibrary/js/affiliate-links.js#L54) makes a call to the [Partial endpoint](https://github.com/internetarchive/openlibrary/blob/ef6ebcbe537145bf383bf2ff71f087b2056cfae1/openlibrary/plugins/openlibrary/partials.py#L148). The call returns the data-infused partial to the partial’s js where it’s added to the template or the placeholder on the template.
 
 ### Working in Docker
 

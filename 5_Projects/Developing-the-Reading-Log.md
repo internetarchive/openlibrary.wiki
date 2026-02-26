@@ -24,33 +24,33 @@ The `books.html` template also defines rules for determining which primary conte
 
 The main `books.html` base template is used to render the patron's...
 
-* My Books Overview page (shown above)
-* Loans page
-  * ![image](https://github.com/internetarchive/openlibrary/assets/978325/67c3f7aa-e2ae-4d43-a2f3-15213ac8fb0e)
-* Reading Log pages -- [example](https://openlibrary.org/people/mekBot/books/want-to-read)
-  * ![image](https://github.com/internetarchive/openlibrary/assets/978325/120609d8-4764-4981-919d-00dad838d4f7)
-* Lists overview page
-  * ![image](https://github.com/internetarchive/openlibrary/assets/978325/88bb8024-226c-4792-a943-d3ed4bb4c98a)
-* Individual List pages
-  * <img width="624" alt="Screenshot 2023-10-05 at 9 41 36 PM" src="https://github.com/internetarchive/openlibrary/assets/978325/bc0cc8ba-8839-4eb8-8678-689bf4efd869">
-* Loan History page (in development but will look similar to the Reading Log pages
+- My Books Overview page (shown above)
+- Loans page
+  - ![image](https://github.com/internetarchive/openlibrary/assets/978325/67c3f7aa-e2ae-4d43-a2f3-15213ac8fb0e)
+- Reading Log pages -- [example](https://openlibrary.org/people/mekBot/books/want-to-read)
+  - ![image](https://github.com/internetarchive/openlibrary/assets/978325/120609d8-4764-4981-919d-00dad838d4f7)
+- Lists overview page
+  - ![image](https://github.com/internetarchive/openlibrary/assets/978325/88bb8024-226c-4792-a943-d3ed4bb4c98a)
+- Individual List pages
+  - <img width="624" alt="Screenshot 2023-10-05 at 9 41 36 PM" src="https://github.com/internetarchive/openlibrary/assets/978325/bc0cc8ba-8839-4eb8-8678-689bf4efd869">
+- Loan History page (in development but will look similar to the Reading Log pages
 
 ## Routing
 
-As explained in the Patron's Experience section, when a patron clicks the My Books button, they are taken to `/account/books`, which redirects to `/people/{openlibrary_username}/books`. The router that handles these redirects is defined in <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/account.py#L792-L811>. These redirects route to another set of routes defined in the `mybooks.py` plugin: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23-L44>. These routers look for URL patterns of the form `/people/{openlibrary_username}/{path}` and use the `MyBooksTemplate` (defined at <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L184-L368>) to render the appropriate My Books view (overview, loans, loan history, reading log, lists, an individual list, etc.).  
+As explained in the Patron's Experience section, when a patron clicks the My Books button, they are taken to `/account/books`, which redirects to `/people/{openlibrary_username}/books`. The router that handles these redirects is defined in <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/account.py#L792-L811>. These redirects route to another set of routes defined in the `mybooks.py` plugin: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23-L44>. These routers look for URL patterns of the form `/people/{openlibrary_username}/{path}` and use the `MyBooksTemplate` (defined at <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L184-L368>) to render the appropriate My Books view (overview, loans, loan history, reading log, lists, an individual list, etc.).
 
 Depending on the `{path}` specified in the URL, different models may be used to prepare and fetch data, and different sub-templates will be rendered within the `books.html` base template. Within `MyBooksTemplate`, a variable named `key` is used to determine what data to fetch and which sub-templates to render based on the `{path}`.
 
 ## Example Data Flow
 
-* Patron types in the url `/account/books` after logging in, which is matched by the route in `plugins/account.py`
-* Patron is redirected to `/people/{their_openlibrary_username}/books` which is matched by the `my_books_home` or `my_books_view` routes in `plugins/mybook.py` on <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23>
-* The router calls the `MyBooksTemplate` controller with a key of `mybooks` (instructing it to fetch the corresponding data for, and to render, the `mybooks` view): <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L184>
-* In the preamble / initialization of the `MyBooksTemplate` controller, shared data will be fetched that is required by every view to generate the left sidebar menu (such as the logged in patron, the names of their lists, reading log counts): <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L202-L237>
-* Next, different `if` statements and control structures are hit to determine which data we should load and send to `templates/books.html` based on the `key` derived from the url pattern (e.g. `mybooks`, `lists`, `loan_history`, etc).
-* In this example, we determine based on the url we're on and the `key` value specified, that the LoggedBooksData model should be used to fetch the book data we need to render our view: <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L254-L270>
-* Eventually, when all the appropriate data is collected, it will be passed into the books.html base template: <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L288-L303>
-* In `books.html`, logic is defined that dynamically determines what the title of the web page should be (<https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/templates/account/books.html#L27-L54>), renders the left sidebar (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html#L74>) and then renders the correct child template for this view: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html#L154-L173>
+- Patron types in the url `/account/books` after logging in, which is matched by the route in `plugins/account.py`
+- Patron is redirected to `/people/{their_openlibrary_username}/books` which is matched by the `my_books_home` or `my_books_view` routes in `plugins/mybook.py` on <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L23>
+- The router calls the `MyBooksTemplate` controller with a key of `mybooks` (instructing it to fetch the corresponding data for, and to render, the `mybooks` view): <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L184>
+- In the preamble / initialization of the `MyBooksTemplate` controller, shared data will be fetched that is required by every view to generate the left sidebar menu (such as the logged in patron, the names of their lists, reading log counts): <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/mybooks.py#L202-L237>
+- Next, different `if` statements and control structures are hit to determine which data we should load and send to `templates/books.html` based on the `key` derived from the url pattern (e.g. `mybooks`, `lists`, `loan_history`, etc).
+- In this example, we determine based on the url we're on and the `key` value specified, that the LoggedBooksData model should be used to fetch the book data we need to render our view: <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L254-L270>
+- Eventually, when all the appropriate data is collected, it will be passed into the books.html base template: <https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/plugins/upstream/mybooks.py#L288-L303>
+- In `books.html`, logic is defined that dynamically determines what the title of the web page should be (<https://github.com/internetarchive/openlibrary/blob/35d6b72c7851f260d673fbcd9ce3f95b0e9c3169/openlibrary/templates/account/books.html#L27-L54>), renders the left sidebar (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html#L74>) and then renders the correct child template for this view: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html#L154-L173>
 
 ## Extending the My Books system
 
@@ -70,8 +70,8 @@ In [#5080](https://github.com/internetarchive/openlibrary/issues/5080), you can 
 This proposal will not work as implemented because book titles, authors, and other searchable data are not stored in the ReadingLog database table—only the Open Library identifiers. This may be achievable with Solr in the future. But assuming we did have the desired info in our database (and as a thought exercise):
 
 1. First, we'd need to update the Reading Log html template (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html>) to include a search box (design task). For a first version, we'd probably use an html form which submits a GET search query , similar to what we have on the author's page: <https://openlibrary.org/authors/OL7283091A>
-![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (1)](https://user-images.githubusercontent.com/978325/115574144-38ef9c80-a276-11eb-9ff9-5c53f78e45cb.png). In the future, we might want to use javascript (similar to how we the real-time Search box works at the top of the website):
-![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (2)](https://user-images.githubusercontent.com/978325/115574443-7a804780-a276-11eb-875f-5325f5b61ebc.png)
+   ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (1)](https://user-images.githubusercontent.com/978325/115574144-38ef9c80-a276-11eb-9ff9-5c53f78e45cb.png). In the future, we might want to use javascript (similar to how we the real-time Search box works at the top of the website):
+   ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (2)](https://user-images.githubusercontent.com/978325/115574443-7a804780-a276-11eb-875f-5325f5b61ebc.png)
 2. Next, we'd need to update the `public_my_books` controller method in <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L733-L760> to accept a GET parameter. Already, the function expects a `page` variable to be sent as a GET parameters (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L738>) so accomplishing this should be as straightforward as adding another parameters like, `i = web.input(page=1, search=None)`.
 3. When/where we fetch the patron's books here: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L754>, we need to alter the logic to check whether a `i.search` query is present (e.g. `if i.search`). If the `i.search` value is present, we'll need change the line `readlog.get_works` call so this optional `search` parameter is passed along with our request for matching books.
 4. `readlog` is an instance of `plugins.upstream.account.ReadingLog` (class defined here: <https://github.com/internetarchive/openlibrary/blob/1f57759886b65430d805270830677120c1dc067d/openlibrary/plugins/upstream/account.py#L645>). Its `get_works` method (<https://github.com/internetarchive/openlibrary/blob/1f57759886b65430d805270830677120c1dc067d/openlibrary/plugins/upstream/account.py#L716>) will need to be updated to accept an optional `search` parameter (e.g. `(key, page=1, limit=RESULTS_PER_PAGE, search=None)`). This `ReadingLog.get_works` function essentially uses a `KEYS` dictionary (defined here: <https://github.com/internetarchive/openlibrary/blob/1f57759886b65430d805270830677120c1dc067d/openlibrary/plugins/upstream/account.py#L654-L660>) to lookup and then invoke the proper book-fetching function.

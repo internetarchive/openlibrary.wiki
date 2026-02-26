@@ -8,12 +8,17 @@ repos:
     rev: v5.0.0
     hooks:
       - id: check-yaml
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.47.0
+  # - repo: https://github.com/igorshubovych/markdownlint-cli
+  #   rev: v0.47.0
+  #   hooks:
+  #   - id: markdownlint
+  #     args: ["--fix"]
+  #     exclude: "1_Everyone/Open-Library-Community-Call-Minutes.md"
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.8.1
     hooks:
-    - id: markdownlint
-      args: ["--fix"]
-      exclude: "1_Everyone/Open-Library-Community-Call-Minutes.md"
+      - id: prettier
+        types_or: [markdown]
 
   # I don't know why but this won't work, it just hangs
   # - repo: local

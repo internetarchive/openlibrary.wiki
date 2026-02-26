@@ -41,11 +41,11 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
   - [ ] sudo git checkout master && sudo git pull origin master
   - [ ] sudo make git
   - [ ] cd /opt/olsystem
-  - [ ] sudo git checkout master && sudo git pull origin master  # -- Enter GitHub userid & token
+  - [ ] sudo git checkout master && sudo git pull origin master # -- Enter GitHub userid & token
   - [ ] cd /opt/booklending_utils
-  - [ ] sudo git checkout master && sudo git pull origin master  # -- Enter git.archive.org userid & password
+  - [ ] sudo git checkout master && sudo git pull origin master # -- Enter git.archive.org userid & password
   - [ ] cd /opt/openlibrary
-- [ ] Repeat the same steps on `ol-covers0` and `ol-web1`  # `covers` does not need booklending_utils
+- [ ] Repeat the same steps on `ol-covers0` and `ol-web1` # `covers` does not need booklending_utils
 - [ ] Run `./scripts/deployment/are_servers_in_sync.sh` to ensure the three servers are in sync.
 - [ ] On `ol-home0` run `/opt/openlibrary/scripts/deployment/deploy.sh`
   - NOTE: Run sudo (note note: it superflously rsyncs the repos over to the other clients; we might want to rm the step? Or maybe not git pull?)
@@ -71,7 +71,7 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
 #### ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS
 
 - <https://docs.docker.com/engine/reference/commandline/tag>
-To do a rollback on `ol-home0`:
+  To do a rollback on `ol-home0`:
 
 1. `docker image ls`
 2. Write down the Docker `IMAGE ID` that you want to roll back to.
@@ -91,9 +91,9 @@ After deploy.sh finishes successfully,
 
 Browse <http://ol-web1.us.archive.org:8080/status> :
 
-- [ ] Software version  [???]
-- [ ] Python version  3.8.6
-- [ ] Host          ol-web1.us.archive.org
+- [ ] Software version [???]
+- [ ] Python version 3.8.6
+- [ ] Host ol-web1.us.archive.org
 - [ ] Browse other pages of the site looking for issues
 
 Once things look stable and correct...
@@ -106,9 +106,9 @@ Once things look stable and correct...
 
 Browse <http://ol-web2.us.archive.org:8080/status> :
 
-- [ ] Software version  [???]
-- [ ] Python version  3.8.6
-- [ ] Host          ol-web2.us.archive.org
+- [ ] Software version [???]
+- [ ] Python version 3.8.6
+- [ ] Host ol-web2.us.archive.org
 - [ ] Browse other pages of the site looking for issues
 
 ## 2021-04-08 -- FAILED
@@ -152,11 +152,11 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
   - [ ] sudo git checkout master && sudo git pull
   - [ ] sudo make git
   - [ ] cd /opt/olsystem
-  - [ ] sudo git checkout master && sudo git pull  # -- Enter GitHub userid & token
+  - [ ] sudo git checkout master && sudo git pull # -- Enter GitHub userid & token
   - [ ] cd /opt/booklending_utils
-  - [ ] sudo git checkout master && sudo git pull  # -- Enter git.archive.org userid & password
+  - [ ] sudo git checkout master && sudo git pull # -- Enter git.archive.org userid & password
   - [ ] cd /opt/openlibrary
-- [ ] Repeat the same steps on `ol-covers0` and `ol-web1`  # `covers` does not need booklending_utils
+- [ ] Repeat the same steps on `ol-covers0` and `ol-web1` # `covers` does not need booklending_utils
 - [ ] Run `~/are_servers_in_sync.sh` to ensure the three servers are in sync.
 - [ ] On `ol-home0` run `/opt/openlibrary/scripts/deployment/deploy.sh`
 - [ ] ~Start an old-style deploy: `ssh -A ol-home /olsystem/bin/deploy-code openlibrary`~
@@ -166,7 +166,7 @@ ssh -A ol-www1 'sudo rm -r /opt/openlibrary/openlibrary/static && sudo mv /opt/o
 ### ADD A PIECE ON ROLLBACK WITH AND WITHOUT VOLUME MOUNTS 2
 
 - <https://docs.docker.com/engine/reference/commandline/tag>
-To do a rollback on `ol-home0`:
+  To do a rollback on `ol-home0`:
 
 1. `docker image ls`
 2. Write down the Docker `IMAGE ID` that you want to roll back to.
@@ -186,9 +186,9 @@ After deploy.sh finishes successfully,
 
 Browse <http://ol-web1.us.archive.org:8080/status> :
 
-- [ ] Software version  [???]
-- [ ] Python version  3.8.6
-- [ ] Host          ol-web1.us.archive.org
+- [ ] Software version [???]
+- [ ] Python version 3.8.6
+- [ ] Host ol-web1.us.archive.org
 - [ ] Browse other pages of the site looking for issues
 
 Once things look stable and correct...
@@ -201,9 +201,9 @@ Once things look stable and correct...
 
 Browse <http://ol-web2.us.archive.org:8080/status> :
 
-- [ ] Software version  [???]
-- [ ] Python version  3.8.6
-- [ ] Host          ol-web2.us.archive.org
+- [ ] Software version [???]
+- [ ] Python version 3.8.6
+- [ ] Host ol-web2.us.archive.org
 - [ ] Browse other pages of the site looking for issues
 
 ## 2021-03-04 -- Deployment
@@ -215,7 +215,7 @@ One cover job failed on an error -- Restarting the server cleaned it up.
 Troubles on ol-home because of
 
 1. a lack of diskspace
-    - Remove older files from ol-home:/opt/openlibrary/deploys/openlibrary
+   - Remove older files from ol-home:/opt/openlibrary/deploys/openlibrary
 2. Problems with one or more PRs in the deployment
 
 ## 2021-02-12 -- Deployment
@@ -260,9 +260,9 @@ Encountered errors while bringing up the project.
 
 Browse `ol-web1.us.archive.org:8080/status`:
 
-- [x] Software version  [c446875]
-- [x] Python version  3.8.6
-- [x] Host          ol-web1.us.archive.org
+- [x] Software version [c446875]
+- [x] Python version 3.8.6
+- [x] Host ol-web1.us.archive.org
 - [ ] Browse -- No covers
   - Rerun `/opt/openlibrary/scripts/deployment/restart_servers.sh` on ol-covers0
   - Do Old-style deploy
@@ -276,9 +276,9 @@ Once things look stable and correct...
 
 Browse <http://ol-web2.us.archive.org:8080/status> :
 
-- [x] Software version  [c446875]
-- [x] Python version  3.8.6
-- [x] Host          ol-web2.us.archive.org
+- [x] Software version [c446875]
+- [x] Python version 3.8.6
+- [x] Host ol-web2.us.archive.org
 - [x] Browse -- Perfect!
 
 DONE!
@@ -294,16 +294,16 @@ Provide userid/token for github.com
 Q: Why do we get dumped into emacs? (This was sudo bash)
 4 minutes to docker-compose build --pull web
 32 seconds to docker-compose run -uroot --rm home make i18n
-REPOSITORY           TAG                                        IMAGE ID            CREATED             SIZE
-oldev                7dbe17f2a809697acf53766bd89d60443653260d   9c8a9bb06afc        37 seconds ago      2.87GB
+REPOSITORY TAG IMAGE ID CREATED SIZE
+oldev 7dbe17f2a809697acf53766bd89d60443653260d 9c8a9bb06afc 37 seconds ago 2.87GB
 4 minutes to gzip
 1 minute per server to rsync image plus repos
 Need to time docker load
 
 ## 2021-02-02 -- Process to update the infogami submodule
 
-pwd  # openlibrary/vendor/infogami
-git pull upstream master  # Ensure we have the latest infogami
+pwd # openlibrary/vendor/infogami
+git pull upstream master # Ensure we have the latest infogami
 git status
 cd ../..
 git status
@@ -312,7 +312,7 @@ git checkout -b update-infogami
 git add vendor/infogami
 git status
 git commit -m"update infogami"
-git push --set-upstream origin update-infogami  # Create a PR and merge it
+git push --set-upstream origin update-infogami # Create a PR and merge it
 
 ## 2021-01-25
 
@@ -374,12 +374,12 @@ Response: None
 Use the scripts from <https://github.com/internetarchive/openlibrary/pull/4395>
 
 1. **ol-home0**: Run `scripts/deployment/start_production_deploy.sh`
-    - **NOTE:** Login problem with `booklending_utils` (redo manually)
+   - **NOTE:** Login problem with `booklending_utils` (redo manually)
 2. **ol-home0, ol-web1, ol-covers**: Run `scripts/deployment/continue_production_deploy.sh`
-    - Run the script only until just before the `docker-compose down` step.
-    - Open `https://openlibrary.org/admin?stats`
-    - Once all three hosts are ready, run commands from `docker-compose down` to the bottom of the script.
-    - Check `https://openlibrary.org/admin?stats` and `http://ol-web1.us.archive.org:8080/status`
+   - Run the script only until just before the `docker-compose down` step.
+   - Open `https://openlibrary.org/admin?stats`
+   - Once all three hosts are ready, run commands from `docker-compose down` to the bottom of the script.
+   - Check `https://openlibrary.org/admin?stats` and `http://ol-web1.us.archive.org:8080/status`
 3. Repeat step 2 only on the host **ol-web2**
 
 NOTE: On both `ol-web{1, 2}`, the command `docker-compose run -uroot --rm home make i18n` failed with:
@@ -400,7 +400,7 @@ Old-style install on `ol-home` -- `ssh -A ol-home /olsystem/bin/deploy-code open
 1. **ol-home0**: `sudo git pull origin master` the four repos
 2. **ol-home0**: build new Docker image
 3. **ol-home0**: docker save the image with both tags `:SHA` and `:latest`
-    - Should we used date-time instead of `:SHA`?
+   - Should we used date-time instead of `:SHA`?
 4. **ol-home0**: rsync the :SHA-tagged image to ol-web{1,2}, ol-covers
 5. **ol-web{1,2}, ol-covers**: docker image prune && docker load the image with both tags `:SHA` and `:latest`
 6. **ol-home0**: rsync the four repos to ol-web{1,2}, ol-covers
@@ -507,10 +507,10 @@ docker-compose run -uroot --rm home make i18n
 ```
 
 1. [x] @cclauss Create /opt/olimages for everything
-    - [x] ol-web1
-    - [x] ol-web2
-    - [x] ol-covers0
-    - [x] @cdrini ol-home0
+   - [x] ol-web1
+   - [x] ol-web2
+   - [x] ol-covers0
+   - [x] @cdrini ol-home0
 
 ```sh
 sudo mkdir -p /opt/olimages
@@ -543,7 +543,7 @@ time rsync -a --no-owner --group --verbose oldev_latest.tar.gz "ol-covers0:/opt/
 ```
 
 1. [x] Do old style deploy using mek's code so that it doesn't try to rsync to ol-web{1,2} ol-covers0 ol-home0 \*4
-    - Put mek's fabfile.py changes into `fab_file_changes.diff`
+   - Put mek's fabfile.py changes into `fab_file_changes.diff`
 
 ```sh
 ssh -A ol-home
@@ -561,7 +561,7 @@ cd /opt/openlibrary
 ```
 
 1. [x web1, x web2, x covers0] docker load on all hosts \*3
-    - The new docker image should have label "SHA" as well as "latest"
+   - The new docker image should have label "SHA" as well as "latest"
 
 ```sh
 # ~2min
@@ -580,7 +580,7 @@ echo "FROM oldev:latest" | docker build -t "oldev:$(git rev-parse HEAD)" -
 
 ```sh
 export COMPOSE_FILE="docker-compose.yml:docker-compose.production.yml"
-# WARNING! Moment of downtime 😬 
+# WARNING! Moment of downtime 😬
 docker-compose down
 docker volume rm openlibrary_ol-vendor openlibrary_ol-build openlibrary_ol-nodemodules
 HOSTNAME="$HOSTNAME" docker-compose up -d --scale covers=2 covers_nginx memcached
@@ -662,12 +662,12 @@ sudo find /opt/booklending_utils -type d -exec chmod g+s {} \;
 ```
 
 1. [x] Do a classic deploy so that ol-www1 has up-to-date static files
-    - [x] Confirm web{3,4} not restarted
+   - [x] Confirm web{3,4} not restarted
 
 ### for node in web{1,2}
 
 1. [x, x] Down
-(down first so code in memory that's currently running is not out-of-sync with what's on the filesystem)
+   (down first so code in memory that's currently running is not out-of-sync with what's on the filesystem)
 
 ```sh
 export COMPOSE_FILE="docker-compose.yml:docker-compose.production.yml"
@@ -714,16 +714,14 @@ What is the status of <https://github.com/internetarchive/openlibrary/issues/203
 
 Option:
 
-1) Merge your olsystem PR, and test running the old deploy code (should do checkout on all the nodes)
->>
->> 1) Manually do it
+1. Merge your olsystem PR, and test running the old deploy code (should do checkout on all the nodes)
+   > > 1. Manually do it
 
 Option:
 
-1) Try to docker save/load, and only build on ol-home
+1. Try to docker save/load, and only build on ol-home
    - If we didn't mount /openlibrary...
->>
->> 1) Do it manually
+     > > 1. Do it manually
 
 ol-www1 is what serves static files, so we need a way to build the js/css/components (inside docker), and then copy the files over to ol-www1
 

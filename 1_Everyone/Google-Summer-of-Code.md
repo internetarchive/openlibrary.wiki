@@ -8,12 +8,12 @@
 
 ---
 
-* **[Welcome](#welcome)**
-  * [History](#history), [Your Chances](#your-chances), and [Advice for Contributors](#advice-for-contributors)
-* **[Drafting a Proposal](#drafting-a-proposal)**
-  * [Requirements](#requirements), [Walkthrough](#walkthrough), [Sample](#sample), and [Tips](#tips)
-* **[Selection Process](#selection-process)**
-  * [Fellowship Qualities](#fellowship-qualities), [Fellowship Checklist](#fellowship-checklist)
+- **[Welcome](#welcome)**
+  - [History](#history), [Your Chances](#your-chances), and [Advice for Contributors](#advice-for-contributors)
+- **[Drafting a Proposal](#drafting-a-proposal)**
+  - [Requirements](#requirements), [Walkthrough](#walkthrough), [Sample](#sample), and [Tips](#tips)
+- **[Selection Process](#selection-process)**
+  - [Fellowship Qualities](#fellowship-qualities), [Fellowship Checklist](#fellowship-checklist)
 
 ## Welcome
 
@@ -45,14 +45,14 @@ In my experience (both in terms of making a bigger impact and gaining more exper
 
 We get a lot of confidence when a contributor:
 
-* asks to work on an issue because it is part of a thought out plan, that they are able to execute on.
-* asks a clarifying question because the requirements are unclear or something seems strange about the approach
+- asks to work on an issue because it is part of a thought out plan, that they are able to execute on.
+- asks a clarifying question because the requirements are unclear or something seems strange about the approach
 
 One issue done well shows us a contributor:
 
-* has the ability to prioritize and strategically plan: to evaluate and identify which issues (and their parts) are important to the project and achievable to them
-* takes the time upfront to understand the issue and clarify questions before developing a solution that doesn't achieve the desired outcome
-* respects staff time by trying to make issues easier to review, following instructions, including screenshots, testing their code, maybe even asking chatgpt for feedback on their code before submitting (using tools available to them)
+- has the ability to prioritize and strategically plan: to evaluate and identify which issues (and their parts) are important to the project and achievable to them
+- takes the time upfront to understand the issue and clarify questions before developing a solution that doesn't achieve the desired outcome
+- respects staff time by trying to make issues easier to review, following instructions, including screenshots, testing their code, maybe even asking chatgpt for feedback on their code before submitting (using tools available to them)
 
 ## Asking for Feedback
 
@@ -61,19 +61,19 @@ One of the biggest mistakes I see from applicants is inundating staff with frequ
 
 This forces each mentor to understand what may have changed in 50+ applications and why. It also does not tell mentors what type of feedback you want, forcing them to have to understand what each applicant uniquely may need. It's both not scalable or sustainable for staff and it's not effective at getting feedback for applicants. We understand applicants want their effort and edits to be reviewed and dignified by staff and we're very happy to help. The best way to ask for advice or feedback is to leave a concise message letting us know **what** changed and exactly what **type** of feedback you need, with links to the right sections. Batch as many of your questions together as you can and put time into communicating clearly. The process by which you [thoughtfully] ask for feedback is also **part** of how we evaluate applicants and whether they will work well with the team and community. You may find this [essay](https://mek.fyi/essays/qs/on-reaching-inaccessible-people) has some good stories and tips for reaching people in successful ways.
 
-* Identify a problem or opportunity staff mutually believes in
-  * Good: "Based on the 2025 roadmap, I have reason to believe XXX is important. I don't want to develop too much of a proposal for an idea that is not needed. The elevator patch is, building ABC that can be used by XYZ and may have ZZZ impact"
-  * Not great: "Can you help me come up with an idea? Is one of these good?"
-  * Worse: "I have submitted an entire proposal for an idea that I didn't check with staff and now I want feedback"
-* Propose a detailed solution that staff mutually endorses
-* Demonstrate that you are capable of programming (usually via links to github projects where you've done something similar), predicting problems (like performance, scale, other risks), and implementing the solutions you've identified
-  * Therefore you might ask... "Is it a problem that XXX? Will the system need to scale to YYY?"
-    * Adding 5 paragraphs to your proposal that predicts every possible problem is not going to help you, it's going to force staff to read a lot of unrelated stuff. So, this may be a good opportunity for a conversation, where a single question to staff may save them from having to read 4 paragraphs. That's thoughtful and a good use of time.
-      * Not Great: 5 paragraphs enumerating possible unlikely challenges and complex solutions
-      * Good: Asking staff if XXX is a problem, and if so, proposing a solution (and offering to write up the solution if it's a good fit)
-* Show that if you have questions about the problem or the solution, that you spend time asking in a thoughtful and productive way:
-  * Good: "The Call For Proposals asks for Flask, but there are some cases where the application may benefit from responding asynchronously to requests. For this reason, would a proposal be considered that proposes FastAPI? Otherwise, if staff understands the limitations, I will happily use Flask
-  * Not Great: "Can you please review my proposal again and tell me if it's ok now"
+- Identify a problem or opportunity staff mutually believes in
+  - Good: "Based on the 2025 roadmap, I have reason to believe XXX is important. I don't want to develop too much of a proposal for an idea that is not needed. The elevator patch is, building ABC that can be used by XYZ and may have ZZZ impact"
+  - Not great: "Can you help me come up with an idea? Is one of these good?"
+  - Worse: "I have submitted an entire proposal for an idea that I didn't check with staff and now I want feedback"
+- Propose a detailed solution that staff mutually endorses
+- Demonstrate that you are capable of programming (usually via links to github projects where you've done something similar), predicting problems (like performance, scale, other risks), and implementing the solutions you've identified
+  - Therefore you might ask... "Is it a problem that XXX? Will the system need to scale to YYY?"
+    - Adding 5 paragraphs to your proposal that predicts every possible problem is not going to help you, it's going to force staff to read a lot of unrelated stuff. So, this may be a good opportunity for a conversation, where a single question to staff may save them from having to read 4 paragraphs. That's thoughtful and a good use of time.
+      - Not Great: 5 paragraphs enumerating possible unlikely challenges and complex solutions
+      - Good: Asking staff if XXX is a problem, and if so, proposing a solution (and offering to write up the solution if it's a good fit)
+- Show that if you have questions about the problem or the solution, that you spend time asking in a thoughtful and productive way:
+  - Good: "The Call For Proposals asks for Flask, but there are some cases where the application may benefit from responding asynchronously to requests. For this reason, would a proposal be considered that proposes FastAPI? Otherwise, if staff understands the limitations, I will happily use Flask
+  - Not Great: "Can you please review my proposal again and tell me if it's ok now"
 
 ## Drafting a Proposal
 
@@ -85,14 +85,14 @@ Your proposal should be **focused**, **thematic**, **realistic**, **timely**, *
 
 e.g.
 
-* I believe right now the Internet Archive's Open Library needs to focus on [Theme] because [Impact]...
-* [Theme] is best measured by metric X because...
-* Now is the right time [timely] to work on [Theme] because [impact]
-* I have a [realistic] idea on how to increase X by Y%
-* Here's my supporting evidence this idea will increase X by Y%
-* Here's is my proposal for increasing X by Y% (diagrams? wireframes? architecture overview? features?)
-* Here are the risks (what could go wrong)
-* Here are my open questions (for mentors)
+- I believe right now the Internet Archive's Open Library needs to focus on [Theme] because [Impact]...
+- [Theme] is best measured by metric X because...
+- Now is the right time [timely] to work on [Theme] because [impact]
+- I have a [realistic] idea on how to increase X by Y%
+- Here's my supporting evidence this idea will increase X by Y%
+- Here's is my proposal for increasing X by Y% (diagrams? wireframes? architecture overview? features?)
+- Here are the risks (what could go wrong)
+- Here are my open questions (for mentors)
 
 ### Walkthrough
 
@@ -100,14 +100,14 @@ What Does a Good Proposal Look Like?
 
 A good proposal:
 
-* Defines a very specific, focused problem and justifies its value in measurable terms
-* Demonstrates the value of Open Library and the problem it helps solve
-* Identifies open questions, risks, and concerns a mentor may have (it's okay for there to be risks and valuable for us to know you are someone who thinks about and can identify risks!)
-* Proposes a detailed & feasible step by step plan, with justification behind design decisions, and directly address the risks & questions.
-* Is specific enough that this can be handed to someone else and they'd be able to make progress towards the desired outcome
-* Engineering knowledge is demonstrated about the codebase
-* Product & design knowledge is demonstrated about the critical pieces required to produce a working product/prototype as well as original ideas
-* Shows the mentor how they will know if the plan is successful
+- Defines a very specific, focused problem and justifies its value in measurable terms
+- Demonstrates the value of Open Library and the problem it helps solve
+- Identifies open questions, risks, and concerns a mentor may have (it's okay for there to be risks and valuable for us to know you are someone who thinks about and can identify risks!)
+- Proposes a detailed & feasible step by step plan, with justification behind design decisions, and directly address the risks & questions.
+- Is specific enough that this can be handed to someone else and they'd be able to make progress towards the desired outcome
+- Engineering knowledge is demonstrated about the codebase
+- Product & design knowledge is demonstrated about the critical pieces required to produce a working product/prototype as well as original ideas
+- Shows the mentor how they will know if the plan is successful
 
 A good proposal addresses the following 5 questions (replace `Open Library` with whatever project you're applying for):
 
@@ -148,7 +148,7 @@ Proposal: A low-cost and effective program that will allow librarians on Open Li
 
 Show that you have the relevant experience or skills, understand the risks, and can problem solve. Identifying risks is only a good thing because the risk will exist whether acknowledged or not. Risks that are missed or brought up later in the process are some of the biggest threats to the success of your proposal.
 
-> In a previous job, I engineered a marketplace checkout flow and based on the flow I'm proposing, this will be very similar. A patron will click a button to sponsor a book, be brought to amazon to buy the book, and then enter Internet Archive has their shipping address. One challenge will be whether patrons get confused by the user experience and if they may forget to change the address. I propose we first prioritize integration of a minimal working system and then get feedback from a few patrons to see if this is an issue, and then consider whether a tighter integration  may be a better approach (e.g. perhaps the patron donates the funds and then we try to automate submitting of these orders on their behalf). This also has risks, depending on when the donation is made, if there are chargebacks, or if the book price changes between time of donation and purchase. We may also want to consider whether there's a review process for sponsoring a book, if certain books shouldn't be eligible for sponsorship, and if there are any policy considerations we may wish to discuss (e.g. should we restrict to certain date ranges or topics?).
+> In a previous job, I engineered a marketplace checkout flow and based on the flow I'm proposing, this will be very similar. A patron will click a button to sponsor a book, be brought to amazon to buy the book, and then enter Internet Archive has their shipping address. One challenge will be whether patrons get confused by the user experience and if they may forget to change the address. I propose we first prioritize integration of a minimal working system and then get feedback from a few patrons to see if this is an issue, and then consider whether a tighter integration may be a better approach (e.g. perhaps the patron donates the funds and then we try to automate submitting of these orders on their behalf). This also has risks, depending on when the donation is made, if there are chargebacks, or if the book price changes between time of donation and purchase. We may also want to consider whether there's a review process for sponsoring a book, if certain books shouldn't be eligible for sponsorship, and if there are any policy considerations we may wish to discuss (e.g. should we restrict to certain date ranges or topics?).
 
 1. Evaluating success: If your proposal is successful, how will you know? What does success look like [as a metric] and what positive change does bring?
 
@@ -175,21 +175,21 @@ While evaluating, staff considers aspects like whether the applicant demonstrate
 
 When selecting fellows, we try to identify individuals who demonstrate:
 
-* **Initiative**: proactively moving a project forward by doing what one can, even if there are blockers.
-* **Strategy**: choosing issues that are both impactful for the project and also part of some thoughtful greater plan.
-* **Ability to Prioritize**: discerning which elements of an issue are critical to invest time on v. just to get done (or asking if it's not clear), not taking on too much, factoring in how long things will take
-* **Problem Solving**: Figuring out how things work
-* **Communication**: asking as soon as one is blocked or needs help understanding how something works, with the right context and steps one has taken, and taking notes so others can also learn.
+- **Initiative**: proactively moving a project forward by doing what one can, even if there are blockers.
+- **Strategy**: choosing issues that are both impactful for the project and also part of some thoughtful greater plan.
+- **Ability to Prioritize**: discerning which elements of an issue are critical to invest time on v. just to get done (or asking if it's not clear), not taking on too much, factoring in how long things will take
+- **Problem Solving**: Figuring out how things work
+- **Communication**: asking as soon as one is blocked or needs help understanding how something works, with the right context and steps one has taken, and taking notes so others can also learn.
 
 ### Fellowship Checklist
 
-* [ ] Follows code of conduct and demonstrates commitment to the open source ethos
-* [ ] Demonstrates ability to complete technical tasks mentioned in their proposal
-* [ ] Has produced a roadmap that is defensible, specific, focused, practical, impactful, and achievable
-* [ ] Has performed research and produced effective aids such as schemas, mockups, designs, or diagrams to demonstrate how their solution works and that their solution will work
-* [ ] Demonstrates understanding or sensitivity to real world limitations, risks, and costs of potential solutions (e.g. budget, compute needs, accuracy of models, potential bias of solutions, etc), as well as potential solutions
-* [ ] Demonstrates ability to organize, strategize, prioritize, and time manage
-* [ ] Respects staff's time by communicating effectively and not adding lots of "filler" paragraphs
-* [ ] Provides concrete solutions, not generic, indefensible, broad-sweeping, unqualified solutions like "will be solved using machine learning"
+- [ ] Follows code of conduct and demonstrates commitment to the open source ethos
+- [ ] Demonstrates ability to complete technical tasks mentioned in their proposal
+- [ ] Has produced a roadmap that is defensible, specific, focused, practical, impactful, and achievable
+- [ ] Has performed research and produced effective aids such as schemas, mockups, designs, or diagrams to demonstrate how their solution works and that their solution will work
+- [ ] Demonstrates understanding or sensitivity to real world limitations, risks, and costs of potential solutions (e.g. budget, compute needs, accuracy of models, potential bias of solutions, etc), as well as potential solutions
+- [ ] Demonstrates ability to organize, strategize, prioritize, and time manage
+- [ ] Respects staff's time by communicating effectively and not adding lots of "filler" paragraphs
+- [ ] Provides concrete solutions, not generic, indefensible, broad-sweeping, unqualified solutions like "will be solved using machine learning"
 
 **Good luck!**

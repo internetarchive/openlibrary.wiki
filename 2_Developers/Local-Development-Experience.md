@@ -54,11 +54,11 @@ We recommend disabling the extension globally and enabling it only for this work
 
 2. Add the following JSON object to your `.vscode/settings.json` file. If the file already has content, add this as a new top-level key.
 
-    ```json
-    "[less]": {
-      "editor.defaultFormatter": "esbenp.prettier-vscode",
-      "editor.formatOnSave": true
-    }
-    ```
+   ```json
+   "[less]": {
+     "editor.defaultFormatter": "esbenp.prettier-vscode",
+     "editor.formatOnSave": true
+   }
+   ```
 
 Now, whenever you save a `.less` file in this project, VS Code will automatically format it using Prettier.

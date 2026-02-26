@@ -7,7 +7,6 @@ hero:
   tagline: "Contribute to our mission: One web page for every book ever published."
   image: https://openlibrary.org/static/images/openlibrary-logo-tighter.svg
 
-
 features:
   - title: Welcome 🏠
     details: Learn more about Open Library

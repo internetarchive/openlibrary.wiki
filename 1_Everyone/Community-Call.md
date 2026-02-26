@@ -35,9 +35,9 @@ If there's a longer topic you'd like to discuss during the Community Call, pleas
 | ------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------- |
 | Community Call      | Every Tuesday at [9 AM Pacific](https://time.is/compare/0900_in_San_Francisco)       | All community members are welcome to participate.   |
 | Communications Call | Monthly, Thursdays at [10 AM Pacific](https://time.is/compare/1000_in_San_Francisco) | Geared towards the communications team.             |
-| Design Call         | As needed       | For those interested in design-related discussions. |
+| Design Call         | As needed                                                                            | For those interested in design-related discussions. |
 
-Note: Design and Communications calls usually have different Zoom links.  Design meetings are scheduled when the need arises.
+Note: Design and Communications calls usually have different Zoom links. Design meetings are scheduled when the need arises.
 
 ## Roles and Responsibilities
 

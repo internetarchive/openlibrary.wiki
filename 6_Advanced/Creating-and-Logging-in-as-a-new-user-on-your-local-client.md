@@ -21,7 +21,7 @@ from infogami import config
 from infogami.infobase import server
 ```
 
-These commands get the necessary portions of infogami and the open library running.  (Tip: While ctrl + V does not function to paste sections of code into the python command-line, right clicking will paste whatever's stored in your clipboard. If you're on Mac, or otherwise don't have right functionality, you might have to manually enter the code. Shift+Insert will also paste on some configurations.)
+These commands get the necessary portions of infogami and the open library running. (Tip: While ctrl + V does not function to paste sections of code into the python command-line, right clicking will paste whatever's stored in your clipboard. If you're on Mac, or otherwise don't have right functionality, you might have to manually enter the code. Shift+Insert will also paste on some configurations.)
 
 To test that this is working as intended, type `web.ctx.site` into the REPL. If it doesn't show up, something has gone wrong.
 
@@ -58,7 +58,7 @@ In `openlibrary.plugins.upstream.account.py`, there should be a class called `xa
 
 ![image](https://github.com/internetarchive/openlibrary/assets/131627264/439fe897-1a09-4914-b2fd-59f5ab9fd95f)
 
-In order to log-in to an account,  result['itemname'] on line 121 (on this image), must be set to the account's username that you are trying to log into.
+In order to log-in to an account, result['itemname'] on line 121 (on this image), must be set to the account's username that you are trying to log into.
 
 Once this is set, you should be able to log into that account with the same email on your typical log-in screen. Remember; in order to access your admin account again, you'll have to change the item name back to `@openlibrary`.
 

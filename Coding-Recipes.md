@@ -1,7 +1,7 @@
 # Coding Recipes
 
-* [Setup](#the-magic-incantation)
-* [Fetching Things in Bulk](#fetching-things-in-bulk)
+- [Setup](#the-magic-incantation)
+- [Fetching Things in Bulk](#fetching-things-in-bulk)
 
 ## The Magic Incantation
 
@@ -123,4 +123,4 @@ done
 
 ## Topics which could still use recipes
 
-* Fetching patron's lists
+- Fetching patron's lists

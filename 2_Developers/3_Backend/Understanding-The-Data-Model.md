@@ -31,8 +31,8 @@ Open Library is built using a wiki engine called [infogami](https://openlibrary.
 
 At its core, Infobase relies on two tables: `things` and `data`:
 
-* `things` assigns every object in the system an ID, a type, and a reference to its data in the `data` table.
-* `data` is just a massive catalog of json data that can be accessed by querying and joining with the `things` table.
+- `things` assigns every object in the system an ID, a type, and a reference to its data in the `data` table.
+- `data` is just a massive catalog of json data that can be accessed by querying and joining with the `things` table.
 
 Infogami injects a utility called `site` into web.py's `web.ctx` variable (see [web.py ctx documentation](https://webpy.org/cookbook/ctx)), which maintains information and connections specific to the current client. The `web.ctx.site` utility handles queries and joins, allowing you to request any key from the `things` table, fetch its corresponding data, and leverage the models and functions defined for that thing's type.
 
@@ -48,12 +48,12 @@ The `thing` table defines [types](https://openlibrary.org/dev/docs/infogami#anch
 
 Entries in a sample thing table
 
-id       |      key      | type | latest_revision |          created           |       last_modified
----------|---------------|------|-----------------|----------------------------|----------------------------
-   2     | /type/key     |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
-   3     | /type/string  |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
-   4     | /type/text    |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
-   5     | /type/int     |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
+| id  | key          | type | latest_revision | created                    | last_modified              |
+| --- | ------------ | ---- | --------------- | -------------------------- | -------------------------- |
+| 2   | /type/key    | 1    | 1               | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813 |
+| 3   | /type/string | 1    | 1               | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813 |
+| 4   | /type/text   | 1    | 1               | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813 |
+| 5   | /type/int    | 1    | 1               | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813 |
 
 #### Data table
 
@@ -61,15 +61,15 @@ The `data` table maps each type to all associated data.
 
 Entry in a sample data table
 
-| thing_id  | revision  | data                                                                                                                                                                                                                                                                   |
-|---------- |---------- |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1         | 1         | {"created": {"type": "/type/datetime", "value": "2013-03-20T10:27:01.223351"}, "last_modified": {"type": "/type/datetime", " value": "2013-03-20T10:27:01.223351"}, "latest_revision": 1, "key": "/type/type", "type": {"key": "/type/type"}, "id": 1, "revision": 1}  |
+| thing_id | revision | data                                                                                                                                                                                                                                                                  |
+| -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1        | 1        | {"created": {"type": "/type/datetime", "value": "2013-03-20T10:27:01.223351"}, "last_modified": {"type": "/type/datetime", " value": "2013-03-20T10:27:01.223351"}, "latest_revision": 1, "key": "/type/type", "type": {"key": "/type/type"}, "id": 1, "revision": 1} |
 
 Read further about Infogami and type on: <https://openlibrary.org/dev/docs/infogami>
 
 ## Open Library Feature Tables
 
-Open Library has a number of additional tables that are used to support a variety of features.  The DDL for these tables can be found in [schema.sql](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
+Open Library has a number of additional tables that are used to support a variety of features. The DDL for these tables can be found in [schema.sql](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
 
 ![Screenshot from 2023-12-14 11-19-48](https://github.com/internetarchive/openlibrary/assets/28732543/9542a554-8d6c-4d78-ad7d-c41845ec9af8)
 

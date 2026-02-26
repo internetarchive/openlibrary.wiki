@@ -22,13 +22,13 @@ Open Library uses automated linting to maintain code quality and consistency. Th
 
 ### Quick Reference
 
-| Task | Command |
-|------|---------|
-| Run all linters | `docker compose run --rm home make lint` |
+| Task                 | Command                                     |
+| -------------------- | ------------------------------------------- |
+| Run all linters      | `docker compose run --rm home make lint`    |
 | Lint JavaScript only | `docker compose run --rm home npm run lint` |
-| Lint Python only | `docker compose run --rm home make lint` |
-| Run pre-commit hooks | `pre-commit run --all-files` |
-| Bypass pre-commit | `git commit --no-verify` |
+| Lint Python only     | `docker compose run --rm home make lint`    |
+| Run pre-commit hooks | `pre-commit run --all-files`                |
+| Bypass pre-commit    | `git commit --no-verify`                    |
 
 ### Setting Up Pre-commit Hooks (Recommended)
 
@@ -39,7 +39,7 @@ For the best development experience, set up pre-commit hooks to automatically ch
    ```bash
    # Using pip
    pip install pre-commit
-   
+
    # Or using Homebrew (macOS)
    brew install pre-commit
    ```

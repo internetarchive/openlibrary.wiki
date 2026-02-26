@@ -14,24 +14,24 @@ For APIs that reference a specific user's data (those starting with `/people`), 
 public async Task<ErrorReturn> Login(string AccessKeyString, string SecretString, string OL_ProfileID)
 {
     _AccessKeyString = AccessKeyString;
-    _SecretString = SecretString;   
+    _SecretString = SecretString;
     _OL_ProfileID = OL_ProfileID;
 
     ErrorReturn loginReturn = new ErrorReturn();
     try
     {
-       
+
         var client = new HttpClient();
-       
+
         var content = new StringContent($"{{\"access\": \"{AccessKeyString}\", \"secret\": \"{SecretString}\"}}", Encoding.Unicode, "application/json");
         client.DefaultRequestHeaders.Add("Accept", "application/json");
         client.DefaultRequestHeaders.Add("User-Agent", "MyNextBook");
-       
+
         var response = await client.PostAsync(LoginUrl, content);
 
         if (response.IsSuccessStatusCode)
         {
-       
+
 
             var sessionCookie = response.Headers.GetValues("Set-Cookie");
             ol_sessionid = string.Join(", ", sessionCookie);

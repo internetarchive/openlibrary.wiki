@@ -24,51 +24,51 @@ For ol-web, ol-home, ol-www, and ol-solr, we run something roughly equivalent to
 
 Today, our production service architecture consists of the following hosts and Docker containers[:](https://github.com/internetarchive/olsystem/wiki/Open-Library-hosts)
 
-hostname | Docker image | long name | notes
---- | --- | --- | ---
-ol-backup0 | None | bare-metal | **Trusty**
-ol-covers0 | covers | openlibrary-covers-1 & 2| |
-ol-covers0 | **covers_nginx** | openlibrary-covers_nginx-1 | underscore
-ol-db1 & 2 | None | postgres on bare-metal -- no Docker | **Trusty**
-ol-home0 | affiliate-server | openlibrary-affiliate-server-1 | |
-ol-home0 | cron-jobs | openlibrary-cron-jobs-1 | |
-ol-home0 | importbot | openlibrary-importbot-1 | |
-ol-home0 | infobase | openlibrary-infobase-1 | |
-ol-home0 | infobase_nginx | openlibrary-infobase_nginx-1 | underscore
-ol-home0 | solr-next-updater | openlibrary-solr-next-updater-1 | |
-ol-home0 | solr-updater | openlibrary-solr-updater-1 | |
-ol-mem0, 1, 2 | None | memcached on bare metal -- no Docker | |
-ol-solr0 & 1 | solr | openlibrary_solr_1 | underscore
-ol-solr0 & 1 | solr_haproxy | openlibrary_solr_haproxy_1 | underscore
-ol-solr0 & 1 | solr_restarter | openlibrary_solr_restarter_1 | underscore
-ol-web1 & 2 | web | openlibrary-web-1 | |
-ol-www0 | web_haproxy | openlibrary-web_haproxy-1 | underscore |
-ol-www0 | **web_nginx** | openlibrary-web_nginx-1 | underscore |
+| hostname      | Docker image      | long name                            | notes      |
+| ------------- | ----------------- | ------------------------------------ | ---------- |
+| ol-backup0    | None              | bare-metal                           | **Trusty** |
+| ol-covers0    | covers            | openlibrary-covers-1 & 2             |            |
+| ol-covers0    | **covers_nginx**  | openlibrary-covers_nginx-1           | underscore |
+| ol-db1 & 2    | None              | postgres on bare-metal -- no Docker  | **Trusty** |
+| ol-home0      | affiliate-server  | openlibrary-affiliate-server-1       |            |
+| ol-home0      | cron-jobs         | openlibrary-cron-jobs-1              |            |
+| ol-home0      | importbot         | openlibrary-importbot-1              |            |
+| ol-home0      | infobase          | openlibrary-infobase-1               |            |
+| ol-home0      | infobase_nginx    | openlibrary-infobase_nginx-1         | underscore |
+| ol-home0      | solr-next-updater | openlibrary-solr-next-updater-1      |            |
+| ol-home0      | solr-updater      | openlibrary-solr-updater-1           |            |
+| ol-mem0, 1, 2 | None              | memcached on bare metal -- no Docker |            |
+| ol-solr0 & 1  | solr              | openlibrary_solr_1                   | underscore |
+| ol-solr0 & 1  | solr_haproxy      | openlibrary_solr_haproxy_1           | underscore |
+| ol-solr0 & 1  | solr_restarter    | openlibrary_solr_restarter_1         | underscore |
+| ol-web1 & 2   | web               | openlibrary-web-1                    |            |
+| ol-www0       | web_haproxy       | openlibrary-web_haproxy-1            | underscore |
+| ol-www0       | **web_nginx**     | openlibrary-web_nginx-1              | underscore |
 
 ### Docker hostnames
 
-hardware hostname | container name | docker hostname
---- | --- | ---
-ol-covers0 | openlibrary-covers-1 | docker-ol-covers0-covers-1
-ol-covers0 | openlibrary-covers-2 | docker-ol-covers0-covers-2
-ol-covers0 | openlibrary-covers_nginx-1 | docker-ol-covers0-covers_nginx-1
-ol-home0 | openlibrary-affiliate-server-1 | docker-ol-home0-
-ol-home0 | openlibrary-cron-jobs-1 | docker-ol-home0-cron-jobs-1
-ol-home0 | openlibrary-importbot-1 | docker-ol-home0-importbot-1
-ol-home0 | openlibrary-infobase-1 | docker-ol-home0-infobase-1
-ol-home0 | openlibrary-infobase_nginx-1 | docker-ol-home0-infobase_nginx-1
-ol-home0 | openlibrary-solr-next-updater-1 | docker-ol-home0-solr-next-updater-1
-ol-home0 | openlibrary-solr-updater-1 | docker-ol-home0-solr-updater-1
-ol-solr0 | openlibrary_solr_1 | docker-ol-solr0-solr_1
-ol-solr0 | openlibrary_solr_haproxy_1 | docker-ol-solr0-solr_haproxy_1
-ol-solr0 | openlibrary_solr_restarter_1 | docker-ol-solr0-solr_restarter_1
-ol-solr1 | jenkins | docker-ol-solr1-jenkins
-ol-solr1 | openlibrary_solr_haproxy_1 | docker-ol-solr1-solr_haproxy_1
-ol-solr1 | solr_builder-solr_prod-1 | docker-ol-solr1-solr_prod-1
-ol-web1 | openlibrary-web-1 | docker-ol-web1-web-1
-ol-web2 | openlibrary-web-2 | docker-ol-web2-web-1
-ol-www0 | openlibrary-web_haproxy-1 | docker-ol-www0--web_haproxy-1
-ol-www0 | openlibrary-web_nginx-1 | docker-ol-www0--web_nginx-1
+| hardware hostname | container name                  | docker hostname                     |
+| ----------------- | ------------------------------- | ----------------------------------- |
+| ol-covers0        | openlibrary-covers-1            | docker-ol-covers0-covers-1          |
+| ol-covers0        | openlibrary-covers-2            | docker-ol-covers0-covers-2          |
+| ol-covers0        | openlibrary-covers_nginx-1      | docker-ol-covers0-covers_nginx-1    |
+| ol-home0          | openlibrary-affiliate-server-1  | docker-ol-home0-                    |
+| ol-home0          | openlibrary-cron-jobs-1         | docker-ol-home0-cron-jobs-1         |
+| ol-home0          | openlibrary-importbot-1         | docker-ol-home0-importbot-1         |
+| ol-home0          | openlibrary-infobase-1          | docker-ol-home0-infobase-1          |
+| ol-home0          | openlibrary-infobase_nginx-1    | docker-ol-home0-infobase_nginx-1    |
+| ol-home0          | openlibrary-solr-next-updater-1 | docker-ol-home0-solr-next-updater-1 |
+| ol-home0          | openlibrary-solr-updater-1      | docker-ol-home0-solr-updater-1      |
+| ol-solr0          | openlibrary_solr_1              | docker-ol-solr0-solr_1              |
+| ol-solr0          | openlibrary_solr_haproxy_1      | docker-ol-solr0-solr_haproxy_1      |
+| ol-solr0          | openlibrary_solr_restarter_1    | docker-ol-solr0-solr_restarter_1    |
+| ol-solr1          | jenkins                         | docker-ol-solr1-jenkins             |
+| ol-solr1          | openlibrary_solr_haproxy_1      | docker-ol-solr1-solr_haproxy_1      |
+| ol-solr1          | solr_builder-solr_prod-1        | docker-ol-solr1-solr_prod-1         |
+| ol-web1           | openlibrary-web-1               | docker-ol-web1-web-1                |
+| ol-web2           | openlibrary-web-2               | docker-ol-web2-web-1                |
+| ol-www0           | openlibrary-web_haproxy-1       | docker-ol-www0--web_haproxy-1       |
+| ol-www0           | openlibrary-web_nginx-1         | docker-ol-www0--web_nginx-1         |
 
 ![Open Library Production Architecture](https://archive.org/download/openlibrary-documentation/openlibrary-production-architecture.png)
 
@@ -131,4 +131,5 @@ Order of upgrades -- Wait for each one fully reboot and ensure that it works as 
 - ol-covers
 - ol-home
 - ol-www0
+
 See: <https://github.com/internetarchive/openlibrary/pull/7626#discussion_r1133252975>

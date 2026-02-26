@@ -32,14 +32,19 @@ An administrator may login to this account by going to:
 This url will be added into line 1 of the code below:
 
 ```js
-await fetch("https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json", {
-    "credentials": "include",
-    "body": JSON.stringify({add: [
-       // IDs here
-     ]}),
-    "method": "POST",
-    "mode": "cors"
-});
+await fetch(
+  "https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json",
+  {
+    credentials: "include",
+    body: JSON.stringify({
+      add: [
+        // IDs here
+      ],
+    }),
+    method: "POST",
+    mode: "cors",
+  },
+);
 ```
 
 Replace the `// IDs here` with a list of IDs of the form `{key: '/works/OL20008022W'}, ...`
@@ -47,15 +52,24 @@ Replace the `// IDs here` with a list of IDs of the form `{key: '/works/OL200080
 1. A complete example should look like:
 
 ```js
-await fetch("https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json", {
-    "credentials": "include",
-    "body": JSON.stringify({add: [
-       {key: '/works/OL20008022W'}, {key: '/works/OL5731542W'}, {key: '/works/OL19966826W'},
-       {key: '/works/OL8476068W'}, {key: '/works/OL2335989W'}, {key: '/works/OL21097322W'},
-     ]}),
-    "method": "POST",
-    "mode": "cors"
-});
+await fetch(
+  "https://openlibrary.org/people/booklists/lists/OL194558L/seeds.json",
+  {
+    credentials: "include",
+    body: JSON.stringify({
+      add: [
+        { key: "/works/OL20008022W" },
+        { key: "/works/OL5731542W" },
+        { key: "/works/OL19966826W" },
+        { key: "/works/OL8476068W" },
+        { key: "/works/OL2335989W" },
+        { key: "/works/OL21097322W" },
+      ],
+    }),
+    method: "POST",
+    mode: "cors",
+  },
+);
 ```
 
 There is a limit of how many keys you can include in each request submitting the above code, which I (@mekarpeles) believe is either 100 or 50. You can resubmit the code as many times as needed with different batches of keys.

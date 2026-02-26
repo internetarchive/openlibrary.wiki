@@ -20,7 +20,7 @@ See also the [Open Library Performance Monitoring Playbook](https://docs.google.
 Before continuing, check our [Performance Monitoring Guide](https://docs.google.com/document/d/1QQuQtEjTP2V5OuoU13tTKTlB2cypq76uP4IdSeTRQjA/edit?tab=t.0) [Port-mortems](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+label%3A%22Type%3A+Post-Mortem%22+) to see if this is a known / already solved problem.
 
 1. Is [CPU load high on web nodes](https://grafana.us.archive.org/d/b7a222a0-d4fe-49a4-a5c4-b071ce756fda/ol-cluster-load?orgId=1&refresh=1m) and/or is there a [spike in # of transactions](https://sentry.archive.org/organizations/ia-ux/alerts/rules/details/23/)?
-    - [Handling Abuse & DDOS (Denial of Service Attack)](https://github.com/internetarchive/olsystem/wiki/DDOS-Guide)
+   - [Handling Abuse & DDOS (Denial of Service Attack)](https://github.com/internetarchive/olsystem/wiki/DDOS-Guide)
 2. Are `ol-mem*` slow to ssh into? We may want to `/etc/init.d/memcached restart` or even [manually restart bare-metal](https://gnt-webmgr.us.archive.org/cluster/cluster1#virtual_machines) if ssh hangs for more than 3 minutes
 3. Does [homepage cache](#homepage-errors) look weird?
 
@@ -122,7 +122,7 @@ _Solution:_ You can use this the url to hit to clear the homepage memcache entry
 ### Notes
 
 - If solr-updater or import-bot or deploy issue, or infobase (API), check `ol-home`
-- If lending information e.g. books appear as available on OL when they are waitlisted on IA, this is a freak incident w/ memcached and we'll need to ssh into each memcached (ol-mem*) and `sudo service memcached restart`
+- If lending information e.g. books appear as available on OL when they are waitlisted on IA, this is a freak incident w/ memcached and we'll need to ssh into each memcached (ol-mem\*) and `sudo service memcached restart`
 - If there's an issue with ssl termination, static assets, connecting to the website, check `ol-www1` (which is where all traffic enters and goes into haproxy -- which also lives on this machine). Another case is abuse, which is documented in the troubleshooting guide (usually haproxy limits or banning via nginx `/opt/openlibrary/olsystem/etc/nginx/deny.conf`
 - If there's a database problem, sorry (`ol-db0` primary, `ol-db1` replication, `ol-backup1`)
 - If we're seeing `ol-web1` and `ol-web2` offline, it may be network, upstream, DNS, or a breaking dependency, CHECK [NAGIOS](https://monitor.archive.org/cgi-bin/nagios3/status.cgi?hostgroup=24.openlibrary&style=detail) + alert #ops + #openlibrary. Check the logs in `/var/log/openlibrary/` (esp. `upstart.log`)
