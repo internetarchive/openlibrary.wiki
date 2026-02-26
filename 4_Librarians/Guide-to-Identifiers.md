@@ -4,7 +4,7 @@ Best practices were discussed at <http://webservices.itcs.umich.edu/mediawiki/oa
 
 The following tables list Author Identifiers and Edition Identifiers, including the identifier name, description, example, and link to additional documentation.
 
-### Author Identifiers
+## Author Identifiers
 
 | ID | Description | Example | Docs |
 |-----|-----|-----|-----|

@@ -249,7 +249,7 @@ Once this is done, call `curl` with `-b cookies.txt` to use the cookie.
 
 # Import APIs
 
-### Submitting ISBNs in Bulk (not currently an option)
+## Submitting ISBNs in Bulk (not currently an option)
 
 Ultimately, we'd like to create an ongoing ISBN import pipeline which discovers book isbns as they are published and imports their metadata into openlibrary.org. This requires 3 steps:
 
@@ -259,7 +259,7 @@ Ultimately, we'd like to create an ongoing ISBN import pipeline which discovers 
 
 improve a general purpose openlibrary.org endpoint which takes `isbn` (10, 13) and imports an item onto Open Library using our Amazon Affiliate API -- this includes logic to make sure only books (i.e. non-book items on amazon, like CDs) get imported and we avoid duplicating existing authors, works, and editions.
 
-#### Discovering ISBNS
+### Discovering ISBNS
 
 We'll want to write bots to discover isbns in web content, such as catalogs and APIs. These bots will live in a dedicated repo called `openlibrary-bots` (<https://github.com/internetarchive/openlibrary-bots>). Each bot will have its own directory in the project with a README.md explaining how to run the bot to harvest isbns. I imagine the community will work on several bots (Amazon bots, Goodreads bots, Google Books bots, Better World Books bots, etc) which continuously look at sources at some regular interval to discover new isbns.
 

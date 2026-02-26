@@ -1,6 +1,6 @@
 # Library Metadata Standards
 
-### Schemas
+## Schemas
 
 - [Authors](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/author.schema.json)
 - [Editions](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/edition.schema.json)

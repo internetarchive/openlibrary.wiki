@@ -42,7 +42,7 @@ Every Infogami page on Open Library (anything with a URL) has an associated type
 
 Aside from the tables listed [here](#open-library-feature-tables), Open Library essentially has **only two database tables**. By default, they provide basic functionality through Infogami.
 
-### Thing table
+## Thing table
 
 The `thing` table defines [types](https://openlibrary.org/dev/docs/infogami#anchor5) such as editions, works, authors, users, and languages. It also tracks instances of things by their identifiers, registering their IDs in the table.
 

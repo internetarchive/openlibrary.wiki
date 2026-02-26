@@ -1,6 +1,6 @@
 # Solr/Search Tech Guide
 
-### Table of Contents
+## Table of Contents
 
 * [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
 * [Tuning & Improving Search Accuracy](Solr#improving-search-accuracy)
