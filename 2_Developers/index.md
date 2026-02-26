@@ -77,7 +77,7 @@ Get involved with other contributors:
 
 - [Request a Slack Invite](https://openlibrary.org/volunteer)
 - [Attend Weekly Community Calls (Tues @ 9a PT)](/1_Everyone/Community-Call.md)
-- [Volunteer for a Fellowship](/1_Everyone/Home.md#fellowships)
+- [Volunteer for a Fellowship](/1_Everyone/Fellowships.md)
 - [Apply for Google Summer of Code (GSoC)](/1_Everyone/Google-Summer-of-Code.md)
 
 ## Specific Feature Developer Guides
