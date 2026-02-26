@@ -8,13 +8,13 @@ It's been a while since I've looked at this, but the mangling _is_ lossy, and wh
 
 | mangled | correction | source |
 |---------|------------|--------|
-| `©♭`    | `é` (e-acute)   |
+| `©♭`    | `é` (e-acute)   | |
 | `©`     | `à` (a-grave) OR `É`  | <https://openlibrary.org/works/OL17679814W/Trait%C2%A9%E2%99%AD_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaire_d%27anatomie?edition=key%3A/books/OL26283189M>  and <https://openlibrary.org/works/OL36423630W/D%C2%A9%E2%99%ADmonstrations_%C2%A9%E2%99%ADl%C2%A9%E2%99%ADmentaires_de_botanique_%C2%A9_l%27usage_de_l%27%C2%A9cole_Royale_V%C2%A9%E2%99%ADt%C2%A9%E2%99%ADrinaire?edition=key%3A/books/OL49214802M>|
-| `©·`    | `è` (e-grave) ??!  |
-| `©Ł`    | combining grave |
-| `©Ø`    | combing acute   |
+| `©·`    | `è` (e-grave) ??!  | |
+| `©Ł`    | combining grave | |
+| `©Ø`    | combing acute   | |
 | `©ʻ`    | combining cedilla | <https://openlibrary.org/works/OL738281W/Trait%C2%A9%C3%98es_de_l%C2%A9%C3%98egislation_civile_et_p%C2%A9%C3%98enale?edition=key%3A/books/OL7074539M> |
-| `©·`    | combining umlaut ??! |
+| `©·`    | combining umlaut ??! | |
 | `©ø`    | combining under-dot  | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M> |
 | `©Æ`    | combining bar ??     | <https://openlibrary.org/works/OL253565W?edition=key%3A/books/OL7178238M> |
 | `Ã©`    | `é` (e-acute)                | <https://openlibrary.org/works/OL24875145W/Trait%C3%83%C2%A9_d%27hygi%C3%83%C2%A8ne_publique_et_priv%C3%83%C2%A9e?edition=key%3A/books/OL33065425M> |

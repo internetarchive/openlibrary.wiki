@@ -30,14 +30,14 @@ ol-backup0 | None | bare-metal | **Trusty**
 ol-covers0 | covers | openlibrary-covers-1 & 2| |
 ol-covers0 | **covers_nginx** | openlibrary-covers_nginx-1 | underscore
 ol-db1 & 2 | None | postgres on bare-metal -- no Docker | **Trusty**
-ol-home0 | affiliate-server | openlibrary-affiliate-server-1 |
-ol-home0 | cron-jobs | openlibrary-cron-jobs-1 |
-ol-home0 | importbot | openlibrary-importbot-1 |
-ol-home0 | infobase | openlibrary-infobase-1 |
+ol-home0 | affiliate-server | openlibrary-affiliate-server-1 | |
+ol-home0 | cron-jobs | openlibrary-cron-jobs-1 | |
+ol-home0 | importbot | openlibrary-importbot-1 | |
+ol-home0 | infobase | openlibrary-infobase-1 | |
 ol-home0 | infobase_nginx | openlibrary-infobase_nginx-1 | underscore
-ol-home0 | solr-next-updater | openlibrary-solr-next-updater-1 |
-ol-home0 | solr-updater | openlibrary-solr-updater-1 |
-ol-mem0, 1, 2 | None | memcached on bare metal -- no Docker |
+ol-home0 | solr-next-updater | openlibrary-solr-next-updater-1 | |
+ol-home0 | solr-updater | openlibrary-solr-updater-1 | |
+ol-mem0, 1, 2 | None | memcached on bare metal -- no Docker | |
 ol-solr0 & 1 | solr | openlibrary_solr_1 | underscore
 ol-solr0 & 1 | solr_haproxy | openlibrary_solr_haproxy_1 | underscore
 ol-solr0 & 1 | solr_restarter | openlibrary_solr_restarter_1 | underscore
