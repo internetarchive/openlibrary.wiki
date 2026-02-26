@@ -40,7 +40,7 @@ Infogami injects a utility called `site` into web.py's `web.ctx` variable (see [
 
 Every Infogami page on Open Library (anything with a URL) has an associated type. Each type contains a schema that defines which fields can be used and their formats. These schemas generate view and edit templates, which can be further customized as needed. Infogami provides a generic way to create new types through its wiki interface.
 
-Aside from the tables listed [here](#open-library-feature-tables), Open Library essentially has **only two database tables**. By default, they provide basic functionality through Infogami.
+Aside from the tables listed in the [Open Library Feature Tables](#open-library-feature-tables) section, Open Library essentially has **only two database tables**. By default, they provide basic functionality through Infogami.
 
 ### Thing table
 
@@ -69,7 +69,7 @@ Read further about Infogami and type on: <https://openlibrary.org/dev/docs/infog
 
 ## Open Library Feature Tables
 
-Open Library has a number of additional tables that are used to support a variety of features.  The DDL for these tables can be found [here](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
+Open Library has a number of additional tables that are used to support a variety of features.  The DDL for these tables can be found in [schema.sql](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
 
 ![Screenshot from 2023-12-14 11-19-48](https://github.com/internetarchive/openlibrary/assets/28732543/9542a554-8d6c-4d78-ad7d-c41845ec9af8)
 

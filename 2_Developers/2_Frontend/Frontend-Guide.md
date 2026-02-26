@@ -219,7 +219,7 @@ Use the browser's inspector developer tools to find the CSS class name and then 
 
 ### Applying CSS to Templates
 
-Certain templates define a variable called `cssfile` using `putctx()`—[here](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary%20cssfile&type=code) are some examples on Github.
+Certain templates define a variable called `cssfile` using `putctx()`—[see cssfile examples on GitHub](https://github.com/search?q=repo%3Ainternetarchive%2Fopenlibrary%20cssfile&type=code).
 
 Typically, when we deal with templates on Open Library, we are dealing with content that gets loaded into the body of the site. This body is wrapped by `<head>` and `<footer>` elements defined in `openlibrary/templates/site`.
 

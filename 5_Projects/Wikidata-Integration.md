@@ -47,7 +47,7 @@ V0, which is in progress via [#8236](https://github.com/internetarchive/openlibr
 
 **What is Wikidata?**
 
-It is similar to wikipedia in that it is crowdsourced but it provides structured and easy to query data about things. More in [this video](https://www.youtube.com/watch?v=m_9_23jXPoE) or [here](https://www.wikidata.org/wiki/Wikidata:Introduction).
+It is similar to wikipedia in that it is crowdsourced but it provides structured and easy to query data about things. More in [this video overview of Wikidata](https://www.youtube.com/watch?v=m_9_23jXPoE) or on the [Wikidata introduction page](https://www.wikidata.org/wiki/Wikidata:Introduction).
 
 **Why do we want to use wikidata?**
 

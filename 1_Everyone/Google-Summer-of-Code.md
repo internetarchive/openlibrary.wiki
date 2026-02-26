@@ -156,7 +156,7 @@ Show that you have the relevant experience or skills, understand the risks, and 
 
 ### Sample
 
-You can view a sample proposal template [here](https://docs.google.com/document/d/1FkKxvI6sbi7Nj42WdVmkHwiycPR3PR_VV44cwHPCOnM/edit#heading=h.z6ne0og04bp5).
+You can view a [sample GSoC proposal template](https://docs.google.com/document/d/1FkKxvI6sbi7Nj42WdVmkHwiycPR3PR_VV44cwHPCOnM/edit#heading=h.z6ne0og04bp5).
 
 ### Tips
 

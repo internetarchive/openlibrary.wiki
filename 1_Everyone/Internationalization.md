@@ -13,7 +13,7 @@ To get started:
 
 Open Library i18n is handled via the [python Babel library](http://babel.pocoo.org/en/latest/), GNU `gettext`, and the message lists located <https://github.com/internetarchive/openlibrary/tree/master/openlibrary/i18n>
 
-The messages file format used by the `gettext` toolset is described [here](http://pology.nedohodnik.net/doc/user/en_US/ch-poformat.html), and in the [gettext manual](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html#PO-Files).
+The messages file format used by the `gettext` toolset is described in the [pology PO format documentation](http://pology.nedohodnik.net/doc/user/en_US/ch-poformat.html), and in the [gettext manual](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html#PO-Files).
 
 In case you want to get started here are the following steps:
 
@@ -135,7 +135,7 @@ Languages with deprecated translations:
 
 ## Internationalization (i18n) Developer's Guide
 
-Any text that will be visible to the user should be internationalized. The basics of web.py's `templetor` i18n support is described [here]( http://webpy.org/cookbook/i18n_support_in_template_file).
+Any text that will be visible to the user should be internationalized. The basics of web.py's `templetor` i18n support is described in the [web.py i18n support in template files cookbook](http://webpy.org/cookbook/i18n_support_in_template_file).
 
 The two primary i18n message functions are:
 
@@ -202,7 +202,7 @@ msgstr[1] "%(count)d personnes attendent ce livre."
 ```
 
 The top of the file declares the number of different plural forms for the language since this varies widely among languages.
-There is more information on plural forms support [here](https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html).
+There is more information in the [gettext manual section on plural forms](https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html).
 
 ## Python Files
 

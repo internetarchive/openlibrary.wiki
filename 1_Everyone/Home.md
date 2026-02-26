@@ -5,7 +5,7 @@
 
 For a top-level executive summary of the Open Library project, please see the [Main Open Library Index](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit#heading=h.2pqg6f58xqb3). This document contains a year-by-year breakdown of board reports, roadmaps, community call documents, a project index, and top-level team documents spanning engineering, design, communications, and more.
 
-You can read more about the vision and mission of the Open Library [here](https://openlibrary.org/about). You can also see a year-by-year breakdown of Open Library's roadmaps, meeting minutes, and other main documents [here](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit?tab=t.0#heading=h.2pqg6f58xqb3).
+You can read more about the [vision and mission of Open Library](https://openlibrary.org/about). You can also see a [year-by-year breakdown of roadmaps, meeting minutes, and other main documents](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit?tab=t.0#heading=h.2pqg6f58xqb3).
 
 You can read our full [year-by-year history here](https://docs.openlibrary.org/History.html)
 

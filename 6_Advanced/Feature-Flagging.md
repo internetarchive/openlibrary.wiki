@@ -2,7 +2,7 @@
 
 Feature flags is a way to have features under development live on production and visible only to admins/beta-users.
 
-The idea of Feature Flags came from Flicker. They manage their development on a single branch using feature flags. Here is a [link](http://code.flickr.com/blog/2009/12/02/flipping-out/)
+The idea of Feature Flags came from Flickr. They manage their development on a single branch using feature flags. See [Flickr's blog post on flipping out with feature flags](http://code.flickr.com/blog/2009/12/02/flipping-out/)
 
 ## Using Feature Flags
 
