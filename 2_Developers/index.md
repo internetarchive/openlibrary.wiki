@@ -8,6 +8,7 @@ New to Open Library development? Start here:
 
 - **Set Up Your Environment:**
   - [Install Open Library using Docker](docker)
+  - [Troubleshooting Docker setup](https://github.com/internetarchive/openlibrary/tree/master/docker#welcome-to-the-docker-installation-guide-for-open-library-developers)
 - **Find Your First Task:**
   - [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 - **Version Control & Workflow:**
