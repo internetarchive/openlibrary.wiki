@@ -18,7 +18,7 @@ A component should be reusable. It should not make use of id's in any way and if
 
 ## Server side rendered components
 
-### A component must be usable when JavaScript is disabled.
+### A component must be usable when JavaScript is disabled
 
 JavaScript progressively enhances such components to add functionality (for example changing a link to open a dialog instead).
 
@@ -26,9 +26,10 @@ JavaScript progressively enhances such components to add functionality (for exam
 
 This is important as it keeps the experience smooth.
 
-### No duplication.
+### No duplication
 
-A component should have a single source of truth. 
+A component should have a single source of truth.
+
 ```py
 class UI:
   def goodform( btnLabel ):
@@ -42,7 +43,7 @@ class UI:
 
 ## JS components
 
-### Components must be scoped and cannot have side effects on things outside their scope.
+### Components must be scoped and cannot have side effects on things outside their scope
 
 When considering the DOM tree, a component should not be able to access any parent elements. Likewise another component cannot make modifications to it.  This means a component cannot bind events to document.body for example. This is important as it avoids unexpected conflicting behaviours, for example consider the following example where a list widget registers an event to close itself, but a SearchBar stops propagation preventing that event from ever occurring:
 
@@ -64,10 +65,9 @@ const sb = new SearchBar();
 function Bar() { sb.state.foo = 2 }
 ```
 
-
 ### Components are event-driven
 
-I would like us to take an event driven approach to building out components in OpenLibrary. 
+I would like us to take an event driven approach to building out components in OpenLibrary.
 
 The components should not make assumptions such as "clicking X saves something to localStorage". This will be left to the consumer.
 
@@ -87,9 +87,9 @@ new SearchBar( { onButtonClick: function () { alert('I clicked a button!' ); } )
 
 ### Composition not inheritance
 
-React.js and similar libraries have shown that the composition pattern is much better for UIs than the inheritance model. 
+React.js and similar libraries have shown that the composition pattern is much better for UIs than the inheritance model.
 
-https://reactjs.org/docs/composition-vs-inheritance.html
+<https://reactjs.org/docs/composition-vs-inheritance.html>
 
 ### No inheritance
 
@@ -97,13 +97,14 @@ We should not make use of class `extends` with the exception of a framework base
 
 For instance if we are using React, it is acceptable for `class Element extends React.Component` but we should not be extending anything else e.g. `Poodle extends Dog`.
 
-https://codeburst.io/inheritance-is-evil-stop-using-it-6c4f1caf5117
+<https://codeburst.io/inheritance-is-evil-stop-using-it-6c4f1caf5117>
 
 # Refactoring existing components
 
-##  Write unit tests
+## Write unit tests
+
 We should look to write unit tests first and for all with the existing code before doing this. To support testing we should do the minimum possible e.g. exposing functions where necessary and adding return values when we need to check the return value of something.
 
 The existence of tests should be a precursor to any large refactor as it defines a specification of how a feature behaves and makes it easier for others in the team to verify that the new component is an adequate replacement.
 
-## Refactor.
+## Refactor

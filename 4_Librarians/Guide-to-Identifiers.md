@@ -1,6 +1,6 @@
 # Guide to Identifiers
 
-Best practices were discussed at http://webservices.itcs.umich.edu/mediawiki/oaibp/index.php/IdentifyingTheResource, although that site has been frozen since mid-2007 when the DLF was reabsorbed into CLIR to form https://www.diglib.org. Current best practices may vary.
+Best practices were discussed at <http://webservices.itcs.umich.edu/mediawiki/oaibp/index.php/IdentifyingTheResource>, although that site has been frozen since mid-2007 when the DLF was reabsorbed into CLIR to form <https://www.diglib.org>. Current best practices may vary.
 
 The following tables list Author Identifiers and Edition Identifiers, including the identifier name, description, example, and link to additional documentation.
 
@@ -15,7 +15,6 @@ The following tables list Author Identifiers and Edition Identifiers, including 
 | ORCID | Open Researcher and Contributor ID | 0000-0001-2345-6789 | [ORCID](https://orcid.org) |
 | WD ID | Wikidata item identifier | Q6290611 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) |
 
-
 ### Edition Identifiers
 
 | ID | Description | Example | Docs |
@@ -29,7 +28,7 @@ The following tables list Author Identifiers and Edition Identifiers, including 
 
 # Open Library identifiers on Archive.org
 
-Archive.org and Open Library items were previously connected using a metadata field called `openlibrary` on Archive.org and a field called `ocaid` on Open Library (short for `Open Content Alliance ID`; see https://en.wikipedia.org/wiki/Open_Content_Alliance).
+Archive.org and Open Library items were previously connected using a metadata field called `openlibrary` on Archive.org and a field called `ocaid` on Open Library (short for `Open Content Alliance ID`; see <https://en.wikipedia.org/wiki/Open_Content_Alliance>).
 
 These `openlibrary` IDs became stale and were rarely used. Two new fields were added to replace the `openlibrary` field on Archive.org: `openlibrary_edition` and `openlibrary_work`.
 
@@ -37,9 +36,10 @@ If I recall @hank and @judec informed me the `openlibrary` metadata key is actua
 
 ## Retrieving Archive.org data for an Open Library identifier
 
-For any given `openlibrary_edition`, you can use this ID to pull the MARC record from Open Library to verify metadata matches. Alternatively, if you have a book on Archive.org (for example, `jungleauthoritat00sinc`) with an `openlibrary_edition` of `OL3561303M`, you can retrieve the JSON API data at https://openlibrary.org/books/OL3561303M.json to check the values without needing the MARC record.
+For any given `openlibrary_edition`, you can use this ID to pull the MARC record from Open Library to verify metadata matches. Alternatively, if you have a book on Archive.org (for example, `jungleauthoritat00sinc`) with an `openlibrary_edition` of `OL3561303M`, you can retrieve the JSON API data at <https://openlibrary.org/books/OL3561303M.json> to check the values without needing the MARC record.
 
 # Open Library
+
 ```json
 {
   covers: [253146],
@@ -55,6 +55,7 @@ For any given `openlibrary_edition`, you can use this ID to pull the MARC record
 ```
 
 # Archive.org identifiers
+
 ```xml
 <isbn>9780393977790</isbn>
 <isbn>039397779X</isbn>

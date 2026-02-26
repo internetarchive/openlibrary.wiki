@@ -16,7 +16,8 @@
 Open Library does planning on a yearly cadence and involved the community in its planning process. These yearly plans are distilled into executive summaries which are then vetted by the community and ultimately presented for management and the board for approval.
 
 In November/December, the Open Library community works on its yearly Planning Document.
-* [2021](https://docs.google.com/document/d/1U2zolE0q_H4ydO4ss4RvD9Tv-DJpNMs4T9k8Qxef20A/edit#heading=h.exy6eztn4j46), [2020](https://docs.google.com/document/d/1gP5q0W3S2Fj5GMJMzi064CEy1zWzyl8Lzjgws-7lpt4/edit), [2019](https://docs.google.com/document/d/16rxDNLnVBbkrgzUNd2YVFheB4UtAe63Y-dX_5MHSrY8/edit), [2018](https://docs.google.com/document/d/1VEoc0fMOPwrt_YKplaGO5_Q5MRye0xQtGTsTPuDrtcc/edit), [2017](https://docs.google.com/document/d/1aE_0uQuCa_pHNxY_rcbpMRaNI6Nrf9KLTgGcYoQBgfI/edit), and the rest [here](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/).
+
+- [2021](https://docs.google.com/document/d/1U2zolE0q_H4ydO4ss4RvD9Tv-DJpNMs4T9k8Qxef20A/edit#heading=h.exy6eztn4j46), [2020](https://docs.google.com/document/d/1gP5q0W3S2Fj5GMJMzi064CEy1zWzyl8Lzjgws-7lpt4/edit), [2019](https://docs.google.com/document/d/16rxDNLnVBbkrgzUNd2YVFheB4UtAe63Y-dX_5MHSrY8/edit), [2018](https://docs.google.com/document/d/1VEoc0fMOPwrt_YKplaGO5_Q5MRye0xQtGTsTPuDrtcc/edit), [2017](https://docs.google.com/document/d/1aE_0uQuCa_pHNxY_rcbpMRaNI6Nrf9KLTgGcYoQBgfI/edit), and the rest [here](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/).
 
 This gets turned into a yearly Executive Priorities Roadmap which gets submitted to the board
 
@@ -34,7 +35,7 @@ When we have large/epic projects spanning multiple issues or individuals, we typ
 
 ## Long Term Vision (5y)
 
-In 2018, Mek, Drini Cami, and Charles Horn, went through the process of high-level, long-term strategic planning. Some internal documents are available, as well as copious internal notes. We also have years of notes from previous members of the Open Library team. At this point, they have not been compiled into a single publicly available 5-year proposal. 
+In 2018, Mek, Drini Cami, and Charles Horn, went through the process of high-level, long-term strategic planning. Some internal documents are available, as well as copious internal notes. We also have years of notes from previous members of the Open Library team. At this point, they have not been compiled into a single publicly available 5-year proposal.
 
 As it evolves, our [5-10yr vision will be documented here](https://docs.google.com/document/d/1q_jAcdEc705H3gsZv_Yt_08c8YFmefdSvMbiljc2O8g/edit#)
 
@@ -42,6 +43,6 @@ As it evolves, our [5-10yr vision will be documented here](https://docs.google.c
 
 Our contributing guide offers many project management tips for those wishing to learn more about effectively contributing to the Open Library project:
 
-* [Contributing](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-issues)
-* Using Github Issues
-* Managed Github Labels
+- [Contributing](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-issues)
+- Using Github Issues
+- Managed Github Labels

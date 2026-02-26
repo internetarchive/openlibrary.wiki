@@ -1,15 +1,15 @@
 # Sitemap Generation
 
 See original documentation at:
-http://gio.blog.archive.org/2015/02/02/ol-sitemap-generation/
-http://gio.blog.archive.org/2015/02/04/ol-how-to-generate-the-sitemaps/
+<http://gio.blog.archive.org/2015/02/02/ol-sitemap-generation/>
+<http://gio.blog.archive.org/2015/02/04/ol-how-to-generate-the-sitemaps/>
 
 ## Data Dumps
 
 Sitemaps are generated on `ol-home` using the latest data dump `ol_dump.txt.gz` as the source file. See [Generating Data Dumps](Generating-Data-Dumps) for more on generating `ol_dump`
 
-The last dump is available at: http://openlibrary.org/data/ol_dump_works_latest.txt.gz
-for more details, you can see https://openlibrary.org/developers/dumps.
+The last dump is available at: <http://openlibrary.org/data/ol_dump_works_latest.txt.gz>
+for more details, you can see <https://openlibrary.org/developers/dumps>.
 
 ## Generating Sitemaps
 
@@ -49,6 +49,7 @@ You can do this using rsync:
     Accept-Ranges: bytes
 
 ## Verify Sitemaps have been copied to appropriate hosts
+
 ```sh
 #!/bin/bash
 
@@ -60,6 +61,7 @@ for SERVER in $SERVERS; do
 done
 echo "Ensure that the file dates on servers ($SERVERS) are the first day of the current month."
 ```
+
 ```txt
 Sitemaps on ol-covers0 were last updated on 2023-07-01.
 Sitemaps on ol-www0 were last updated on 2023-07-01.

@@ -13,7 +13,6 @@ We are still trying to standardize a process for proposing a Trusted Book Provid
 
 [Work on the Import Pipeline](https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html) and [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html)
 
-
 ## How do I register a new Trusted Book Provider?
 
 Here is an example PR of adding [Cita Press](https://github.com/internetarchive/openlibrary/pull/8682), [Project Runeberg](https://github.com/internetarchive/openlibrary/pull/9984/files) and [Wikisource](https://github.com/internetarchive/openlibrary/pull/9659) as Trusted Book Providers

@@ -4,7 +4,7 @@ A great way to examine large amounts of Open Library data at once is to use the 
 
 For those familiar with command line tools, the general approach is to use `zgrep` (or similar) to select only relevant lines in the compressed data without decompressing it. Pipe the output to `cut` to extract the JSON data from the end of the line, then use `jq` to query the data in a structured way. This guide explains the process in more detail and provides example commands.
 
-Start by downloading the latest authors dump, which is the smallest file available from https://openlibrary.org/developers/dumps. The same principles apply to other dumps, but this guide uses the authors dump as an example.
+Start by downloading the latest authors dump, which is the smallest file available from <https://openlibrary.org/developers/dumps>. The same principles apply to other dumps, but this guide uses the authors dump as an example.
 
 The author dump is approximately 0.4 GB compressed and would expand to 3 GB if decompressed. There is no need to decompress it; keep it as a `.txt.gz` file. The file is typically named `ol_dump_authors_latest.txt.gz`, but for the following examples it is renamed to `a.txt.gz` for brevity.
 
@@ -32,13 +32,14 @@ These are the basics. There are many additional capabilities—for example, `jq`
 
 The jqplay tool mentioned in the guide is particularly useful for learning how jq works. Pasting a few lines of Open Library data into jqplay is faster than experimenting on the command line with a large file, and you can share snippets:
 
-https://jqplay.org/s/NIq_Aku18p
+<https://jqplay.org/s/NIq_Aku18p>
 
 This page can be expanded with worked examples for tasks useful to the Open Library community. Future topics may include:
 
-https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options 
+<https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options>
 
 case insensitive searches:
+
 ```sh
 rg -z -i 'irvine welsh' a.txt.gz
 ```
@@ -51,10 +52,8 @@ Using `-w` to only match "word boundaries"
 
 Searching for weird typographical characters using `-F`
 
-https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options 
+<https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options>
 
 Sorting, counting and doing set operations on the output (e.g. how many people have wikidata IDs but no viaf id)
 
 Advanced use of jq query language.
-
-

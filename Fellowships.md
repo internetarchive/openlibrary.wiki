@@ -15,6 +15,5 @@ Helping promote Open Library through literacy communities in Indonesia.
 
 Supporting idea development, research, and documentation to enhance the quality of Open Library’s collections.
 
-
-5. Expectations from the Fellowship
+1. Expectations from the Fellowship
 I hope to gain deeper insights into managing a global-scale digital library, exchange knowledge with Fellows from around the world, and bring the spirit of open literacy to Indonesian society.

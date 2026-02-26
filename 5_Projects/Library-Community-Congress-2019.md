@@ -9,12 +9,15 @@ The following is a planning document to see whether such an initiative is viable
 ## Goals
 
 @mekarpeles: My 3 personal goals would be to use this as an opportunity to:
+
 1. **Announcements:** Announce a new donation-to-digitization pilot program whereby the Open Library community can fund the digitization and addition of books they love into Internet Archive's library lending program
 2. **Collaboration:** Meet with partners and see how we can support and raise awareness about their efforts and needs
 3. **Expand Community**: Reach and inform potential collaborators and readers in our community
 
 ## Target Partners
+
 It would be amazing if one or more of the following groups was enthusiastic about co-hosting such an event with us:
+
 - BookBrainz
 - Wikidata, WikiSource
 - Library.Link Network

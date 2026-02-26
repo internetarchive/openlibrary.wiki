@@ -239,7 +239,6 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 |         08            |   Published on behalf of     |
 |         09            |   New or acquiring publisher        |
 
-
 ### 3. CountryOfPublication = country where published  (Great Britain)
 
 - **Full Path:** /Product/CountryOfPublication
@@ -271,7 +270,6 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 |         03            | JPEG  |
 |         05            |   TIF        |
 
-
 - **Accompanying Fields**: MediaFileLinkTypeCode
 
 | Media File Link Type Code Value | Media File Link Type Code Description |
@@ -296,8 +294,8 @@ Some of the fields will need to be discussed:
 ## Import Strategy
 
 The import strategy to import these books is to have a bot which parses through the XML in the ONIX Record. The following steps are followed while processing the ONIX Feed:
+
 1. Check if there are any errors in the XML File which contains the ONIX Records.
 2. Parsing through a single ONIX Record which is under which is under the Product Tag. Inside a single Product Tag, we parse through tags like `ProductIdentifier`, `Title`, `Publisher`, `CountryOfPublication`, `CityOfPublication`, `MediaFile`, `Language` to obtain the required results.
-3. 
-4. 
-
+3.
+4.

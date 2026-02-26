@@ -79,7 +79,7 @@ Yearly, around December.
 
 The design call notes are in the same document as the community call, to keep things in one place and searchable.
 
-## Get Involved!
+## Get Involved
 
 We're thrilled to have you as part of our Open Library community. Please feel free to join any of our calls, share your insights, and contribute to the growth of OpenLibrary.org. Your input is invaluable to us, and we look forward to your participation.
 

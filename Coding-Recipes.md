@@ -1,18 +1,18 @@
 # Coding Recipes
 
-* [Setup](#The-Magic-Incantation)
+* [Setup](#the-magic-incantation)
 * [Caching a Function](#Using-Cache)
-* [Fetching Things in Bulk](#Fetching-Things-in-Bulk)
+* [Fetching Things in Bulk](#fetching-things-in-bulk)
 
 ## The Magic Incantation
 
 Any time you want to import and test Open Library code that needs access to `web.ctx`, you'll need to run a magic incantation.
 
-
 First, exec into the docker container and launch python:
+
 ```sh
 docker compose exec -it web python
-``` 
+```
 
 Next, use the following code to load Open Library and launch a minimal headless app:
 
@@ -70,11 +70,11 @@ user = accounts.get_current_user()
 
 ## Fetching books from Open Library with Availability
 
-See: https://openlibrary.org/dev/docs/api/search
+See: <https://openlibrary.org/dev/docs/api/search>
 
 ## Adding new db table schema to Open Library
 
-See: https://github.com/internetarchive/openlibrary/pull/7928
+See: <https://github.com/internetarchive/openlibrary/pull/7928>
 
 ## Setting / unsetting a Cookie on login or registration
 
@@ -83,10 +83,10 @@ You might want to set a cookie when a patron logs in or registers to persist inf
 `web.setcookie('sfw', 'yes', expires="")`
 
 Setting cookies example:
-https://github.com/internetarchive/openlibrary/pull/7935/files#diff-ef23faa0d3112e7eef1f574a58b0710f9604f911f5a57e795e45c13c4b91fa19R342
+<https://github.com/internetarchive/openlibrary/pull/7935/files#diff-ef23faa0d3112e7eef1f574a58b0710f9604f911f5a57e795e45c13c4b91fa19R342>
 
 Clearing cookies example:
-https://github.com/internetarchive/openlibrary/pull/8490/files#diff-884f3a712a7e51cce625ca19060335684272f33a967702b19e66e48dbdd1be69R131-R133
+<https://github.com/internetarchive/openlibrary/pull/8490/files#diff-884f3a712a7e51cce625ca19060335684272f33a967702b19e66e48dbdd1be69R131-R133>
 
 ## Testing the affiliate API
 
@@ -103,6 +103,7 @@ book = web.amazon_api.get_products(["1666568287"], serialize=True)
 ```
 
 ## Examine the affiliate queue
+
 1. Log into the host `ol-home0`
 2. `docker exec -it openlibrary-affiliate-server-1 bash`
 3. `curl localhost:31337/status`
@@ -110,6 +111,7 @@ book = web.amazon_api.get_products(["1666568287"], serialize=True)
 Or to monitor repeatedly during debugging:
 
 % `cat > ~/affiliate_status.sh`
+
 ```sh
 #!/bin/bash
 

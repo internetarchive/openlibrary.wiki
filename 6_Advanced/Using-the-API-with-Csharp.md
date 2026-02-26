@@ -1,6 +1,7 @@
 # C# (C Sharp) API examples
 
 ## Note on Open Library People APIs
+
 For APIs that reference a specific user's data (those starting with `/people`), substitute `{Profile Display Name}` with the authenticated user's profile display name or the public profile name.
 
 `https://openlibrary.org/people/{Profile Display Name}/books/want-to-read.json`

@@ -7,8 +7,9 @@ This guide provides a step-by-step process for using the `copydocs.py` script to
 ## Prerequisites
 
 Before you begin, ensure you have:
-*   A running local development environment (Docker).
-*   The ID of the record you want to import. You can find this in the URL of any page on [openlibrary.org](https://openlibrary.org) (e.g., `/authors/**OL1385865A**`).
+
+* A running local development environment (Docker).
+* The ID of the record you want to import. You can find this in the URL of any page on [openlibrary.org](https://openlibrary.org) (e.g., `/authors/**OL1385865A**`).
 
 ## How to Import a Record
 
@@ -17,6 +18,7 @@ The import process requires two commands: one to enter your `web` container and 
 **1. Connect to the Web Container**
 
 From the root of your project directory, open an interactive shell inside the `web` Docker container:
+
 ```sh
 docker compose exec -e PYTHONPATH=. web bash
 ```
@@ -76,9 +78,10 @@ To import a batch of records matching a specific query, use the `--search` and `
 
 By default, your local environment does not have access to the production book cover images. If you are testing functionality that involves covers, you can temporarily point your local instance to the production cover service.
 
-1.  Open the configuration file: `conf/openlibrary.yml`.
-2.  Locate the `coverstore_url` setting.
-3.  Change its value to the production URL:
+1. Open the configuration file: `conf/openlibrary.yml`.
+2. Locate the `coverstore_url` setting.
+3. Change its value to the production URL:
+
     ```yaml
     coverstore_url: https://covers.openlibrary.org
     ```

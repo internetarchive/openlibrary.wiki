@@ -1,16 +1,17 @@
 # Writing Bots
 
-For legacy documentation, please check the [Open Library Archives](https://openlibrary.org/dev/docs/bots?v=12). Most Bot code now lives at https://github.com/internetarchive/openlibrary-bots
+For legacy documentation, please check the [Open Library Archives](https://openlibrary.org/dev/docs/bots?v=12). Most Bot code now lives at <https://github.com/internetarchive/openlibrary-bots>
 
 ## Introduction
 
 If you encounter recurring metadata errors on Open Library editions, works, or authors; notice duplicate authors that should be merged; find fake books that should be deleted; or want to import missing books from other sources, these tasks can be handled by bot accounts.
 
-Open Library bot accounts make HTTP POSTs to work, author, edition, and subject pages to correct metadata or create and import new records (books, authors, book covers) in bulk. 
+Open Library bot accounts make HTTP POSTs to work, author, edition, and subject pages to correct metadata or create and import new records (books, authors, book covers) in bulk.
 
 ## Applying for a Bot Account
 
 To apply for a privileged bot account:
+
 1. [Register a new Open Library account](https://openlibrary.org/account/create) that meets these guidelines:
    - The bot account must be **separate** from your personal Open Library account.
    - The username must end with "Bot" (for example, `WorkBot`, `ImportBot`).
@@ -21,7 +22,7 @@ To apply for a privileged bot account:
 
 **Question:** I have a bot account. Can I start fixing thousands of problems immediately?
 
-**Answer:** Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the https://github.com/internetarchive/openlibrary-bots repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as a reviewer. 
+**Answer:** Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the <https://github.com/internetarchive/openlibrary-bots> repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as a reviewer.
 
 ***
 
@@ -33,13 +34,13 @@ To apply for a privileged bot account:
 
 **Question:** I have written a bot. Am I ready to run it?
 
-**Answer:** If your bot script is ready, fork the https://github.com/internetarchive/openlibrary-bots repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles has reviewed and approved your script, or your bot privileges may be revoked.
+**Answer:** If your bot script is ready, fork the <https://github.com/internetarchive/openlibrary-bots> repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles has reviewed and approved your script, or your bot privileges may be revoked.
 
-*** 
+***
 
 **Question:** My bot reads metadata from a source file and modifies records on Open Library. Should these source data files be saved?
 
-**Answer:** Yes. If your bot adds new or updated metadata from files, commit those files with your script to https://github.com/internetarchive/openlibrary-bots.
+**Answer:** Yes. If your bot adds new or updated metadata from files, commit those files with your script to <https://github.com/internetarchive/openlibrary-bots>.
 
 ## openlibrary-client Library
 
@@ -64,6 +65,6 @@ The following **legacy examples** used `api.py` (now deprecated) instead of open
 
 ## Bot Opportunities
 
-Migrated to https://github.com/internetarchive/openlibrary/issues/2863
+Migrated to <https://github.com/internetarchive/openlibrary/issues/2863>
 
 Also see [Ideas for new bots](https://github.com/internetarchive/openlibrary-bots/labels/Ideas%20for%20new%20bots).

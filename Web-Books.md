@@ -2,7 +2,7 @@
 
 This is an outline for [#9625](https://github.com/internetarchive/openlibrary/issues/9625).
 
-First, read http://openlibrary.org/trusted-book-providers.
+First, read <http://openlibrary.org/trusted-book-providers>.
 
 ## Table of Content
 
@@ -16,37 +16,37 @@ First, read http://openlibrary.org/trusted-book-providers.
 
 ### Current scope of web books
 
--   A book available in full to read online in your web browser. We prefer books that don't require downloading, but PDFs/EPUBs may be considered on a case-by-case basis, if they look like valuable, high-quality resources.
--   Non-fiction books, educational books, or textbooks for now
--   Well-edited; in a brief scan, there should not be any typos / grammatical errors
--   Long books: Currently we will only consider books longer than ~20 pages
--   Is an official publication by or with permission from the author
+- A book available in full to read online in your web browser. We prefer books that don't require downloading, but PDFs/EPUBs may be considered on a case-by-case basis, if they look like valuable, high-quality resources.
+- Non-fiction books, educational books, or textbooks for now
+- Well-edited; in a brief scan, there should not be any typos / grammatical errors
+- Long books: Currently we will only consider books longer than ~20 pages
+- Is an official publication by or with permission from the author
 
 ### When to not link a web book
 
--   Unofficial copies of a book
--   Incomplete or in-progress books
--   Copies available through existing Trusted Book Providers (eg Project Gutenberg, LibriVox, etc.). These should be imported programmatically.
--   Partially completed translations (eg <https://git-scm.com/book/en/v2>)
--   Unofficial fan fiction
--   Books shorter than ~20 pages
--   Web books with many ads
--   Web books which require a subscription or submitting an email before getting access to the book
+- Unofficial copies of a book
+- Incomplete or in-progress books
+- Copies available through existing Trusted Book Providers (eg Project Gutenberg, LibriVox, etc.). These should be imported programmatically.
+- Partially completed translations (eg <https://git-scm.com/book/en/v2>)
+- Unofficial fan fiction
+- Books shorter than ~20 pages
+- Web books with many ads
+- Web books which require a subscription or submitting an email before getting access to the book
 
 Some of these rules might be loosened in the future, but while this project is in pilot, these are what we are looking for.
 
 ### Examples
 
--   <https://htdp.org/2021-11-15/Book/index.html>
-    -   ✅ Educational / textbook
-    -   ✅ Well-edited / organized
-    -   ✅ Long
+- <https://htdp.org/2021-11-15/Book/index.html>
+  - ✅ Educational / textbook
+  - ✅ Well-edited / organized
+  - ✅ Long
 
 ### FAQ
 
 #### When should I create a separate edition?
 
-A separate edition should be created when a meaningful change has been made. Similar to when you would create changes for print books. E.g. translation, big content changes. This can be a bit tricky with web books, since it's not always clear when changes have been made. 
+A separate edition should be created when a meaningful change has been made. Similar to when you would create changes for print books. E.g. translation, big content changes. This can be a bit tricky with web books, since it's not always clear when changes have been made.
 
 If the primary author has changed, this should be added as a new work.
 
@@ -56,8 +56,8 @@ Covers can be a bit tricky, since many web books don't have a fixed image for a 
 
 DO NOT create/design entirely new covers for web books that are missing covers. Only small tweaks/variations of text/images already on the web book should be used as covers.
 
--   E.g. <https://openlibrary.org/books/OL39968147M/Butterick%E2%80%99s_Practical_Typography> feature graphics directly from the web book at <https://practicaltypography.com/> , but the spacing is altered to avoid having the image have a very odd, long aspect ratio.
--   E.g. <https://testing.openlibrary.org/books/OL39821359M/Debugging_with_GDB> does not have anything remotely resembling a cover on its web book, so no cover should be specified.
+- E.g. <https://openlibrary.org/books/OL39968147M/Butterick%E2%80%99s_Practical_Typography> feature graphics directly from the web book at <https://practicaltypography.com/> , but the spacing is altered to avoid having the image have a very odd, long aspect ratio.
+- E.g. <https://testing.openlibrary.org/books/OL39821359M/Debugging_with_GDB> does not have anything remotely resembling a cover on its web book, so no cover should be specified.
 
 #### Which link should I link to?
 

@@ -32,7 +32,6 @@ Because of how memcache asynchronously recomputes functions on worker threads, o
 
 In [some cases](https://github.com/internetarchive/openlibrary/issues/10318#issuecomment-2598903078), the function you're caching will need access to the `web.ctx` object. To achieve this safely, your cached function should use `delegate.fakeload()` which will hydrate a minimal, `web.ctx` object that can be safely used within the context of the cached function. In the following example, our cached function presumably calls a function that needs access to the `lang` property of the `web.ctx` object. Since `web.ctx` is not available in/from the memcache worker thread, we can use `delegate.fakeload()` to initiate a safe `web.ctx` object and then we can inject our desired `lang` value into the hydrated object.
 
-
 ```py
 def my_cachable_function(web_ctx_lang):
 if 'env' not in web.ctx:
@@ -40,10 +39,10 @@ if 'env' not in web.ctx:
     web.ctx.lang = web_ctx_lang
 ```
 
-
 ## Walkthrough
 
 Let's assume you have an expensive function like fibonacci:
+
 ```py
 def fibonacci(n):
     return (
@@ -52,7 +51,8 @@ def fibonacci(n):
         else (1 if n > 0 else 0)
     )
         
-``` 
+```
+
 The `openlibrary.core.cache.memcache_memoize` method is used as a decorator to return a cache-enabled version of `fibonacci` (we'll call `cached_fibonacci`) which, when called, first checks whether a recent enough, precomputed value exists in cache for the given input arguments before proceeding to call `fibonacci`. For instance, if we call `cached_fibonacci(4)`, `memcache_memoize` will look in cache's memory for a record corresponding to the function `fibonacci` with corresponding argument `4` to see if a corresponding pre-computed value exists and if so, will return it. If no such value exists or the value in cache is too old, `fibonacci` will then be called and the corresponding value will be inserted or updated within cache under the function `fibonacci` and the argument `4` with an updated timestamp to be used/evaluated by the next lookup.
 
 In reality, the parameter `key_prefix` to `memcache_memoize` (and not the function's name) is used in conjunction with the input parameters to the cached function in order to computer the cache key. For instance, a real example may look like this:

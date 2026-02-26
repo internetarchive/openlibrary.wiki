@@ -2,7 +2,7 @@
 
 ## Adding new Tables
 
-Interested in adding a new table to our schema? Check out this reference PR: https://github.com/internetarchive/openlibrary/pull/7928/files
+Interested in adding a new table to our schema? Check out this reference PR: <https://github.com/internetarchive/openlibrary/pull/7928/files>
 
 ## Querying for Data
 
@@ -19,7 +19,6 @@ oldb.query(query)
 
 From within routers/controllers, it's much more common to use the `web.ctx.site` object to fetch individual or multiple records.
 
-
 ```py
 doc = web.ctx.site.get("/works/OL5285479W")
 keys = ["/works/OL5285479W", "/works/OL257943W", "/works/OL27448W"]
@@ -31,6 +30,7 @@ docs = web.ctx.site.get_many(keys)
 Open Library is built using a wiki engine called [infogami](https://openlibrary.org/dev/docs/infogami), which sits on top of the `web.py` Python micro-web framework (comparable to Flask). Web.py uses a variable called `web.ctx` to maintain the application context during an HTTP request. Web.py also maintains a PostgreSQL database connection using `web.db`. Infogami extends `web.db` by offering a system called `infobase`, which behaves like an ORM (database wrapper) to define arbitrary data types such as works, editions, and authors.
 
 At its core, Infobase relies on two tables: `things` and `data`:
+
 * `things` assigns every object in the system an ID, a type, and a reference to its data in the `data` table.
 * `data` is just a massive catalog of json data that can be accessed by querying and joining with the `things` table.
 
@@ -38,14 +38,15 @@ Infogami injects a utility called `site` into web.py's `web.ctx` variable (see [
 
 # Infogami Database Schema
 
-Every Infogami page on Open Library (anything with a URL) has an associated type. Each type contains a schema that defines which fields can be used and their formats. These schemas generate view and edit templates, which can be further customized as needed. Infogami provides a generic way to create new types through its wiki interface. 
+Every Infogami page on Open Library (anything with a URL) has an associated type. Each type contains a schema that defines which fields can be used and their formats. These schemas generate view and edit templates, which can be further customized as needed. Infogami provides a generic way to create new types through its wiki interface.
 
 Aside from the tables listed [here](#open-library-feature-tables), Open Library essentially has **only two database tables**. By default, they provide basic functionality through Infogami.
 
 ### Thing table
+
 The `thing` table defines [types](https://openlibrary.org/dev/docs/infogami#anchor5) such as editions, works, authors, users, and languages. It also tracks instances of things by their identifiers, registering their IDs in the table.
 
-Entries in a sample thing table 
+Entries in a sample thing table
 
 id       |      key      | type | latest_revision |          created           |       last_modified
 ---------|---------------|------|-----------------|----------------------------|----------------------------
@@ -54,19 +55,17 @@ id       |      key      | type | latest_revision |          created           |
    4     | /type/text    |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
    5     | /type/int     |    1 |               1 | 2013-03-20 10:27:01.322813 | 2013-03-20 10:27:01.322813
 
- 
 ### Data table
+
 The `data` table maps each type to all associated data.
 
 Entry in a sample data table
 
-| thing_id 	| revision 	| data                                                                                                                                                                                                                                                                  	|
-|----------	|----------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| 1        	| 1        	| {"created": {"type": "/type/datetime", "value": "2013-03-20T10:27:01.223351"}, "last_modified": {"type": "/type/datetime", " value": "2013-03-20T10:27:01.223351"}, "latest_revision": 1, "key": "/type/type", "type": {"key": "/type/type"}, "id": 1, "revision": 1} 	|
+| thing_id  | revision  | data                                                                                                                                                                                                                                                                   |
+|---------- |---------- |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1         | 1         | {"created": {"type": "/type/datetime", "value": "2013-03-20T10:27:01.223351"}, "last_modified": {"type": "/type/datetime", " value": "2013-03-20T10:27:01.223351"}, "latest_revision": 1, "key": "/type/type", "type": {"key": "/type/type"}, "id": 1, "revision": 1}  |
 
-
-
-Read further about Infogami and type on: https://openlibrary.org/dev/docs/infogami
+Read further about Infogami and type on: <https://openlibrary.org/dev/docs/infogami>
 
 # Open Library Feature Tables
 
@@ -120,5 +119,4 @@ Patrons can submit star ratings for works. The `ratings` table stores these rati
 
 ![merge_queue](https://github.com/internetarchive/openlibrary/assets/28732543/9dc1c072-176d-4f54-96b4-3b2ea582a744)
 
-This table holds librarian requests, which populate the librarian request table at https://openlibrary.org/merges. Code that interacts directly with this table is in [`edits.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/edits.py).
-
+This table holds librarian requests, which populate the librarian request table at <https://openlibrary.org/merges>. Code that interacts directly with this table is in [`edits.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/edits.py).

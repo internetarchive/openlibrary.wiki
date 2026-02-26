@@ -15,6 +15,7 @@ These are proposed code review guidelines to ensure Open Library's code is effec
 11. - [ ] **AI Slop**. PRs that seem low-effort and not tested, auto-generated without verification, or not submitted in good faith / with respect for the reviewer's time may be closed at the discretion of staff members. When this is the case, let's note where there may be some portion that is useful or relevant to someone else who may implement the solution, but not spend time getting the PR over the finish line.
 
 Reference Standards:
+
 - Google's [Code Review Standard](https://google.github.io/eng-practices/review/reviewer/standard.html)
 - GitLab's [Code Review Guidelines](https://docs.gitlab.com/development/code_review)
 

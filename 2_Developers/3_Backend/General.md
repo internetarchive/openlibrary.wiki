@@ -14,23 +14,23 @@
 
 Open Library is built on the Infogami wiki system, which is itself built on the web.py Python web framework and the Infobase database framework.
 
-- [Overview of Backend Web Technologies](https://openlibrary.org/about/tech)
+* [Overview of Backend Web Technologies](https://openlibrary.org/about/tech)
 
 After reading the overview of Open Library backend technologies, read the developer primer explaining how to use Infogami and its database, Infobase.
 
-- [Infogami Developer Tutorial](https://openlibrary.org/dev/docs/infogami)
+* [Infogami Developer Tutorial](https://openlibrary.org/dev/docs/infogami)
 
 If you want to dive into the source code for Infogami, see the [Infogami repo](https://github.com/internetarchive/infogami).
 
-
-
 <a name="backend-guide"></a>
+
 ## Backend Guide
 
 <a name="memcache"></a>
+
 ### Memcache
 
-- Infobase queries are cached in memcached. In the dev instance, a single-node memcached instance is available for testing:
+* Infobase queries are cached in memcached. In the dev instance, a single-node memcached instance is available for testing:
 
 ```python
 $ docker compose run --rm home python
@@ -58,7 +58,7 @@ to **DELETE** a memcached entry:
 >>> mc.delete('/authors/OL18319A')
 ```
 
-- You can also find memcached items using the Internet Archive ID (import `memcache` instead of `olmemecache`):
+* You can also find memcached items using the Internet Archive ID (import `memcache` instead of `olmemecache`):
 
 ```python
 >>> import yaml
@@ -72,38 +72,39 @@ to **DELETE** a memcached entry:
 ```
 
 <a name="logs"></a>
+
 ### Logs
 
 | **WARNING: This section is likely out of date and might need to be re-written. |
 | -- |
 
-- Logs for the upstart services will be in `/var/log/upstart/`.
+* Logs for the upstart services will be in `/var/log/upstart/`.
 
-- The app server logs will be in `/var/log/upstart/ol-web.log`.
-
+* The app server logs will be in `/var/log/upstart/ol-web.log`.
 
 <a name="database"></a>
+
 ### Database
 
-- You should not work directly with the database. All data is managed by Open Library through *infobase*. However, if you need to access the database directly, the following information may be useful.
+* You should not work directly with the database. All data is managed by Open Library through *infobase*. However, if you need to access the database directly, the following information may be useful.
 
-- The first thing you have to know is that Open Library is based on a [triplestore](https://en.wikipedia.org/wiki/Triplestore) database running on *Postgres*.
+* The first thing you have to know is that Open Library is based on a [triplestore](https://en.wikipedia.org/wiki/Triplestore) database running on *Postgres*.
 
-- To connect to the db run:
+* To connect to the db run:
 
 ```sh
 su postgres
 psql openlibrary
 ```
 
-- All the OL’s entities are stored as things in the `thing` table.
+* All the OL’s entities are stored as things in the `thing` table.
 
 Every raw contains:
 
 id | key | type | latest_revision | created | last_modified
 ---|-----|------|-----------------|---------|---------------
 
-- It is useful to identify the `id` of specific types: `/type/author`, `/type/work`, `/type/edition`, `/type/user`
+* It is useful to identify the `id` of specific types: `/type/author`, `/type/work`, `/type/edition`, `/type/user`
 
 ```sql
 openlibrary=# SELECT * FROM thing WHERE key='/type/author' OR key='/type/edition' OR key='/type/work' OR key='/type/user';
@@ -118,22 +119,26 @@ id       |      key      | type | latest_revision |          created           |
 52       | /type/edition |    1 |              33 | 2008-03-19 16:44:24.216334 | 2009-09-22 10:44:06.178888
 58       | /type/author  |    1 |              11 | 2008-03-19 16:44:24.216334 | 2009-06-29 12:35:31.346997
 
-- to count the **authors**:
+* to count the **authors**:
+
 ```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='58';
 ```
 
-- to count the **works**:
+* to count the **works**:
+
 ```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='17872418';
 ```
 
-- to count the **editions**:
+* to count the **editions**:
+
 ```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='52';
 ```
 
-- to count the **users**:
+* to count the **users**:
+
 ```sql
 openlibrary=# SELECT count(*) as count FROM thing WHERE type='22';
 ```
@@ -150,8 +155,8 @@ Occasionally, new tables are added to the Open Library database and existing tab
 To migrate an existing dev instance:
 
 ```sh
-$ python setup.py shell
-$ python scripts/migrate_db.py
+python setup.py shell
+python scripts/migrate_db.py
 ```
 
 This examines the current database schema, identifies its version, and upgrades it to the latest version.
@@ -160,29 +165,30 @@ This examines the current database schema, identifies its version, and upgrades 
 
 ### Recaptcha
 
-
 | **WARNING: This section is likely out of date and might need to be re-written. |
 | -- |
 
-- Open Library uses reCAPTCHA v2, which validates users based on the "I'm not a robot" checkbox. 
+* Open Library uses reCAPTCHA v2, which validates users based on the "I'm not a robot" checkbox.
 
-- To develop with reCAPTCHA v2 locally, for testing new user signups and edits that require a user to prove they are human, you will need to [sign up for a reCAPTCHA API key pair](https://www.google.com/recaptcha/admin#list) from Google Developers (Google account required): `https://developers.google.com/recaptcha/docs/display`
+* To develop with reCAPTCHA v2 locally, for testing new user signups and edits that require a user to prove they are human, you will need to [sign up for a reCAPTCHA API key pair](https://www.google.com/recaptcha/admin#list) from Google Developers (Google account required): `https://developers.google.com/recaptcha/docs/display`
 
-- On the *Manage your reCAPTCHA v2 API keys* page under *Register a new site* enter the following values:
+* On the *Manage your reCAPTCHA v2 API keys* page under *Register a new site* enter the following values:
 
 | Key | Value |
 | --- | --- |
 | **Label**   | *Local OL dev* |
 | **Domains** | *0.0.0.0* |
 
-- All reCAPTCHA v2 API keys work for local testing, so you do not need to enter the actual Open Library domain. For example, `0.0.0.0` works for local development:
+* All reCAPTCHA v2 API keys work for local testing, so you do not need to enter the actual Open Library domain. For example, `0.0.0.0` works for local development:
 
-- Once you have generated the keys, add them to your local `conf/openlibrary.yml` file by filling in the public and private keys under the `plugin_recaptcha` section.
+* Once you have generated the keys, add them to your local `conf/openlibrary.yml` file by filling in the public and private keys under the `plugin_recaptcha` section.
 
-- From within the Docker container, restart the Open Library service with `sudo systemctl restart ol-web`, or run `docker compose restart`.
+* From within the Docker container, restart the Open Library service with `sudo systemctl restart ol-web`, or run `docker compose restart`.
 
 ### Caching
+
 The home page is cached by default. To clear the cache for any page, run the following command:
+
 ```sh
 docker compose restart memcached
 ```

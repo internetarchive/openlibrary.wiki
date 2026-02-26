@@ -1,9 +1,11 @@
 # Developer's Starter Guide
 
 ## Audience
+
 The intended audience of this guide are **first time contributors** who are trying to understand the Open Library codebase.
 
 ## Prerequisites
+
 Before starting this guide, it is recommended that you:
 
 1. [Clone](https://github.com/internetarchive/openlibrary.git) or [fork](https://github.com/internetarchive/openlibrary/fork) and pull an up-to-date version of the Open Library repository
@@ -28,7 +30,7 @@ When a patron navigates the Open Library website and requests pages (like the sc
 Here are a few examples of common templates:
 
 * Homepage: [`home/index.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), which gets rendered [here](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52)
-* Books Page(s): [`type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html) for both editions (e.g. https://openlibrary.org/books/OL30162974M) or works (https://openlibrary.org/works/OL257943W),
+* Books Page(s): [`type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html) for both editions (e.g. <https://openlibrary.org/books/OL30162974M>) or works (<https://openlibrary.org/works/OL257943W>),
 * Subjects Page(s): [`subjects.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/subjects.html) (e.g. openlibrary.org/subjects/climbing)
 * Search: [`work_search.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/work_search.html) (e.g. openlibrary.org/search)
 * Login & Register: [`login.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/login.html) and [`account/create.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/create.html)
@@ -43,11 +45,12 @@ Most HTML pages within the templates folder do not include the `<html>`, `<head>
 While the body of each Open Library page may present differently, most pages share similar scaffolding, look, and feel. For instance, nearly every page will have:
 
 <a id="site-subtemplate-examples"></a>
+
 1. A top black bar [`topNotice`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/alert.html) with an Internet Archive logo:<br><img width="500" alt="Screenshot 2024-09-04 at 6 26 30 AM" src="https://github.com/user-attachments/assets/395c2406-b297-4b9d-bb02-6aee85cc6fb2">
 2. A header [`header#header-bar`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/lib/nav_head.html) section with the Open Library logo, a search box, a hamburger menu, and an account dropper for logged in patrons:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 23 AM" src="https://github.com/user-attachments/assets/a3c9380e-83f8-49e4-8681-8f7379843fc4">
 3. A [`footer`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/lib/nav_foot.html) menu:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 53 AM" src="https://github.com/user-attachments/assets/c5748e17-ae40-4cc7-97ab-5c6230cc12ec">
 
-The top-level html page that is used to define and render the overall structure of every Open Library page is [`templates/site.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site.html). In its definition, this main `site` template calls out to other modular, specific "sub-templates" (such as the [3 described above](#site-subtemplate-examples)) defined within the `templates/site` and `templates/lib` directories, which combine to form the "site". You can [read more](https://webpy.org/cookbook/layout_template) about this "layout template" philosophy in the official web.py documentation, the micro web framework used by Open Library. 
+The top-level html page that is used to define and render the overall structure of every Open Library page is [`templates/site.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site.html). In its definition, this main `site` template calls out to other modular, specific "sub-templates" (such as the [3 described above](#site-subtemplate-examples)) defined within the `templates/site` and `templates/lib` directories, which combine to form the "site". You can [read more](https://webpy.org/cookbook/layout_template) about this "layout template" philosophy in the official web.py documentation, the micro web framework used by Open Library.
 
 The variable section of the `site` that changes depending on the requested `page` is the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39). This `page` is an html template that gets passed in to the `site`. You may wish to review examples in the [Page Templates](#Page_Templates) section.
 
@@ -73,7 +76,7 @@ The `$def with(...)` line is how the template declares what variables it needs t
 Check the [official web.py templator documentation](https://webpy.org/docs/0.3/templetor) if you'd like a deep dive into all the capabilities of Open Library's python-powered templating system.
 
 > [!CAUTION]
-> The `$:` combination instructs the template to render this variable as html, as opposed to plaintext. This is sometimes necessary when rendering one html template from another, but should be done with care when rendering a variable whose value may be user-specified because this may result in dangerous [XSS attacks](https://en.wikipedia.org/wiki/Cross-site_scripting), where a bad actor may intentionally save javascript code into a variable, hoping that the website will render and execute this code as html as opposed to safe plaintext. 
+> The `$:` combination instructs the template to render this variable as html, as opposed to plaintext. This is sometimes necessary when rendering one html template from another, but should be done with care when rendering a variable whose value may be user-specified because this may result in dangerous [XSS attacks](https://en.wikipedia.org/wiki/Cross-site_scripting), where a bad actor may intentionally save javascript code into a variable, hoping that the website will render and execute this code as html as opposed to safe plaintext.
 
 > [!NOTE]  
 > Notice that `author` in this example is provided as a keyword argument with a default value of `None` and thus is optional when the template is being called. Similar to when defining a python function, once a keyword argument is defined, all following variables after it must also then be keyword arguments.
@@ -92,7 +95,7 @@ render_template(
 > [!TIP]  
 > When we call `render_template`, it knows to look in the `templates/` directory and so we don't need to specify this. Also, we don't need to include the `.html` extension.
 
-When we call `render_template('book', ...)` we are fetching the `templates/book.html` template and passing in the values `book_title`, `bookcover_url`, and `author` from python into the template's `$def with (...)` section, where it can be substituted as needed into the `$variables` in the template. The `render_template` takes this prepared `book` template and then passes it into `site.html` where it will be forwarded to the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39) to be rendered. 
+When we call `render_template('book', ...)` we are fetching the `templates/book.html` template and passing in the values `book_title`, `bookcover_url`, and `author` from python into the template's `$def with (...)` section, where it can be substituted as needed into the `$variables` in the template. The `render_template` takes this prepared `book` template and then passes it into `site.html` where it will be forwarded to the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39) to be rendered.
 
 ## Managing Large Templates
 
@@ -100,7 +103,7 @@ When a template becomes too large, or when common logic can be factored out, tem
 
 ## [Macros](https://openlibrary.org/dev/docs/infogami#anchor7)
 
-When refactoring, you may decide to move code to the `macros` directory. A `macro` is a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. For more information about macros, see the very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7). 
+When refactoring, you may decide to move code to the `macros` directory. A `macro` is a special type of `template` that can be accessed using `{{}}` syntax by the page editor in Open Library. For more information about macros, see the very stale/outdated [infogami documentation](https://openlibrary.org/dev/docs/infogami#anchor7).
 
 Here's what the infogami edit UI looks like for a collection:
 <img width="610" alt="Screenshot 2024-09-04 at 8 31 02 AM" src="https://github.com/user-attachments/assets/a74e9582-5cc4-456b-bcdd-b5fcde5f50c7">
@@ -111,6 +114,7 @@ Here's what the page looks like when it's rendered with a macro:
 ## Next: Understanding controllers & routers
 
 Based on this guide, you should now be able to:
+
 1. Find the corresponding HTML template file for an Open Library webpage in the `templates/` directory
 2. Make changes to the site wrapper (for example, modifying the header or footer)
 3. Add a new template and render it... But from where?

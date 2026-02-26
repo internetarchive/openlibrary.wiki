@@ -36,23 +36,23 @@ npm install --no-audit
 
 #### 2. Install the Prettier Extension
 
-1.  Open the **Extensions** view in VS Code (Ctrl+Shift+X or ⌘+Shift+X).
-2.  Search for `Prettier`.
-3.  Install the official extension with 58 million installs.
+1. Open the **Extensions** view in VS Code (Ctrl+Shift+X or ⌘+Shift+X).
+2. Search for `Prettier`.
+3. Install the official extension with 58 million installs.
 
 #### 3. Configure the Extension for This Workspace
 
 We recommend disabling the extension globally and enabling it only for this workspace. This prevents it from reformatting code in other projects that may not use Prettier.
 
-1.  In the **Extensions** view, find the **Prettier** extension and click the gear icon ⚙️.
-2.  Select **Disable** to turn it off globally.
-3.  Select **Enable (Workspace)** to activate it only for this project.
+1. In the **Extensions** view, find the **Prettier** extension and click the gear icon ⚙️.
+2. Select **Disable** to turn it off globally.
+3. Select **Enable (Workspace)** to activate it only for this project.
 
 #### 4. Enable Format on Save for LESS Files
 
-1.  Open the workspace settings file. The easiest way is to open the VS Code command palette (Ctrl+Shift+P or ⌘+Shift+P), type `Open Workspace Settings (JSON)`, and press Enter.
+1. Open the workspace settings file. The easiest way is to open the VS Code command palette (Ctrl+Shift+P or ⌘+Shift+P), type `Open Workspace Settings (JSON)`, and press Enter.
 
-2.  Add the following JSON object to your `.vscode/settings.json` file. If the file already has content, add this as a new top-level key.
+2. Add the following JSON object to your `.vscode/settings.json` file. If the file already has content, add this as a new top-level key.
 
     ```json
     "[less]": {

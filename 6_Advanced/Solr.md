@@ -4,14 +4,15 @@
 
 * [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
 * [Tuning & Improving Search Accuracy](Solr#improving-search-accuracy)
-    * [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
-    * [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
+  * [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
+  * [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
 * [Re-indexing Solr Guide](https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#readme) (solr-builder)
 * [Smarter Search Blog Post](https://blog.openlibrary.org/2022/12/21/search-is-getting-smarter-on-open-library/) (2022)
 
 ### Solr on Open Library
 
 [Apache Solr](https://solr.apache.org/) is used to power the search box, but is also used internally by the system and is intrinsic to the correct operation of the system. Some examples of places that it's used include:
+
 * Searching and search results!
 * Enumerating the list of works for an author
 * Autocomplete by author name when editing a work and selecting authors
@@ -20,7 +21,7 @@
 Proper operation of the Open Library Solr instance requires that it be updated when authors, works, and editions are edited or the search index will not correctly reflect the underlying database.
 
 If you're looking to re-index solr, go here:
-https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#solr-reindex-from-ol-dump
+<https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#solr-reindex-from-ol-dump>
 
 ### Improving Search Accuracy
 
@@ -42,17 +43,18 @@ curl "ol-home0:7000/openlibrary.org/log/$(docker exec openlibrary-solr-updater-1
 
 #### Admin force Solr update endpoint
 
-https://openlibrary.org/admin/solr
+<https://openlibrary.org/admin/solr>
 
 Check the current value of the key populated by this endpoint that the updater script checks:
-https://openlibrary.org/admin/inspect/store?key=solr-force-update
+<https://openlibrary.org/admin/inspect/store?key=solr-force-update>
 
 **NOTE:** this key is currently overwritten each time the form is submitted, so it is possible the updater script won't get the values if there are sequential POSTs.
 
 #### Solr updater script stuck in an infinite loop
+
 The [scripts/solr_updater.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/solr_updater.py) file listens for edits from infogami, and updates the solr index accordingly.
 
-- Forcing a restart if solr-updater stuck in restart loop:
+* Forcing a restart if solr-updater stuck in restart loop:
 
 ```sh
 ### NOTE THE DATE!! Set that to where you want to restart from.
@@ -63,13 +65,14 @@ docker run --rm -it -v openlibrary_solr-updater-data:/solr-updater-data openlibr
 ## Solr development
 
 ### Query Solr directly on dev instance
-Go to http://localhost:8983/ to view the solr admin dashboard. You can experiment with raw queries by selecting the "openlibrary" core in the dropdown in the sidebar, and then clicking on query in the sidebar.
 
-http://localhost:8080/search.json?q=OL54120W to see what is in solr now for any query.
+Go to <http://localhost:8983/> to view the solr admin dashboard. You can experiment with raw queries by selecting the "openlibrary" core in the dropdown in the sidebar, and then clicking on query in the sidebar.
+
+<http://localhost:8080/search.json?q=OL54120W> to see what is in solr now for any query.
 
 ### Making changes to solr config
 
-If you are experimenting with making changes to core solr configuration, you will need to do the following to test your changes using the bash script instructions below. 
+If you are experimenting with making changes to core solr configuration, you will need to do the following to test your changes using the bash script instructions below.
 
 ```sh
 # Assume OL is running
@@ -92,12 +95,14 @@ See also: [Docker Instructions](https://github.com/internetarchive/openlibrary/b
 ### Adding a Field to Solr
 
 #### 1. Edit the Managed Schema
+
 The [managed-schema.xml](https://github.com/internetarchive/openlibrary/blob/master/conf/solr/conf/managed-schema.xml) needs to be updated to include the new field. For example, we can add a field named "record quality score."
 Add a new field definition for "record quality score" with the desired data type (in this case, "pint" for integer).
 
 For example: `<field name="record_quality_score" type="pint"/>`
 
 #### 2. Modify the Python Code
+
 The Python code responsible for indexing data into Solr needs to be updated to populate the "record_quality_score" field. This code is in [update_work.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/solr/update_work.py).
 
 For example:
@@ -106,16 +111,19 @@ For example:
 Note: You likely should implement `compute_record_quality` in another file.
 
 #### 3. Generate Types
+
 `PYTHONPATH=$(PWD) python3 openlibrary/solr/types_generator.py` - run this and copy the output to `solr_types.py` to add the new field.
 
 #### 4. Reindex Data
+
 Once you have made the code changes, perform a full reindex to incorporate the new field.
 
 #### Additional Considerations
-- If you need to cross-reference data from external sources like archive.org or Wikidata, additional data retrieval steps may be required.
-- Keep in mind that the order of fields in your Solr schema can affect search results. Be aware of the field ordering if it's relevant to your change.
 
-See this video (https://archive.org/details/openlibrary-tour-2020/2022-01-10-openlibrary-adding-fields-to-solr-search-engine.mp4):
+* If you need to cross-reference data from external sources like archive.org or Wikidata, additional data retrieval steps may be required.
+* Keep in mind that the order of fields in your Solr schema can affect search results. Be aware of the field ordering if it's relevant to your change.
+
+See this video (<https://archive.org/details/openlibrary-tour-2020/2022-01-10-openlibrary-adding-fields-to-solr-search-engine.mp4>):
 
 <a href="https://archive.org/details/openlibrary-tour-2020/2022-01-10-openlibrary-adding-fields-to-solr-search-engine.mp4"><img width="641" alt="Screenshot 2023-10-06 at 9 44 45 AM" src="https://github.com/internetarchive/openlibrary/assets/978325/75f8dbfd-45f8-4ada-8d69-f3aea8d54f84"></a>
 
@@ -149,6 +157,7 @@ sudo supervisorctl start solr-updater
 ```
 
 # Docs from GIO - Updating the Search Engine (notes by: Anand Chitipothu)
+
 Open Library uses Apache Solr for providing search functionality to the website. The Solr instance maintains its index of all the items to be search in its data directory. This index is informally called a “search index”. All book, work and author records are stored in the same search engine.
 
 ## Updating the Search Engine
@@ -156,6 +165,7 @@ Open Library uses Apache Solr for providing search functionality to the website.
 Whenever a record is updated on Open Library, the corresponding entry in the search engine must be updated to get up-to-date results. Open Library has two different ways to update the search index:
 
 ### 1. The Manual Way
+
 The openlibrary/solr module has the [update_work.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/solr/update_work.py) script for updating solr. Even though the script name is indicating only work, it can be used for updating even edition and author documents in solr.
 
 To update a one or more entries manually:
@@ -174,6 +184,7 @@ python openlibrary/update_work.py --config openlibrary.yml --nocommit /books/OL1
 ```
 
 ### 2. The Solr Updater
+
 [scripts/solr_updater.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/solr_updater.py), is run as a daemon process. It listens for edits to the database and updates the corresponding documents in Solr.
 
 Infobase, the system that handles the all the modifications to the system, maintains a log of all changes. Each modification is written to a log as a JSON entry. It also provides an API to access the log entries.
@@ -190,21 +201,22 @@ To understand what is involved in updating a record in solr, lets restrict to wo
 
 The work record should appear in search results, when any one the following terms are used in the search query:
 
-- title of the work
-- title of any of its editions (could be in other languages)
-- ISBN or any other ID of the editions
-- name of the the authors
-- (and some more)
+* title of the work
+* title of any of its editions (could be in other languages)
+* ISBN or any other ID of the editions
+* name of the the authors
+* (and some more)
 
 To get all this information, the solr document needs information from the following sources:
 
-- The work record from OL database
-- All the edition records belonged to that work
-- All the author records belonged to that work
-- Data about all the records which have been marked as redirect to any of the above records
-- IA metadata for each edition having a scan
+* The work record from OL database
+* All the edition records belonged to that work
+* All the author records belonged to that work
+* Data about all the records which have been marked as redirect to any of the above records
+* IA metadata for each edition having a scan
 
 Getting these individually is inefficient. Some efforts have been made to speed this up by:
+
 1. batching requests
 2. talking directly to the database (to avoid middle layer overhead)
 

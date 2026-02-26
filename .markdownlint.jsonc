@@ -1,0 +1,22 @@
+{
+  // Line length
+  "MD013": false,
+  // Table column style
+  "MD060": false,
+  // no-inline-html
+  "MD033": false,
+  // TODO: ONE BY one we need to determine if we'll fix these
+  "MD001": false,
+  "MD024": false,
+  "MD025": false,
+  "MD028": false,
+  "MD036": false,
+  "MD040": false,
+  "MD041": false,
+  "MD045": false,
+  "MD046": false,
+  "MD051": false,
+  "MD055": false,
+  "MD056": false,
+  "MD059": false
+}
