@@ -7,8 +7,10 @@
   "MD033": false,
   // This one we need to keep disabled for how we do github flavor
   "MD028": false,
-  // TODO: ONE BY one we need to determine if we'll fix these
+  // First line heading -- disabled because VitePress files often start with
+  // <script setup>, YAML frontmatter, or blockquote callouts before the heading
   "MD041": false,
+  // TODO: ONE BY one we need to determine if we'll fix these
   "MD045": false,
   "MD046": false,
   "MD051": false,
