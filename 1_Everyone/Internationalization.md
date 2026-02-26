@@ -31,19 +31,19 @@ Before creating the new directory, you will need to know your language's two-let
 
 If you find something which can't be translated correctly (perhaps because the text is being concatenated in the code rather than in the message formatting), please create an issue describing the location and what the problem is.
 
-#### Adding a language in a Docker environment
+### Adding a language in a Docker environment
 
 1. Run `docker compose up -d`
 
 2. Run `docker compose exec -uroot web ./scripts/i18n-messages add [CODE]`, replacing `[CODE]` with your two-letter ISO 639-1 code.
 
-#### Adding a language manually
+### Adding a language manually
 
 1. **Create a new folder for your language.** Create a new folder in `/openlibrary/i18n/`, using your two-letter ISO 639-1 code as the folder's name.
 
 2. **Make a copy of the latest messages to translate.** The messages template file, `/openlibrary/i18n/messages.pot` should be copied as `messages.po` (note the difference in extension, the `t` for template is dropped for the copy) to your newly created folder.
 
-#### Updating UI to include new language
+### Updating UI to include new language
 
 In order for a new language option to be available in our language drop-down and footer, the [language_list.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/languages/language_list.html) template must be updated to include the new language.  An Open Library staff member can do this if you are unfamiliar with HTML.
 

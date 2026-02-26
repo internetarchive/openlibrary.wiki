@@ -64,7 +64,7 @@ fetch("https://openlibrary.org/api/import?debug=true", {
 }).then(response => response.json()) .then(response => console.log(JSON.stringify(response)))
 ```
 
-#### Python import using `requests`
+### Python import using `requests`
 
 Note: this requires you to have an existing `requests.session` to use. See [API Authentication](#python-and-requests) details.
 

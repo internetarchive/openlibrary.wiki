@@ -17,7 +17,7 @@ Make sure you `git clone` openlibrary using `ssh` instead of `https` as git subm
 git clone git@github.com:USERNAME/openlibrary.git
 ```
 
-#### Permission denied while cloning
+### Permission denied while cloning
 
 If you have not added your public SSH key to GitHub you may see:
 
@@ -28,7 +28,7 @@ fatal: Could not read from remote repository.
 
 To fix this, first [generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) if you have not already done so, and then [add the SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-#### Modifying a repository that was incorrectly cloned using `https` (or is missing the infogami module)
+### Modifying a repository that was incorrectly cloned using `https` (or is missing the infogami module)
 
 You can modify an existing openlibrary repository that was inadvertently cloned with `https` by running:
 
@@ -38,7 +38,7 @@ git remote add origin git@github.com:USERNAME/openlibrary.git
 git submodule init; git submodule sync; git submodule update
 ```
 
-#### Fix line endings, symlinks and git submodules (only for Windows users not using a Linux VM)
+### Fix line endings, symlinks and git submodules (only for Windows users not using a Linux VM)
 
 The project files need LF line endings because they are used in a Linux Docker container, even if run from Windows. Additionally, symlinks don't clone properly, and this creates issues for the git submodules.
 
@@ -66,14 +66,14 @@ git rm --cached -r .  # Don't forget the "."
 git reset --hard      # You will almost certainly need to use git-bash as administrator for this.
 ```
 
-### Add 'upstream' repo to list of remotes
+## Add 'upstream' repo to list of remotes
 
 ```sh
 cd openlibrary
 git remote add upstream https://github.com/internetarchive/openlibrary.git
 ```
 
-### Verify the new remote named 'upstream'
+## Verify the new remote named 'upstream'
 
 ```sh
 $ git remote -v

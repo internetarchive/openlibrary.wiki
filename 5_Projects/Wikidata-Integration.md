@@ -21,7 +21,7 @@ V0, which is in progress via [#8236](https://github.com/internetarchive/openlibr
 - Incorporate alternative names into solr search for authors
 - Option to filter book search based on author's location, having a wikipedia page, date of birth, etc
 
-#### Author editing
+### Author editing
 
 - Show when there is a conflict between wikidata info and OL info about an author
 - Prompt users to add wikidata ID
