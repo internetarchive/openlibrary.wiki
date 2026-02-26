@@ -16,7 +16,7 @@ Milestones are closed when their deadline arrives. Issues associated with that m
 
 The assignee of an issue is the person responsible for its completion.
 
-An example of a common [search](#tips-for-filtering-issues-and-updating-their-labels) might be [`assignee:cdrini label:"state: work in progress"`](https://github.com/internetarchive/openlibrary/issues?utf8=%E2%9C%93&q=assignee%3Acdrini+label%3A%22state%3A+work+in+progress%22) to see what Drini is working on.
+An example of a common [search](#finding-issues-by-label) might be [`assignee:cdrini label:"state: work in progress"`](https://github.com/internetarchive/openlibrary/issues?utf8=%E2%9C%93&q=assignee%3Acdrini+label%3A%22state%3A+work+in+progress%22) to see what Drini is working on.
 
 Singular ownership is important to make sure things don't fall on the floor. We therefore avoid multiple assignees. Most issues have multiple individuals involved in various aspects of assessing and resolving it - those people are "mentioned" (e.g. "@hornc") in the issue comments.
 
@@ -36,7 +36,7 @@ On the way down that path, lots of things can happen. The labels below can be ap
 
 The sections below contain:
 
-- [Owners](#owners)
+- [Assignee](#assignee)
 - [Milestones](#milestones)
 - [Managed Labels By Group](#managed-labels-by-group)
   - [Type](#type)
@@ -49,7 +49,7 @@ The sections below contain:
   - [Module](#module)
   - [Additional Labels](#additional-labels)
 - [Personal Labels, Deprecated Labels](#personal-labels-and-deprecated-labels)
-- [Tips for Filtering Issues and Updating Their Labels](#tips-for-filtering-issues-and-updating-their-labels)
+- [Finding Issues by Label](#finding-issues-by-label)
 
 Note the following:
 
