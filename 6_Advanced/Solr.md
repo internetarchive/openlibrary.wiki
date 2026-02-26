@@ -156,15 +156,15 @@ ssh -A ol-home
 sudo supervisorctl start solr-updater
 ```
 
-# Docs from GIO - Updating the Search Engine (notes by: Anand Chitipothu)
+## Docs from GIO - Updating the Search Engine (notes by: Anand Chitipothu)
 
 Open Library uses Apache Solr for providing search functionality to the website. The Solr instance maintains its index of all the items to be search in its data directory. This index is informally called a “search index”. All book, work and author records are stored in the same search engine.
 
-## Updating the Search Engine
+### Updating the Search Engine
 
 Whenever a record is updated on Open Library, the corresponding entry in the search engine must be updated to get up-to-date results. Open Library has two different ways to update the search index:
 
-### 1. The Manual Way
+#### 1. The Manual Way
 
 The openlibrary/solr module has the [update_work.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/solr/update_work.py) script for updating solr. Even though the script name is indicating only work, it can be used for updating even edition and author documents in solr.
 
@@ -183,7 +183,7 @@ To update the documents without out committing them, add `–nocommit` flag:
 python openlibrary/update_work.py --config openlibrary.yml --nocommit /books/OL123M /works/OL234W /authors/OL45A
 ```
 
-### 2. The Solr Updater
+#### 2. The Solr Updater
 
 [scripts/solr_updater.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/solr_updater.py), is run as a daemon process. It listens for edits to the database and updates the corresponding documents in Solr.
 
@@ -195,7 +195,7 @@ While this looks like a fair approach, the solr updater script can fail due to a
 
 The current position of the log file consumed by the solr updated is maintained in a state file. The state file will be at /var/run/openlibrary/solr-update.offset, or another path passed to the solr updater script.
 
-## The Updating Process
+### The Updating Process
 
 To understand what is involved in updating a record in solr, lets restrict to work search and try to visualize a work record with bunch of editions.
 
@@ -222,6 +222,6 @@ Getting these individually is inefficient. Some efforts have been made to speed 
 
 Author records have a similar flow.
 
-## Analyzing Queries
+### Analyzing Queries
 
 `/solr/#/openlibrary/analysis?analysis.fieldvalue=The%20Mar[…]tput=0&analysis.query=the%20mark%20of%20the%20crown`
