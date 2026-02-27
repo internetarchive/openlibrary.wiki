@@ -4,7 +4,7 @@ layout: home
 
 hero:
   name: "Open Library Docs"
-  tagline: "One web page for every book ever published."
+  tagline: "One web page for every book ever published"
 
 features:
   - title: Welcome 🏠
