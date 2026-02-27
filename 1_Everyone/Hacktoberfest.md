@@ -2,14 +2,16 @@
 
 It's that time of the year again, everyone: time for [Hacktoberfest](https://hacktoberfest.com/), the annual event for contributing to open source, hosted by DigitalOcean, GitHub, and Twilio! You can participate by making contributions to open-source projects like Open Library and earn exciting rewards.
 
-## Getting Started with Hacktoberfest
-
 ## Getting Started
 
 Participating in Hacktoberfest is easy. Follow these steps to get started:
 
 1. Register on the [Hacktoberfest Website](https://hacktoberfest.com/).
 2. Make pull requests between October 1 and October 31. The pull requests do not have to be in any particular repository.
+
+## Set Up Your Development Environment
+
+Before you can contribute, you'll need to set up a local development environment. Open Library uses Docker for local development. Follow the [Quick Start Guide](/2_Developers/1_Quick-Start.md).
 
 ## How do I find an appropriate task?
 
@@ -20,13 +22,14 @@ To find tasks suitable for Hacktoberfest, look for issues labeled with Hacktober
 
 ## Contribution Guidelines
 
-To get started with contributing to Open Library, please refer to our README.md files:
+To get started with contributing to Open Library, follow our [Quick Start Guide](/2_Developers/1_Quick-Start.md) which covers:
 
-- [Open Library](https://github.com/internetarchive/openlibrary/blob/master/Readme.md)
-- [Open Library Client](https://github.com/internetarchive/openlibrary-client/blob/master/README.md)
-
-For more detailed instructions, kindly consult our [CONTRIBUTING.md](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md) document.
+- Setting up your development environment with Docker
+- Finding and selecting a good first issue
+- Making code changes
+- Testing your changes locally
+- Submitting your first pull request
 
 ## How do I get help?
 
-If you need assistance or have questions, [Gitter](https://gitter.im/theopenlibrary/Lobby) is the place to go! The Open Library community is here to support you however we can.
+If you need assistance or have questions, [request a Slack invite](https://openlibrary.org/volunteer) or join our [weekly community calls](Community-Call.md). The Open Library community is here to support you however we can.
