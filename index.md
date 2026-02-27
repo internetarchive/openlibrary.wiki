@@ -4,8 +4,7 @@ layout: home
 
 hero:
   name: "Open Library Docs"
-  tagline: "Contribute to our mission: One web page for every book ever published."
-  image: https://openlibrary.org/static/images/openlibrary-logo-tighter.svg
+  tagline: "One web page for every book ever published."
 
 features:
   - title: Welcome 🏠
