@@ -8,11 +8,9 @@ This guide covers optional tools and configurations to improve your local develo
 
 Pre-commit hooks are scripts that run automatically before you create a commit. They help ensure code quality and consistency by running checks like linters and formatters, preventing errors from being committed to the repository.
 
-Our project's pre-commit configuration and setup instructions are currently documented in our Git Cheat Sheet.
+Our project's pre-commit configuration and setup instructions are documented in our Pre-Commit Guide.
 
-**➡️ See [Running Pre-commit Locally](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html#running-pre-commit-locally-recommended) for setup instructions.**
-
-> **Note:** The section in the link above will be migrated here in the future. For now, please refer to it there.
+**➡️ See [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html) for setup instructions.**
 
 ---
 
