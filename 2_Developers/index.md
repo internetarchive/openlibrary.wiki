@@ -2,6 +2,9 @@
 
 Welcome to the Open Library Handbook! This guide provides developers with the information needed to get started, understand the codebase, contribute effectively, and participate in the community.
 
+> [!TIP]
+> **New to Open Library?** Start with our [Quick Start Guide](1_Quick-Start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
+
 ## Getting Started
 
 New to Open Library development? Start here:
