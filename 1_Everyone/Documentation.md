@@ -15,7 +15,7 @@ Use local editing when you need advanced features (such as embedded videos) or p
 1. Clone the Open Library wiki repository:
    `git clone https://github.com/internetarchive/openlibrary.wiki.git`
 2. Install pre-commit hooks:
-   `pre-commit install`
+   `pre-commit install` (see [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html) for details)
 3. Install dependencies and start the documentation server:
    `npm i`
    `npm run docs:dev`

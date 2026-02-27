@@ -169,7 +169,7 @@ When syntaxing messages that are split up by nested HTML tags, consider if the m
 
 ### Enforcement
 
-If your pull request includes new or changed HTML files that don't follow the above guidelines, these changes will be flagged by the `detect_missing_i18n` pre-commit script and will fail CI. The CI output may be truncated, so you are encouraged to [install the pre-commit framework](https://pre-commit.com/) and run `pre-commit run detect-missing-i18n` to see which lines in your changes are missing i18n.
+Non-compliant HTML changes will be flagged by the `detect_missing_i18n` pre-commit script and fail CI. To see all affected lines locally, [install pre-commit](https://pre-commit.com/) and run `pre-commit run detect-missing-i18n`. See the [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html) for more information.
 
 If the i18n error or warning is a false positive, you may append `$# detect-missing-i18n-skip-line` to the end of your line ([example](https://github.com/internetarchive/openlibrary/pull/9428/files#diff-bca2a6fdc75087bace987c1ffb52482a8aa9777a653f9f5b18971218cf8638eaR35)). You may also insert a line above the detected error that only contains `$# detect-missing-i18n-skip-line` ([example](https://github.com/internetarchive/openlibrary/pull/9428/files#diff-bcf3ac61effa00d5a5e5e195cf8be38f6e11d3949e56d4474dd236c89bb01ae4R255)).
 
