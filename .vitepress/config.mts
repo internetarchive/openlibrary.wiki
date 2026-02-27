@@ -26,9 +26,9 @@ const vitePressConfigs = {
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [{ text: "Home", link: "/" }],
-    logo: "https://openlibrary.org/static/images/openlibrary-logo-tighter.svg",
+    // logo: "https://openlibrary.org/static/images/openlibrary-logo-tighter.svg", // Removing since it looks bad in dark mode
     search: { provider: "local" },
-    siteTitle: "Docs", // Used in the navbar on top left
+    siteTitle: "Open Library Docs", // Used in the navbar on top left
 
     socialLinks: [
       {
