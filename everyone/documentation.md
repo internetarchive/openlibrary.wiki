@@ -45,9 +45,9 @@ Here are examples for searching "solr":
 
 ## Where to Contribute New Content
 
-| Criteria                                                                                        | Recommended Contribution Location  |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Content closely related to code or technical operations                                         | Within the Open Library repository |
-| Content focused on readers of Open Library (e.g. editions vs works)                             | openlibrary.org                    |
-| Content related to onboarding, how things work, etc. that is relevant to technical contributors | GitHub Wiki                        |
-| Content that requires collaboration between multiple stakeholders                               | Google Docs                        |
+| Criteria                                                                     | Recommended Contribution Location  |
+| ---------------------------------------------------------------------------- | ---------------------------------- |
+| Content closely related to code or technical operations                      | Within the Open Library repository |
+| Content focused on readers of Open Library (e.g. editions vs works)          | openlibrary.org                    |
+| Content related to onboarding and contributor workflows for this docs portal | openlibrary-docs repository        |
+| Content that requires collaboration between multiple stakeholders            | Google Docs                        |

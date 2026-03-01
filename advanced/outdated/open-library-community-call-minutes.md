@@ -178,7 +178,7 @@ nealk
 ### Updates
 
 - openlibrary.php updated within petabox into production + developer modes to allow mocking of lending from within OpenLibrary
-- Updated <https://docs.openlibrary.org/developers/backend/Writing-Bots.html> page
+- Updated [/developers/backend/writing-bots.md](/developers/backend/writing-bots.md) page
 
 ## 2018-04-10 Community Call
 
@@ -324,7 +324,7 @@ Charles, Drini, Mek
   -- reactifying the open library experience on the refactor/beta branch
   -- exploring carousel designs
   -- confused widget (the call to action widget on editions and works pages)
-  -- You can find design resources [here](https://docs.openlibrary.org/designers/Design-Pattern-Library.html)!
+  -- You can find design resources [here](/designers/design-pattern-library.md)!
 - Charles Horn @charles
   -- Unorphaned 10,000 OL editions (attaching them to existing works). Work + Edition IDs still need to be imported into Archive.org. Maybe we can create an approved admin endpoint w/ baked-in s3 keys to update an edition's work/edition olid on Archive.org?
 - Mek @mek
@@ -511,7 +511,7 @@ Tuesday, 10:30am PDT
 - Detected bad Author merges
 - Recaptcha2; wants to allow people to more easily edit
 
-1. [Endpoints](https://docs.openlibrary.org/developers/backend/Endpoints.html) - contributing to document obscure endpoints (seeing which new APIs we need to build)
+1. [Route docs](https://dev.openlibrary.org/developers/routes) - contributing to document obscure endpoints (seeing which new APIs we need to build)
 2. Administrative Document - documenting processes & practices for merging works, etc.
 3. Updating openlibrary-client
 4. Cross-Linking Authors & Works (VIAF, Wikidata, OL) w/ David

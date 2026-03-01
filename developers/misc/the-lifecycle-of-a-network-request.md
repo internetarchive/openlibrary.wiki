@@ -35,7 +35,7 @@ This special [infogami](https://openlibrary.org/dev/docs/infogami) pattern appli
 
 ### Routing & Controllers
 
-Most [Endpoints](https://docs.openlibrary.org/developers/backend/Endpoints.html) on Open Library are explicitly defined by us in the [`plugins/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) directory, whose organization is described in depth by [this technical overview video](https://archive.org/embed/openlibrary-tour-2020/technical_overview.mp4?start=1017).
+Most routes on Open Library are explicitly defined by us in the [`plugins/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) directory, whose organization is described in depth by [this technical overview video](https://archive.org/embed/openlibrary-tour-2020/technical_overview.mp4?start=1017).
 
 In the case of our example, where the patron is requesting the `/home` page, the [Endpoints](https://docs.openlibrary.org/developers/backend/Endpoints.html) map shows us its corresponding controller is defined in [`plugins/openlibrary/home.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L94-L102).
 

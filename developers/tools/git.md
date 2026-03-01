@@ -218,9 +218,9 @@ A commit message should answer three primary questions:
 docker compose run --rm home make test
 ```
 
-When you submit your pull request, the [GitHub CI server](https://docs.openlibrary.org/developers/tools/pre-commit.html#the-github-ci-server) will automatically run a few more tests and formatting checks.
+When you submit your pull request, the [GitHub CI server](/developers/tools/pre-commit.md#the-github-ci-server) will automatically run a few more tests and formatting checks.
 
-If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](https://docs.openlibrary.org/developers/tools/pre-commit.html#running-pre-commit-locally-recommended).
+If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](/developers/tools/pre-commit.md#running-pre-commit-locally-recommended).
 
 **5. Push the branch:**
 

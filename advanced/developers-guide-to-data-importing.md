@@ -8,11 +8,11 @@ This documentation is intended for **developers** writing scripts to programmati
 > If you are a **librarian** and you want to add a new book catalog entry, refer to the guide on [Importing a Book Record Manually](https://openlibrary.org/librarians).
 
 > [!TIP]
-> If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](https://docs.openlibrary.org/The-Import-Pipeline.html) docs.
+> If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](/advanced/the-import-pipeline.md) docs.
 
 ## Import Options
 
-Many of the following options may require [applying for a `bot` account](https://docs.openlibrary.org/developers/backend/Writing-Bots.html#applying-for-a-bot-account) on openlibrary.org:
+Many of the following options may require [applying for a `bot` account](/developers/backend/writing-bots.md#applying-for-a-bot-account) on openlibrary.org:
 
 1. [Import by ISBN or ASIN](#import-by-isbn-or-asin)
 2. [Import by JSON](#importing-json)
@@ -164,9 +164,9 @@ This assumes you have a `cookies.txt` with your session cookie. See [API Authent
 
 1. Make sure your source data is archived and uploaded to <https://archive.org/details/ol_data>
 2. Add/register your source to the <https://openlibrary.org/dev/docs/data> document
-3. [Apply for a `bot` account](https://docs.openlibrary.org/developers/backend/Writing-Bots.html) with API access
+3. [Apply for a `bot` account](/developers/backend/writing-bots.md) with API access
 4. Create a new bot script for <https://github.com/internetarchive/openlibrary-bots> (each bot gets its own directory and contains a README so others in the future can see exactly how your data was imported)
-5. Follow the [Bots Getting Started instructions](https://docs.openlibrary.org/developers/backend/Writing-Bots.html#getting-started-rules) before running your bot.
+5. Follow the [Bots Getting Started instructions](/developers/backend/writing-bots.md#getting-started-rules) before running your bot.
 
 ## Historical Reference
 
@@ -389,7 +389,7 @@ Importing [whitenightsother00dostiala](https://archive.org/details/whitenightsot
 
 Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by ocaid.
 
-**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://docs.openlibrary.org/advanced/archive.org-↔-Open-Library-synchronisation.html). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
+**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](/advanced/archive-org-open-library-synchronisation.md). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
 ### Batch importing JSONL
 
@@ -436,7 +436,7 @@ type:
 urn_prefix: foo
 ```
 
-- save, and you should be ready to start importing MARCs using the following instructions: <https://docs.openlibrary.org/developers/backend/Endpoints.html#import-by-archiveorg-reference>
+- save, and you should be ready to start importing MARCs using the API guidance here: <https://openlibrary.org/developers/api>
 
 ### Goals
 
@@ -519,8 +519,8 @@ _.. notes written, pending .._
 ### Related resources
 
 - Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
-- <https://docs.openlibrary.org/advanced/Developer's-Guide-to-Data-Importing.html>
-- <https://docs.openlibrary.org/developers/backend/Endpoints.html#importing>
+- [/advanced/developers-guide-to-data-importing.md](/advanced/developers-guide-to-data-importing.md)
+- <https://openlibrary.org/developers/api>
 - <https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot>
 
 #### Historical -- we likely want to resume the intent of these efforts
