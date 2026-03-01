@@ -41,7 +41,7 @@ Guidance for working on the user interface:
 - **HTML Templates:**
   - [Work with HTML Templates (Frontend Guide)](frontend/Frontend-Guide.md#working-with-html)
   - [Asynchronously load Template Partials](frontend/Frontend-Guide#partials)
-  - [Internationalize (i18n) Templates](/1_Everyone/Internationalization.md)
+  - [Internationalize (i18n) Templates](/everyone/Internationalization.md)
 - **CSS & JavaScript:**
   - [Work with and build JS & CSS (Frontend Guide)](frontend/Frontend-Guide#css-js-and-html)
 - **Design Resources:**
@@ -83,9 +83,9 @@ Quick references for frequent tasks:
 Get involved with other contributors:
 
 - [Request a Slack Invite](https://openlibrary.org/volunteer)
-- [Attend Weekly Community Calls (Tues @ 9a PT)](/1_Everyone/Community-Call.md)
-- [Volunteer for a Fellowship](/1_Everyone/Fellowships.md)
-- [Apply for Google Summer of Code (GSoC)](/1_Everyone/Google-Summer-of-Code.md)
+- [Attend Weekly Community Calls (Tues @ 9a PT)](/everyone/Community-Call.md)
+- [Volunteer for a Fellowship](/everyone/Fellowships.md)
+- [Apply for Google Summer of Code (GSoC)](/everyone/Google-Summer-of-Code.md)
 
 ## Specific Feature Developer Guides
 

@@ -19,29 +19,29 @@ There are many ways to contribute to Open Library—no matter your background or
 ### Volunteer Your Time
 
 - **[Sign up as a volunteer](https://openlibrary.org/volunteer)** – Tell us about your interests and skills
-- **Join our weekly [Community Call](/1_Everyone/Community-Call.md)** – Every Tuesday at 9am PT on Zoom. Meet others, share what you're working on, and learn from the community
+- **Join our weekly [Community Call](/everyone/Community-Call.md)** – Every Tuesday at 9am PT on Zoom. Meet others, share what you're working on, and learn from the community
 - **Connect on Slack** – Join the conversation in our community chat (invite link sent after you sign up as a volunteer)
 
 ### Use Your Skills
 
 | Role            | What you'll do                                         | How to start                                                        |
 | --------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
-| **Translators** | Make Open Library accessible in more languages         | [Help translate](/1_Everyone/Internationalization.md) the website   |
+| **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/Internationalization.md) the website     |
 | **Designers**   | Improve the look and feel of Open Library              | [Explore the Design System](/3_Designers/Design-Pattern-Library.md) |
 | **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/2_Developers/)                        |
 | **Librarians**  | Improve catalog data, fix errors, organize information | [Visit the Librarians Portal](https://openlibrary.org/librarians)   |
 
 ### Extended Programs
 
-- **Open Library Fellowship** – Self-designed independent study with mentorship. [Apply here](/1_Everyone/Fellowships.md)
-- **Google Summer of Code** – Paid internships for students. [Learn more](/1_Everyone/Google-Summer-of-Code.md)
-- **Hacktoberfest** – Annual contribution event every October. [Join in](/1_Everyone/Hacktoberfest.md)
+- **Open Library Fellowship** – Self-designed independent study with mentorship. [Apply here](/everyone/Fellowships.md)
+- **Google Summer of Code** – Paid internships for students. [Learn more](/everyone/Google-Summer-of-Code.md)
+- **Hacktoberfest** – Annual contribution event every October. [Join in](/everyone/Hacktoberfest.md)
 
 ---
 
 ## Community Guidelines
 
-All contributors are expected to follow our [Code of Conduct](/1_Everyone/Code-of-Conduct.md). We strive to be welcoming, respectful, and inclusive.
+All contributors are expected to follow our [Code of Conduct](/everyone/Code-of-Conduct.md). We strive to be welcoming, respectful, and inclusive.
 
 ---
 

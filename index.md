@@ -12,7 +12,7 @@ hero:
 features:
   - title: Welcome 🏠
     details: Learn more about Open Library
-    link: "1_Everyone/"
+    link: "everyone/"
   - title: Developers 🧑‍💻
     details: Write some code
     link: "2_Developers/"
@@ -21,7 +21,7 @@ features:
     link: "3_Designers/Design-Pattern-Library"
   - title: Translators 🌍
     details: Add your language
-    link: "1_Everyone/Internationalization"
+    link: "everyone/Internationalization"
   - title: Librarians 📚
     details: Improve our catalogue
     link: "https://openlibrary.org/librarians"
