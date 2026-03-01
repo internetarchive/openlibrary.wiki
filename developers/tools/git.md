@@ -1,4 +1,4 @@
-# Git Cheat Sheet
+# Git
 
 ## Forking and Cloning the Open Library Repository
 

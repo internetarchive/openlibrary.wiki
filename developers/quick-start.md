@@ -478,7 +478,7 @@ Want to learn more? Check out these resources:
 
 ### Advanced Topics
 
-- [Testing Guide](misc/Testing.md) - How to write and run tests
+- [Testing Guide](tools/testing.md) - How to write and run tests
 - [Debugging and Profiling](/advanced/Debugging-and-Performance-Profiling.md) - Debug your code
 
 ## 💡 Tips for Success

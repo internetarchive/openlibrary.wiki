@@ -11,6 +11,7 @@ This section covers the tools we use to build and develop Open Library. Unlike t
 - [Docker](docker.md) - Containerized development environment setup
 - [Git Workflow](git.md) - Version control, branching, and pull request process
 - [Pre-Commit](pre-commit.md) - Local linting and code quality hooks
+- [Testing](testing.md) - Running and writing tests
 
 ## Local Development Setup
 

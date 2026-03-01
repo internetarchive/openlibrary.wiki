@@ -30,7 +30,7 @@ New to Open Library development? Start here:
   - [Use Git to work on an issue (Git Cheat Sheet)](tools/git.md)
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
-  - [Test your code](misc/Testing)
+  - [Test your code](tools/testing)
   - [Debug & Profile your code](/advanced/Debugging-and-Performance-Profiling)
 
 ## Understanding the Codebase
