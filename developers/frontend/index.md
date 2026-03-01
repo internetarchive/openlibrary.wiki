@@ -12,7 +12,7 @@ These guides help you understand and work on Open Library's frontend.
 
 ## Getting Started
 
-- [Frontend Guide](./Frontend-Guide.md) — Start here for an overview of all frontend topics
+- [Frontend Guide](./frontend-guide.md) — Start here for an overview of all frontend topics
 
 ## Deep Dives
 

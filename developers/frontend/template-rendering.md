@@ -2,7 +2,7 @@
 
 This guide is part of the Frontend Guide series. It provides a deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see.
 
-For an overview of all frontend topics (CSS, JavaScript, components, build process), see the [Frontend Guide](./Frontend-Guide.md).
+For an overview of all frontend topics (CSS, JavaScript, components, build process), see the [Frontend Guide](./frontend-guide.md).
 
 ## Prerequisites
 
@@ -114,4 +114,4 @@ Based on this guide, you should now be able to:
 
 To learn where to add `render_template(...)` code and how to connect a URL to a response, see the [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme).
 
-For other frontend topics, return to the [Frontend Guide](/developers/frontend/Frontend-Guide.md).
+For other frontend topics, return to the [Frontend Guide](/developers/frontend/frontend-guide.md).

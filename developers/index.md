@@ -47,12 +47,12 @@ Learn how the Open Library application is structured:
 Guidance for working on the user interface:
 
 - **HTML Templates:**
-  - [Work with HTML Templates (Frontend Guide)](frontend/Frontend-Guide.md#working-with-html)
+  - [Work with HTML Templates (Frontend Guide)](frontend/frontend-guide.md#working-with-html)
   - [Template Rendering Guide (deep dive)](frontend/template-rendering.md)
-  - [Asynchronously load Template Partials](frontend/Frontend-Guide#partials)
+  - [Asynchronously load Template Partials](frontend/frontend-guide.md#partials)
   - [Internationalize (i18n) Templates](/everyone/internationalization.md)
 - **CSS & JavaScript:**
-  - [Work with and build JS & CSS (Frontend Guide)](frontend/Frontend-Guide#css-js-and-html)
+  - [Work with and build JS & CSS (Frontend Guide)](frontend/frontend-guide.md#css-js-and-html)
 - **Design Resources:**
   - [Refer to our Design Pattern Library](/designers/Design-Pattern-Library.md)
   - [Explore the Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
