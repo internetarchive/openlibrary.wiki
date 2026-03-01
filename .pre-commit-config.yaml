@@ -19,13 +19,11 @@ repos:
     hooks:
       - id: prettier
         types_or: [markdown]
-
-  # I don't know why but this won't work, it just hangs
-  # - repo: local
-  #   hooks:
-  #     - id: docs-build
-  #       name: Build Documentation
-  #       entry: npx vitepress build
-  #       language: system
-  #       verbose: true
-  #       pass_filenames: false
+  - repo: local
+    hooks:
+      - id: docs-build
+        name: Build Documentation
+        entry: bash -lc 'CI=1 npm run -s docs:build'
+        language: system
+        pass_filenames: false
+        verbose: true
