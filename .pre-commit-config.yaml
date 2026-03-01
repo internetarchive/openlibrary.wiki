@@ -37,11 +37,11 @@ repos:
       - id: check-empty-files
       - id: check-duplicate-files
         args: ["--exclude", "\\.vitepress/"]
-  # - repo: local
-  #   hooks:
-  #     - id: docs-build
-  #       name: Build Documentation
-  #       entry: bash -lc 'CI=1 npm run -s docs:build'
-  #       language: system
-  #       pass_filenames: false
-  #       verbose: true
+  - repo: local
+    hooks:
+      - id: docs-build
+        name: Build Documentation
+        entry: bash -lc 'CI=1 npm run -s docs:build'
+        language: system
+        pass_filenames: false
+        verbose: true
