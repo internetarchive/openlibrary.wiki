@@ -9,17 +9,25 @@ Welcome to the Open Library Handbook! This guide provides developers with the in
 > [!TIP]
 > **New to Open Library?** Start with our [Quick Start Guide](quick-start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
 
+## Development Tools
+
+Guides for the tools we use to build Open Library:
+
+- [Development Tools Overview](tools/index.md) - IDE setup, local dev configuration
+- [Docker](tools/docker.md) - Containerized development environment
+- [Git Workflow](tools/git.md) - Version control and PR process
+- [Pre-Commit](tools/pre-commit.md) - Local linting and code quality checks
+
 ## Getting Started
 
 New to Open Library development? Start here:
 
 - **Set Up Your Environment:**
-  - [Install Open Library using Docker](docker)
-  - [Troubleshooting Docker setup](https://github.com/internetarchive/openlibrary/tree/master/docker#welcome-to-the-docker-installation-guide-for-open-library-developers)
+  - [Troubleshooting Docker setup](tools/docker.md)
 - **Find Your First Task:**
   - [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 - **Version Control & Workflow:**
-  - [Use Git to work on an issue (Git Cheat Sheet)](Git-Cheat-Sheet.md)
+  - [Use Git to work on an issue (Git Cheat Sheet)](tools/git.md)
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
   - [Test your code](misc/Testing)

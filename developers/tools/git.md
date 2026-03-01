@@ -125,7 +125,7 @@ If not, read on!
 
 Your master or working branch may get out-of-sync. In general, **do not use VSCODE or GITHUB MERGE** to resolve merge conflicts. Here are some commands to run for common out-of-sync situations:
 
-(Note: You check the status of your branch by running `git status` or going to `github.com/your-username/openlibrary`)
+(Note: you check the status of your branch by running `git status` or going to `github.com/your-username/openlibrary`)
 
 **Local master is behind upstream master**
 ![OL_Git_UnsyncedMaster](https://github.com/internetarchive/openlibrary/assets/79802377/80fe990e-72be-4eff-beb2-b4ad7f888378)
@@ -165,7 +165,7 @@ If rebasing your branch fails or provokes merge conflicts, see [Troubleshooting 
 
 When you're done working and try to push your branch with `git push origin HEAD`, you may encounter the following error:
 
-<img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/8eaa623b-eff9-4d81-8099-e40bfea732de">
+<img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/4f546ed0-02ed-4f34-8b98-91361e660768">
 
 This usually means that, as a result of the rebase, you'll need to force push\* your updates:
 
@@ -218,9 +218,9 @@ A commit message should answer three primary questions:
 docker compose run --rm home make test
 ```
 
-When you submit your pull request, the [GitHub CI server](https://docs.openlibrary.org/developers/Pre-Commit.html#the-github-ci-server) will automatically run a few more tests and formatting checks.
+When you submit your pull request, the [GitHub CI server](https://docs.openlibrary.org/developers/tools/pre-commit.html#the-github-ci-server) will automatically run a few more tests and formatting checks.
 
-If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](https://docs.openlibrary.org/developers/Pre-Commit.html#running-pre-commit-locally-recommended).
+If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](https://docs.openlibrary.org/developers/tools/pre-commit.html#running-pre-commit-locally-recommended).
 
 **5. Push the branch:**
 
@@ -272,7 +272,7 @@ git push origin HEAD
 
 **Note:** When trying to push you may see a warning like the following:
 
-<img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/140550988/4f546ed0-02ed-4f34-8b98-91361e660768">
+<img width="571" alt="OL_Failed_Push" src="https://github.com/internetarchive/openlibrary/assets/79802377/4f546ed0-02ed-4f34-8b98-91361e660768">
 
 This usually means you need to _force-push_ your changes as a result of the rebase:
 
@@ -338,7 +338,7 @@ git switch your-branch
 git push -f origin HEAD
 ```
 
-If you can see that the extra commits are now gone, you're good to go. If not, this means that you'll need to manually remove the unneeded commits from your branch, like so:
+If you can see that the extra commits are now gone, you're good to go. If not, this means that you will need to manually remove the unneeded commits from your branch, like so:
 
 1. Switch to the correct branch and run the following command. If using VSCode, it's recommended that you do this in the [built-in terminal](https://code.visualstudio.com/docs/terminal/basics) to ensure that the next few steps also happen in VSCode.
 
@@ -420,7 +420,7 @@ git push -f origin HEAD
 
 If your commit involves adding, removing or altering text that will be visible to the user and is properly internationalized, an update of the translation template file will be automatically bundled in with your changes via `pre-commit`.
 
-To learn more, see [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html).
+To learn more, see [Pre-Commit Guide](pre-commit.md).
 
 ### Could Not Read from Remote Repository
 
@@ -531,13 +531,13 @@ pick 23961be Clean up trailing whitespace
 
 If you decide you want to cancel the rebase, delete everything, and then save. That tells `git` to do nothing.
 
-To continue with the rebase, save the file. `git` will then replay all the instructions/commits in that file. If there is a conflict, it will pause to let you fix them. See [Manual Merge Conflict Resolution](#manual-merge-conflict-resolution).
+To continue with the rebase, save the file. `git` will then replay all the instructions/commits in that file. If there's a conflict, it will pause to let you fix them. See [Manual Merge Conflict Resolution](#manual-merge-conflict-resolution).
 
 ## Pre-commit and the GitHub CI
 
 To automatically ensure that certain formatting practices are maintained throughout the codebase, and that any incoming pull requests pass a set of requisite JavaScript and Python checks, Open Library uses GitHub's Continuous Integration (CI) Server with a set of [`pre-commit` hooks](https://pre-commit.com/) to run a series of automated checks on incoming PRs.
 
-For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html).
+For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](pre-commit.md).
 
 ## Tips on Code Reviews
 

@@ -1,5 +1,5 @@
 <script setup>
-import { data } from '../.vitepress/docker.data.mts'
+import { data } from '../../.vitepress/docker.data.mts'
 </script>
 
 # Docker

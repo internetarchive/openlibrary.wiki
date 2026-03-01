@@ -88,7 +88,7 @@ cd openlibrary
 ```
 
 > [!IMPORTANT]
-> Use `git@` (SSH) not `https://` - otherwise git submodules won't work properly. If you cloned with https by mistake, [fix it here](Git-Cheat-Sheet#modifying-a-repository-wrongly-cloned-with-https-or-one-that-is-missing-the-infogami-module).
+> Use `git@` (SSH) not `https://` - otherwise git submodules won't work properly. If you cloned with https by mistake, [fix it here](tools/git.md#modifying-a-repository-wrongly-cloned-with-https-or-one-that-is-missing-the-infogami-module).
 
 #### Step 3: Verify submodules are loaded
 
@@ -466,8 +466,8 @@ Want to learn more? Check out these resources:
 
 ### Getting Started
 
-- [Installation Guide](docker.md) - Detailed Docker setup
-- [Git Cheat Sheet](Git-Cheat-Sheet.md) - Comprehensive Git reference
+- [Installation Guide](tools/docker.md) - Detailed Docker setup
+- [Git Cheat Sheet](tools/git.md) - Comprehensive Git reference
 - [Contributing Guide](CONTRIBUTING.md) - Contribution guidelines and best practices
 
 ### Understanding the Codebase

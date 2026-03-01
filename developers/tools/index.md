@@ -1,30 +1,30 @@
-# Local Development Experience
-
-This guide covers optional tools and configurations to improve your local development workflow beyond the minimum requirements of Git and Docker.
-
+---
+order: 3
 ---
 
-## Pre-commit Hooks
+# Development Tools
 
-Pre-commit hooks are scripts that run automatically before you create a commit. They help ensure code quality and consistency by running checks like linters and formatters, preventing errors from being committed to the repository.
+This section covers the tools we use to build and develop Open Library. Unlike the [Developers Handbook](index.md), which explains how the application works, these guides focus on the tools, workflows, and configurations that help you write, test, and contribute code.
 
-Our project's pre-commit configuration and setup instructions are documented in our Pre-Commit Guide.
+## Available Tools
 
-**➡️ See [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html) for setup instructions.**
+- [Docker](docker.md) - Containerized development environment setup
+- [Git Workflow](git.md) - Version control, branching, and pull request process
+- [Pre-Commit](pre-commit.md) - Local linting and code quality hooks
 
----
+## Local Development Setup
 
-## Visual Studio Code (VS Code) Setup
+### Visual Studio Code (VS Code) Setup
 
 The following instructions help you configure VS Code for an optimal experience with this project.
 
-### Auto-formatting LESS/CSS with Prettier
+#### Auto-formatting LESS/CSS with Prettier
 
 This setup configures VS Code to automatically format `.less` files on save, ensuring consistent styling across the project.
 
 > **Important:** Currently, this project only uses Prettier for `.less` files. This configuration is scoped accordingly to prevent accidentally reformatting other files.
 
-#### 1. Install Project Dependencies
+##### 1. Install Project Dependencies
 
 If you haven't already, install the necessary npm packages, including Prettier:
 
@@ -32,13 +32,13 @@ If you haven't already, install the necessary npm packages, including Prettier:
 npm install --no-audit
 ```
 
-#### 2. Install the Prettier Extension
+##### 2. Install the Prettier Extension
 
 1. Open the **Extensions** view in VS Code (Ctrl+Shift+X or ⌘+Shift+X).
 2. Search for `Prettier`.
 3. Install the official extension with 58 million installs.
 
-#### 3. Configure the Extension for This Workspace
+##### 3. Configure the Extension for This Workspace
 
 We recommend disabling the extension globally and enabling it only for this workspace. This prevents it from reformatting code in other projects that may not use Prettier.
 
@@ -46,7 +46,7 @@ We recommend disabling the extension globally and enabling it only for this work
 2. Select **Disable** to turn it off globally.
 3. Select **Enable (Workspace)** to activate it only for this project.
 
-#### 4. Enable Format on Save for LESS Files
+##### 4. Enable Format on Save for LESS Files
 
 1. Open the workspace settings file. The easiest way is to open the VS Code command palette (Ctrl+Shift+P or ⌘+Shift+P), type `Open Workspace Settings (JSON)`, and press Enter.
 
