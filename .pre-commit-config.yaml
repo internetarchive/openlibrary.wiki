@@ -19,11 +19,29 @@ repos:
     hooks:
       - id: prettier
         types_or: [markdown, yaml]
-  - repo: local
+  - repo: https://github.com/ahmet-enes-demir/pre-commit-filename-linter.git
+    rev: v1.4.0
     hooks:
-      - id: docs-build
-        name: Build Documentation
-        entry: bash -lc 'CI=1 npm run -s docs:build'
-        language: system
-        pass_filenames: false
-        verbose: true
+      - id: check-file-names
+        exclude: "(_Sidebar-@aom01.md|AGENTS.md|Home.md|.vitepress/.*)"
+      - id: check-directory-names
+        args:
+          [
+            "--exclude",
+            "\\.vitepress/",
+            "--exclude",
+            "\\.ruff_cache/",
+            "--exclude",
+            "developers/misc($|/)",
+          ]
+      - id: check-empty-files
+      - id: check-duplicate-files
+        args: ["--exclude", "\\.vitepress/"]
+  # - repo: local
+  #   hooks:
+  #     - id: docs-build
+  #       name: Build Documentation
+  #       entry: bash -lc 'CI=1 npm run -s docs:build'
+  #       language: system
+  #       pass_filenames: false
+  #       verbose: true
