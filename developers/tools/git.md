@@ -428,7 +428,7 @@ git push -f origin HEAD
 
 If your commit involves adding, removing or altering text that will be visible to the user and is properly internationalized, an update of the translation template file will be automatically bundled in with your changes via `pre-commit`.
 
-To learn more, see [Pre-Commit Guide](pre-commit.md).
+To learn more, see [Pre-Commit Guide](/developers/tools/pre-commit.md).
 
 ### Could Not Read from Remote Repository
 

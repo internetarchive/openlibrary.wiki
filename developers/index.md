@@ -38,7 +38,7 @@ New to Open Library development? Follow this order:
 
 Learn how the Open Library application is structured:
 
-- [Trace the **step-by-step** Lifecycle of a Network Request](misc/the-lifecycle-of-a-network-request)
+- [Trace the **step-by-step** Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md)
 - [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
 - [Understand Infogami](https://openlibrary.org/dev/docs/infogami)
 - [Review the Tech Stack](https://openlibrary.org/about/tech)
@@ -48,12 +48,12 @@ Learn how the Open Library application is structured:
 Guidance for working on the user interface:
 
 - **HTML Templates:**
-  - [Work with HTML Templates (Frontend Guide)](frontend/frontend-guide.md#working-with-html)
-  - [Template Rendering Guide (deep dive)](frontend/template-rendering.md)
-  - [Asynchronously load Template Partials](frontend/frontend-guide.md#partials)
+  - [Work with HTML Templates (Frontend Guide)](/developers/frontend/frontend-guide.md#working-with-html)
+  - [Template Rendering Guide (deep dive)](/developers/frontend/template-rendering.md)
+  - [Asynchronously load Template Partials](/developers/frontend/frontend-guide.md#partials)
   - [Internationalize (i18n) Templates](/everyone/internationalization.md)
 - **CSS & JavaScript:**
-  - [Work with and build JS & CSS (Frontend Guide)](frontend/frontend-guide.md#css-js-and-html)
+  - [Work with and build JS & CSS (Frontend Guide)](/developers/frontend/frontend-guide.md#css-js-and-html)
 - **Design Resources:**
   - [Refer to our Design Pattern Library](/designers/design-pattern-library.md)
   - [Explore the Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
@@ -63,10 +63,10 @@ Guidance for working on the user interface:
 Information for server-side development:
 
 - **Data & Search:**
-  - [Understand our Database Model (DDL)](backend/understanding-the-data-model.md)
+  - [Understand our Database Model (DDL)](/developers/backend/understanding-the-data-model.md)
   - [Work with the Solr search engine](/advanced/solr.md)
   - [Work on the Import Pipeline](/advanced/developers-guide-to-data-importing.md)
-  - [Write Librarian Bots](backend/writing-bots.md)
+  - [Write Librarian Bots](/developers/backend/writing-bots.md)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
   - [Diagram the Production Architecture](/advanced/production-service-architecture.md)
@@ -75,17 +75,17 @@ Information for server-side development:
 
 Tips for local development:
 
-- [Import production data into your local environment](misc/loading-production-book-data.md)
-- [Login as admin in your local environment](CONTRIBUTING.md#logging-in-as-admin)
+- [Import production data into your local environment](/developers/misc/loading-production-book-data.md)
+- [Login as admin in your local environment](/developers/CONTRIBUTING.md#logging-in-as-admin)
 - [Create new users locally](/advanced/creating-and-logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
 
 ## Common Coding Recipes & Techniques
 
 Quick references for frequent tasks:
 
-- [Lookup Common Recipes](misc/coding-recipes.md)
+- [Lookup Common Recipes](/developers/misc/coding-recipes.md)
   - [Use cache](/advanced/using-cache.md)
-  - [Work with cookies](misc/coding-recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
+  - [Work with cookies](/developers/misc/coding-recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
   - [Fetch data efficiently from the database](/developers/misc/coding-recipes.md#fetching-things-in-bulk)
 
 ## Participating in the Community

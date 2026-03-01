@@ -88,7 +88,7 @@ cd openlibrary
 ```
 
 > [!IMPORTANT]
-> Use `git@` (SSH) not `https://` - otherwise git submodules won't work properly. If you cloned with https by mistake, [fix it here](tools/git.md#modifying-a-repository-wrongly-cloned-with-https-or-one-that-is-missing-the-infogami-module).
+> Use `git@` (SSH) not `https://` - otherwise git submodules won't work properly. If you cloned with https by mistake, [fix it here](/developers/tools/git.md#modifying-a-repository-that-was-incorrectly-cloned-using-https-or-is-missing-the-infogami-module).
 
 #### Step 3: Verify submodules are loaded
 
@@ -373,10 +373,10 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 ### Learn More
 
-- [Frontend Guide](frontend/frontend-guide.md) - Work on UI/UX
-- [Template Rendering Guide](frontend/template-rendering.md) - Deep dive into server-side template rendering
-- [Lifecycle of a Network Request](misc/the-lifecycle-of-a-network-request.md) - Full request flow through the application
-- [Backend Documentation](backend/understanding-the-data-model.md) - Database and APIs
+- [Frontend Guide](/developers/frontend/frontend-guide.md) - Work on UI/UX
+- [Template Rendering Guide](/developers/frontend/template-rendering.md) - Deep dive into server-side template rendering
+- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - Full request flow through the application
+- [Backend Documentation](/developers/backend/understanding-the-data-model.md) - Database and APIs
 - [Coding Recipes](/developers/misc/coding-recipes.md) - Quick solutions to common tasks
 
 ### Join the Community
@@ -467,19 +467,19 @@ Want to learn more? Check out these resources:
 
 ### Getting Started
 
-- [Installation Guide](tools/docker.md) - Detailed Docker setup
-- [Git Cheat Sheet](tools/git.md) - Comprehensive Git reference
-- [Contributing Guide](CONTRIBUTING.md) - Contribution guidelines and best practices
+- [Installation Guide](/developers/tools/docker.md) - Detailed Docker setup
+- [Git Cheat Sheet](/developers/tools/git.md) - Comprehensive Git reference
+- [Contributing Guide](/developers/CONTRIBUTING.md) - Contribution guidelines and best practices
 
 ### Understanding the Codebase
 
-- [Lifecycle of a Network Request](misc/the-lifecycle-of-a-network-request.md) - How requests flow through the app
-- [Frontend Guide](frontend/frontend-guide.md) - HTML, CSS, JavaScript, and Vue
-- [Backend Documentation](backend/general.md) - Database and data model
+- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - How requests flow through the app
+- [Frontend Guide](/developers/frontend/frontend-guide.md) - HTML, CSS, JavaScript, and Vue
+- [Backend Documentation](/developers/backend/general.md) - Database and data model
 
 ### Advanced Topics
 
-- [Testing Guide](tools/testing.md) - How to write and run tests
+- [Testing Guide](/developers/tools/testing.md) - How to write and run tests
 - [Debugging and Profiling](/advanced/debugging-and-performance-profiling.md) - Debug your code
 
 ## 💡 Tips for Success
@@ -493,4 +493,4 @@ Want to learn more? Check out these resources:
 
 **Ready to make a difference? Let's build a better library, together!** 📚✨
 
-[Back to Developers Handbook](index.md)
+[Back to Developers Handbook](/developers/index.md)

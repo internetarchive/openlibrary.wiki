@@ -4,14 +4,14 @@ order: 3
 
 # Development Tools
 
-This section covers the tools we use to build and develop Open Library. Unlike the [Developers Handbook](index.md), which explains how the application works, these guides focus on the tools, workflows, and configurations that help you write, test, and contribute code.
+This section covers the tools we use to build and develop Open Library. Unlike the [Developers Handbook](/developers/index.md), which explains how the application works, these guides focus on the tools, workflows, and configurations that help you write, test, and contribute code.
 
 ## Available Tools
 
-- [Docker](docker.md) - Containerized development environment setup
-- [Git Workflow](git.md) - Version control, branching, and pull request process
-- [Pre-Commit](pre-commit.md) - Local linting and code quality hooks
-- [Testing](testing.md) - Running and writing tests
+- [Docker](/developers/tools/docker.md) - Containerized development environment setup
+- [Git Workflow](/developers/tools/git.md) - Version control, branching, and pull request process
+- [Pre-Commit](/developers/tools/pre-commit.md) - Local linting and code quality hooks
+- [Testing](/developers/tools/testing.md) - Running and writing tests
 
 ## Local Development Setup
 

@@ -2,7 +2,7 @@
 
 This guide is part of the Frontend Guide series. It provides a deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see.
 
-For an overview of all frontend topics (CSS, JavaScript, components, build process), see the [Frontend Guide](./frontend-guide.md).
+For an overview of all frontend topics (CSS, JavaScript, components, build process), see the [Frontend Guide](/developers/frontend/frontend-guide.md).
 
 ## Prerequisites
 

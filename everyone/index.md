@@ -28,7 +28,7 @@ There are many ways to contribute to Open Library—no matter your background or
 | --------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
 | **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/internationalization.md) the website   |
 | **Designers**   | Improve the look and feel of Open Library              | [Explore the Design System](/designers/design-pattern-library.md) |
-| **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/developers/)                        |
+| **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/developers/index.md)                |
 | **Librarians**  | Improve catalog data, fix errors, organize information | [Visit the Librarians Portal](https://openlibrary.org/librarians) |
 
 ### Extended Programs
