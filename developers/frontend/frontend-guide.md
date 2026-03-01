@@ -2,20 +2,22 @@
 
 Welcome to the Front-End Guide for Open Library, a primer for making front-end changes to the openlibrary.org website.
 
-- [File Organization Overview](#file-organization-overview)
-- [Build Process](#build-process)
-- [Working with CSS](#working-with-css)
-- [Working with HTML](#working-with-html)
-- [Working with JavaScript](#working-with-javascript)
-- [Routing and Templates](#routing-and-templates)
-- [Components](#components)
-- [URL Routing](#url-routing)
-- [The Lifecycle of a Network Request](#the-lifecycle-of-a-network-request)
-- [Adding a new Router](#adding-a-new-router)
-- [Partials](#partials)
-- [Browser Support](#browser-support)
+This guide is for contributors making UI changes to templates, CSS, JavaScript, and frontend architecture. It is intentionally comprehensive and organized for both first-time and returning contributors.
 
-## File Organization Overview
+Prerequisite: complete [Quick Start](/developers/quick-start.md) before using this guide.
+
+## Start Here (Minimum Steps)
+
+1. Start your local environment via [Quick Start](/developers/quick-start.md).
+2. Read [Build Process](#build-process) and run the relevant build/watch command for your change type.
+3. Follow one core workflow:
+   - Working with CSS
+   - Working with HTML
+   - Working with JavaScript
+4. Use [URL Routing](#url-routing) and [Routing and Templates](#routing-and-templates) when you need to trace handlers and templates.
+5. Before opening a PR, review [Browser Support](#browser-support).
+
+## Architecture and Rendering
 
 - **assets**: css in /static/css and js in /openlibrary/plugins/openlibrary/js
 - **models**: `/openlibrary/core/` and `/openlibrary/plugins/upstream/models.py`, data + ORM
@@ -26,7 +28,9 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 {{macros()}}
 ```
 
-## Build Process
+## Core Development Loops
+
+### Build Process
 
 During local development, after making edits to CSS or JS, re-compile the build/static assets using one of the following methods.
 

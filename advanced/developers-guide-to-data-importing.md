@@ -10,7 +10,16 @@ This documentation is intended for **developers** writing scripts to programmati
 > [!TIP]
 > If you're a **maintainer** and you want to learn more about how to work on the import system, please refer to the [Import Pipeline](/advanced/the-import-pipeline.md) docs.
 
-## Import Options
+## Start Here
+
+Use this order:
+
+1. Review import paths in [Import Options Summary](#import-options-summary).
+2. Pick an operational method from [Operational Import Methods](#operational-import-methods).
+3. Set up authentication via [Authentication Patterns](#authentication-patterns).
+4. Review caveats in [Troubleshooting / Caveats](#troubleshooting--caveats).
+
+### Import Options Summary
 
 Many of the following options may require [applying for a `bot` account](/developers/backend/writing-bots.md#applying-for-a-bot-account) on openlibrary.org:
 
@@ -21,7 +30,9 @@ Many of the following options may require [applying for a `bot` account](/develo
 5. [Import by MARC](#marc-records)
 6. _ONIX and OPDS coming soon_
 
-## Import by ISBN or ASIN
+## Operational Import Methods
+
+### Import by ISBN or ASIN
 
 > [!NOTE]
 > As of 2025-03, its possible the Bookworm (i.e. affiliate) Service is not enabled for importing by ISBN. Check with staff if you have questions.
@@ -37,7 +48,7 @@ If you know the ISBN or [ASIN](https://en.wikipedia.org/wiki/Amazon_Standard_Ide
 2. If no matching edition is found, the `import_item` table will be checked for `staged` entries that match, an import will be attempted based on that match, and a new edition if any will be returned;
 3. Finally, if no matches have been found yet, Bookworm (the "affiliate-server") will be queried for matches; if a match is found, the associated metadata is `staged` for import at a later date. At this step the server will simply reply that the page, `/isbn/<some isbn>`, does not exist. If `high_priority=true` is passed with the query to `/isbn` (e.g. (`/isbn/1234567890?high_priority=true`), then an import will be attempted and the resulting edition returned, if any.
 
-## Importing JSON
+### Importing JSON
 
 The JSON Import API is the most common and flexible way for sufficiently privileged Open Library accounts to import a book into the Open Library. This is achieved by performing an **authenticated** POST with a JSON payload that matches our [book schema](https://github.com/internetarchive/openlibrary-client/blob/master/olclient/schemata/import.schema.json) to the `/api/import` endpoint. Any developer can (and should) first test their import scripts locally by POSTing the same JSON to their local development server at <http://localhost:8080/api/import>.
 
@@ -157,7 +168,7 @@ This assumes you have a `cookies.txt` with your session cookie. See [API Authent
 {"authors": [{"key": "/authors/OL15A", "name": "Author McAuthor", "status": "created"}], "success": true, "edition": {"key": "/books/OL19M", "status": "created"}, "work": {"key": "/works/OL9W", "status": "created"}}
 ```
 
-## Procedure for Bulk Imports
+### Procedure for Bulk Imports
 
 > [!WARNING]
 > This section needs to be updated to reflect our new `batch-importing` system.
@@ -168,16 +179,7 @@ This assumes you have a `cookies.txt` with your session cookie. See [API Authent
 4. Create a new bot script for <https://github.com/internetarchive/openlibrary-bots> (each bot gets its own directory and contains a README so others in the future can see exactly how your data was imported)
 5. Follow the [Bots Getting Started instructions](/developers/backend/writing-bots.md#getting-started-rules) before running your bot.
 
-## Historical Reference
-
-Watch [this video by @hornc](https://archive.org/details/openlibrary-tour-2020/openlibrary-book-imports-2018.ogv) about the foundations of our import pipeline.
-
-Here's a list of sourced we've historically imported. Many of the data sets themselves are archived within the `https://archive.org/details/ol_data` collection.
-
-- <https://openlibrary.org/dev/docs/data> - a list of major sources we've imported
-- <https://openlibrary.org/about/help>
-
-## API Authentication for Imports
+## Authentication Patterns
 
 If you're trying to write a script which uses the import API endpoints on Open Library to import book data, your script will need to first perform authentication.
 
@@ -188,7 +190,9 @@ The manner of your app's authentication depends:
 
 The API examples below assume you have followed the directions in this section to do whatever steps are necessary for authentication.
 
-## NEEDS CLEANUP
+## Troubleshooting / Caveats
+
+### Legacy Notes (Needs Cleanup)
 
 ### Python and `requests`
 
@@ -258,7 +262,7 @@ localhost       FALSE   /       FALSE   0       pd
 
 Once this is done, call `curl` with `-b cookies.txt` to use the cookie.
 
-## Import APIs
+## Import APIs and Workflow References
 
 ### Submitting ISBNs in Bulk (not currently an option)
 
@@ -310,7 +314,7 @@ See #3 on [Batch import by JSONL](#batch-importing-jsonl) above.
 
 #### Direct Import by OCAID
 
-If you are sufficiently privileged, you can import an Archive.org id into Open Library using the <https://openlibrary.org/api/import/ia> endpoint (which will require [authentication](developers-guide-to-data-importing#api-authentication-for-imports)). This endpoint works both on production and in the local development environment, with the development endpoint being located at <http://localhost:8080/api/import/ia>.
+If you are sufficiently privileged, you can import an Archive.org id into Open Library using the <https://openlibrary.org/api/import/ia> endpoint (which will require [authentication](#authentication-patterns)). This endpoint works both on production and in the local development environment, with the development endpoint being located at <http://localhost:8080/api/import/ia>.
 
 The code for this endpoint is found within the `ia_importapi` class within [`openlibrary/plugins/importapi/code.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py).
 
@@ -321,7 +325,7 @@ By default, the only required argument is `identifier`, which specifies the `oca
 
 ##### JavaScript import using `fetch`
 
-Once you have [authenticated](developers-guide-to-data-importing#api-authentication-for-imports) and logged into the relevant account on production/development via the web browser in which you're running the JavaScript, you can import an ocaid using the following recipe:
+Once you have [authenticated](#authentication-patterns) and logged into the relevant account on production/development via the web browser in which you're running the JavaScript, you can import an ocaid using the following recipe:
 
 Note: for a production import, simply change the URL to `https://openlibrary.org/api/import/ia`.
 
@@ -437,6 +441,17 @@ urn_prefix: foo
 ```
 
 - save, and you should be ready to start importing MARCs using the API guidance here: <https://openlibrary.org/developers/api>
+
+## Historical Context and Long-Term Planning
+
+### Historical Reference
+
+Watch [this video by @hornc](https://archive.org/details/openlibrary-tour-2020/openlibrary-book-imports-2018.ogv) about the foundations of our import pipeline.
+
+Here's a list of sources we've historically imported. Many of the data sets themselves are archived within the `https://archive.org/details/ol_data` collection.
+
+- <https://openlibrary.org/dev/docs/data> - a list of major sources we've imported
+- <https://openlibrary.org/about/help>
 
 ### Goals
 
@@ -557,6 +572,13 @@ _Penguin Books_
 
 _Google Books_
 <https://developers.google.com/books/docs/v1/getting_started>
+
+## References
+
+- [Import Pipeline](/advanced/the-import-pipeline.md)
+- [Writing Bots](/developers/backend/writing-bots.md)
+- [Open Library API docs](https://openlibrary.org/developers/api)
+- [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
 
 _OCLC Worldcat Book Lookup_
 <https://platform.worldcat.org/api-explorer/apis/Classify/ClassificationResource/Search>

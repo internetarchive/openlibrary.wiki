@@ -1,6 +1,22 @@
 # Git
 
-## Forking and Cloning the Open Library Repository
+This guide is for contributors working on Open Library pull requests. It covers the standard day-to-day workflow first, then troubleshooting and advanced git operations.
+
+Prerequisites: complete [Quick Start](/developers/quick-start.md) and ensure your local Open Library repository is set up.
+
+## Git Workflow (Start Here)
+
+### Quick Workflow Checklist
+
+1. Sync `master` with `upstream` using [Canonical Sync Commands](#canonical-sync-commands).
+2. Create or switch to your working branch.
+3. Make and test your changes.
+4. Push your branch and open a pull request.
+5. If your PR needs updates, repeat from step 1 and rebase.
+
+## Detailed Workflow
+
+### Forking and Cloning the Open Library Repository
 
 ### Fork the Open Library repository
 
@@ -66,14 +82,14 @@ git rm --cached -r .  # Don't forget the "."
 git reset --hard      # You will almost certainly need to use git-bash as administrator for this.
 ```
 
-## Add 'upstream' repo to list of remotes
+### Add 'upstream' repo to list of remotes
 
 ```sh
 cd openlibrary
 git remote add upstream https://github.com/internetarchive/openlibrary.git
 ```
 
-## Verify the new remote named 'upstream'
+### Verify the new remote named 'upstream'
 
 ```sh
 $ git remote -v
@@ -85,7 +101,9 @@ upstream        https://github.com/internetarchive/openlibrary.git (push)
 
 Note that `origin` is `git@`. If it is not, see [Forking and Cloning the Open Library Repository](#forking-and-cloning-the-open-library-repository).
 
-## Working on Your Branch
+### Working on Your Branch
+
+#### Canonical Sync Commands
 
 Because new commits are frequently merged into the Open Library repository, it's important to make sure that the branch you're working on is up to date with the upstream `master` version.
 
@@ -112,7 +130,7 @@ git switch existing-branch-name
 git rebase master
 ```
 
-\***Note:** Rebasing is the equivalent of "lifting" all the commits in your branch, and placing them on top of the latest master. It effectively changes the _base_ of your branch/commits. If you encounter any errors in the rebase process, see the [troubleshooting guide](#troubleshooting-your-pull-request).
+\***Note:** Rebasing is the equivalent of "lifting" all the commits in your branch, and placing them on top of the latest master. It effectively changes the _base_ of your branch/commits. If you encounter any errors in the rebase process, see the [troubleshooting guide](#troubleshooting).
 
 You can confirm everything is up to date by running `git status` and/or visiting your remote master branch at `github.com/your-username/openlibrary`, where you should see the following:
 <img width="777" alt="OL_Git_UpdatedMaster" src="https://github.com/internetarchive/openlibrary/assets/79802377/1c47c7dd-d56e-4098-8924-8689bd91b8a1">
@@ -121,7 +139,7 @@ If everything looks good, you can continue following the steps in [Making Change
 
 If not, read on!
 
-### Out-of-Sync Branches
+#### Out-of-Sync Branches
 
 Your master or working branch may get out-of-sync. In general, **do not use VSCODE or GITHUB MERGE** to resolve merge conflicts. Here are some commands to run for common out-of-sync situations:
 
@@ -161,7 +179,7 @@ git switch your-branch-name
 git rebase master
 ```
 
-If rebasing your branch fails or provokes merge conflicts, see [Troubleshooting Your Pull Request](#troubleshooting-your-pull-request).
+If rebasing your branch fails or provokes merge conflicts, see [Troubleshooting](#troubleshooting).
 
 When you're done working and try to push your branch with `git push origin HEAD`, you may encounter the following error:
 
@@ -177,17 +195,11 @@ git push -f origin HEAD
 
 If so, be sure to **force push with care:** You should _only_ force push if working on one of your own branches. If working on a branch which other people are also pushing to, force pushing is dangerous because it can override others' work. In that case, use `--force-with-lease`; this will force push _only_ if someone else hasn't made any changes to the branch.
 
-If none of the above solved the issue, you can consult a staff member or the issue's lead, and/or see [Troubleshooting your Pull Request](#troubleshooting-your-pull-request).
+If none of the above solved the issue, you can consult a staff member or the issue's lead, and/or see [Troubleshooting](#troubleshooting).
 
-## Making Changes and Creating a Pull Request
+### Making Changes and Creating a Pull Request
 
-**1. Make sure master is up-to-date:**
-
-```sh
-git switch master
-git pull --ff-only upstream master
-git push origin master
-```
+**1. Make sure master is up-to-date (use [Canonical Sync Commands](#canonical-sync-commands)):**
 
 For troubleshooting or to learn more, see [working on your branch](#working-on-your-branch).
 
@@ -235,23 +247,19 @@ git push origin HEAD
 Go to [github.com/internetarchive/openlibrary/pulls](https://github.com/internetarchive/openlibrary/pulls); find the message at the top re: your branch and click `Compare & pull request`.
 ![OL_Git_PR](https://github.com/internetarchive/openlibrary/assets/79802377/d58c3d92-e281-4775-9eab-084490887d11)
 
-Confirm that the changes in `Files Changed` match the changes you have made on your working branch and intend for this PR. If not, see [Troubleshooting Your Pull Request](#troubleshooting-your-pull-request).
+Confirm that the changes in `Files Changed` match the changes you have made on your working branch and intend for this PR. If not, see [Troubleshooting](#troubleshooting).
 
 If everything looks right, you can write out an explanation of your changes using the provided template and submit. Your code is now ready for review!
 
 **Reminder:** Any time you return to your branch to make changes, be sure to follow steps in [Working on Your Branch](#working-on-your-branch) to make sure your branch stays up to date.
 
-## Updating your Pull Request
+## Updating Your Pull Request
 
 Pull requests often receive feedback; to make [requested changes](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md#submitting-pull-requests) to your existing pull request:
 
 ### 1. Make sure your branch is up to date with master
 
-```sh
-git switch master
-git pull --ff-only upstream master
-git push origin master
-```
+Use [Canonical Sync Commands](#canonical-sync-commands).
 
 ### 2. Switch to your branch
 
@@ -282,7 +290,7 @@ git push -f origin HEAD
 
 To learn more, see [Working on Your Branch](#working-on-your-branch).
 
-## Troubleshooting Your Pull Request
+## Troubleshooting
 
 **Note:** If you encounter any errors you don't understand and/or don't want to try working through this troubleshooting guide yourself, feel free to reach out to the issue's lead, who can best case guide you to the correct resources or worst case just make any necessary fixes on your remote branch for you.
 
@@ -485,7 +493,9 @@ git push -f origin HEAD
 
 And then congratulate yourself on making it through a merge conflict resolution!
 
-## Commit History Manipulation
+## Advanced Git Operations
+
+### Commit History Manipulation
 
 **WARNING:** You can cause yourself some headaches with this feature! But it's easily one of the most powerful things about using `git`, so it's worth learning :)
 
@@ -533,13 +543,15 @@ If you decide you want to cancel the rebase, delete everything, and then save. T
 
 To continue with the rebase, save the file. `git` will then replay all the instructions/commits in that file. If there's a conflict, it will pause to let you fix them. See [Manual Merge Conflict Resolution](#manual-merge-conflict-resolution).
 
-## Pre-commit and the GitHub CI
+## References
+
+### Pre-commit and the GitHub CI
 
 To automatically ensure that certain formatting practices are maintained throughout the codebase, and that any incoming pull requests pass a set of requisite JavaScript and Python checks, Open Library uses GitHub's Continuous Integration (CI) Server with a set of [`pre-commit` hooks](https://pre-commit.com/) to run a series of automated checks on incoming PRs.
 
-For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](pre-commit.md).
+For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](/developers/tools/pre-commit.md).
 
-## Tips on Code Reviews
+### Tips on Code Reviews
 
 On GitHub, you can select a range of lines related to your feedback. You can also make a code `suggestion` that can be directly applied by the author using the `+-` suggest/edit UI:
 
@@ -554,7 +566,5 @@ Result:
 ![Screenshot 2025-05-20 at 7 00 14 AM](https://github.com/user-attachments/assets/099d50f1-d5f8-490c-a496-9a1f21bbf71a)
 
 You can <https://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506>
-
-## References
 
 - Getting Started flow roughly based on <https://gist.github.com/Chaser324/ce0505fbed06b947d962>
