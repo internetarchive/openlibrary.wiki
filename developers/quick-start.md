@@ -374,7 +374,7 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 - [Frontend Guide](frontend/Frontend-Guide.md) - Work on UI/UX
 - [Backend Documentation](backend/Understanding-The-Data-Model.md) - Database and APIs
-- [Coding Recipes](/Coding-Recipes.md) - Quick solutions to common tasks
+- [Coding Recipes](/developers/misc/coding-recipes.md) - Quick solutions to common tasks
 
 ### Join the Community
 

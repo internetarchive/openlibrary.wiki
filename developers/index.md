@@ -73,10 +73,10 @@ Tips for local development:
 
 Quick references for frequent tasks:
 
-- [Lookup Common Recipes](/Coding-Recipes.md)
+- [Lookup Common Recipes](/developers/misc/coding-recipes.md)
   - [Use cache](/advanced/Using-Cache.md)
-  - [Work with cookies](/Coding-Recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
-  - [Fetch data efficiently from the database](/Coding-Recipes#fetching-things-in-bulk)
+  - [Work with cookies](/developers/misc/coding-recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
+  - [Fetch data efficiently from the database](/developers/misc/coding-recipes.md#fetching-things-in-bulk)
 
 ## Participating in the Community
 
