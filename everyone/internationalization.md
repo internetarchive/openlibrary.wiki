@@ -17,6 +17,9 @@ The messages file format used by the `gettext` toolset is described in the [polo
 
 In case you want to get started here are the following steps:
 
+> [!TIP]
+> Before running the commands below, complete [Quick Start](/developers/quick-start.md) and make sure your local Docker environment is running.
+
 ### Contributing translations
 
 Option 1. [Locate the right target language within the project](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/i18n) (e.g. `es` for Spanish) and then click on the `po` file (the raw file where translation strings are contributed), e.g. [this one for Spanish](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/i18n/es). Click on the pencil (edit) option which will bring you to an [editable page like this](https://github.com/internetarchive/openlibrary/edit/master/openlibrary/i18n/es/messages.po) where you can add or edit translations. When you're satisfied with your translations, scroll down to the bottom of the page where it shows **Commit Changes**, leave a description of your changes and make sure to select the radio button of Create a **new branch**. You can call "translations-es" or dash whatever language you're working with. Then, click `Propose Changes` button and you're done! We can follow up if there are any validation issues which may need to be addressed.
@@ -25,15 +28,13 @@ Option 2. If you prefer working with `git` you may instead [fork / clone the rep
 
 ### Adding a new language
 
-If you are starting a new language translation, copy the template to the correct place in the directory hierarchy, add the plural forms info at the top and replace the English version of the `msgstr` text values with the translated versions for your language. A new directory containing a translation template file must be created for each new language. These can be automatically generated if your Docker environment is set up (see [Docker setup](/developers/tools/docker.md)), or created manually.
+If you are starting a new language translation, copy the template to the correct place in the directory hierarchy, add the plural forms info at the top and replace the English version of the `msgstr` text values with the translated versions for your language. A new directory containing a translation template file must be created for each new language. These can be automatically generated or created manually.
 
 Before creating the new directory, you will need to know your language's two-letter ISO 639-1 code. Make a note of the code once you have found it here: <https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>
 
 If you find something which can't be translated correctly (perhaps because the text is being concatenated in the code rather than in the message formatting), please create an issue describing the location and what the problem is.
 
 ### Adding a language in a Docker environment
-
-Assuming your local stack is already running:
 
 1. Run `docker compose exec -uroot web ./scripts/i18n-messages add [CODE]`, replacing `[CODE]` with your two-letter ISO 639-1 code.
 
@@ -53,12 +54,12 @@ You can edit the `message.po` file using your favourite editor, or a .po specifi
 
 ### Viewing and testing your changes
 
-In order to open your language version of the website in the browser, you will need a running local environment (see [Docker setup](/developers/tools/docker.md)). Run `docker compose run --rm -uroot home make i18n` to build the translation files; then e.g. <http://localhost:8080/?lang=fr> should work.
+Run `docker compose run --rm -uroot home make i18n` to build the translation files; then e.g. <http://localhost:8080/?lang=fr> should work.
 To view production Open Library in a preferred language, you will need to [adjust your browser language preferences](https://www.w3.org/International/questions/qa-lang-priorities). You can also use the `lang=` parameter on the URL with a two character language code, e.g. <https://openlibrary.org/?lang=fr>
 
 ### Updating an existing language
 
-If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. With your local environment running (see [Docker setup](/developers/tools/docker.md)), run the following, replacing `[CODE]` with your two-letter language code:
+If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. Run the following, replacing `[CODE]` with your two-letter language code:
 
 ```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages update [CODE]
@@ -94,7 +95,7 @@ To add i18n support to Open Library, templates and macros are modified to use ge
 <a href="..">$_("More search options")</a>
 ```
 
-The messages in the the templates and macros are extracted and `.pot` file is created. With your local environment running (see [Docker setup](/developers/tools/docker.md)), run:
+The messages in the the templates and macros are extracted and `.pot` file is created. Run:
 
 ```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages extract

@@ -22,10 +22,7 @@ Use these as the source of truth for contributor workflows:
 
 Guides for the tools we use to build Open Library:
 
-- [Development Tools Overview](tools/index.md) - IDE setup, local dev configuration
-- [Docker](tools/docker.md) - Containerized development environment
-- [Git Workflow](tools/git.md) - Version control and PR process
-- [Pre-Commit](tools/pre-commit.md) - Local linting and code quality checks
+- [Development Tools Overview](/developers/tools/index.md) - IDE setup, local dev configuration, and links to tool-specific guides
 
 ## Getting Started
 
