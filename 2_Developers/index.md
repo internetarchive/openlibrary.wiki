@@ -45,7 +45,7 @@ Guidance for working on the user interface:
 - **CSS & JavaScript:**
   - [Work with and build JS & CSS (Frontend Guide)](frontend/Frontend-Guide#css-js-and-html)
 - **Design Resources:**
-  - [Refer to our Design Pattern Library](/3_Designers/Design-Pattern-Library.md)
+  - [Refer to our Design Pattern Library](/designers/Design-Pattern-Library.md)
   - [Explore the Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
 
 ## Contributing to the Back-end

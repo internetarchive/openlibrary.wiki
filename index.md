@@ -18,7 +18,7 @@ features:
     link: "2_Developers/"
   - title: Designers 🎨
     details: Make things beautiful
-    link: "3_Designers/Design-Pattern-Library"
+    link: "designers/Design-Pattern-Library"
   - title: Translators 🌍
     details: Add your language
     link: "everyone/Internationalization"

@@ -24,12 +24,12 @@ There are many ways to contribute to Open Library—no matter your background or
 
 ### Use Your Skills
 
-| Role            | What you'll do                                         | How to start                                                        |
-| --------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
-| **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/Internationalization.md) the website     |
-| **Designers**   | Improve the look and feel of Open Library              | [Explore the Design System](/3_Designers/Design-Pattern-Library.md) |
-| **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/2_Developers/)                        |
-| **Librarians**  | Improve catalog data, fix errors, organize information | [Visit the Librarians Portal](https://openlibrary.org/librarians)   |
+| Role            | What you'll do                                         | How to start                                                      |
+| --------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/Internationalization.md) the website   |
+| **Designers**   | Improve the look and feel of Open Library              | [Explore the Design System](/designers/Design-Pattern-Library.md) |
+| **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/2_Developers/)                      |
+| **Librarians**  | Improve catalog data, fix errors, organize information | [Visit the Librarians Portal](https://openlibrary.org/librarians) |
 
 ### Extended Programs
 
