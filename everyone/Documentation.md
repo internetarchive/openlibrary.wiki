@@ -7,6 +7,7 @@ Welcome to the Open Library documentation guide. This document explains where to
 - **Add a top-level heading** to each document (for example, `# Documentation Guide`). This improves search and readability.
 - **Place files in the correct folder.** The sidebar is generated from the documentation file structure, so location determines where content appears.
 - **Use `index.md` to label a section.** The **first heading** in an `index.md` file becomes the sidebar label for its parent folder.
+- **Use kebab-case for file names.** This improves search and readability.
 
 ## Editing Documentation Locally
 
