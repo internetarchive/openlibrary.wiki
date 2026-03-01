@@ -1,3 +1,7 @@
+---
+order: 2
+---
+
 # Developers Handbook
 
 Welcome to the Open Library Handbook! This guide provides developers with the information needed to get started, understand the codebase, contribute effectively, and participate in the community.

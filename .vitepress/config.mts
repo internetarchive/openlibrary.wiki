@@ -49,6 +49,8 @@ const vitePressSidebarOptions = {
   excludeFilesByFrontmatterFieldName: "exclude", // Files that have the `exclude` frontmatter field will be excluded from sidebar
   useTitleFromFileHeading: true, // The first h1 in each file will be used as the title for the sidebar
   excludeByGlobPattern: ["_Sidebar-@aom01.md", "**/Home.md"], // Hide files from the sidebar. Both of these are required by and only used for the GitHub Wiki
+  sortMenusByFrontmatterOrder: true, // Sort menus by the order field in the frontmatter
+  frontmatterOrderDefaultValue: 9999,  // shove “unordered” items to the bottom
 };
 
 export default defineConfig(withSidebar(vitePressConfigs, vitePressSidebarOptions));
