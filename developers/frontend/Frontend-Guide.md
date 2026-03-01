@@ -373,15 +373,7 @@ If you modify any JavaScript files, see [Building CSS and JS](#build-process) to
 
 ## Routing and Templates
 
-- Open Library is rendered using [Templetor](http://webpy.org/docs/0.3/templetor) templates, part of the [web.py](http://webpy.org/) framework.
-
-- The repository you cloned on your local machine is mounted at /openlibrary in docker. If you make template changes to files locally, the Open Library instance in the virtual machine should automatically pick up those changes.
-
-- The home page is rendered by [templates/home/index.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), and its controller is [plugins/openlibrary/home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L18).
-
-- A books page is rendered by [templates/type/edition/view.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html). An edition is defined by edition type. An edition is served by a `/books/OL\d+M` url.
-
-- A works page is rendered by [templates/type/work/view.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/work/view.html). A work is defined by work type. A work is served by a `/works/OL\d+W` url.
+Open Library uses server-side template rendering. See the [Template Rendering Guide](/developers/frontend/template-rendering.md) for a detailed explanation of how pages get rendered, the site wrapper, and the templetor syntax.
 
 ## Components
 
