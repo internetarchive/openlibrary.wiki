@@ -32,4 +32,4 @@ To get started with contributing to Open Library, follow our [Quick Start Guide]
 
 ## How do I get help?
 
-If you need assistance or have questions, [request a Slack invite](https://openlibrary.org/volunteer) or join our [weekly community calls](Community-Call.md). The Open Library community is here to support you however we can.
+If you need assistance or have questions, [request a Slack invite](https://openlibrary.org/volunteer) or join our [weekly community calls](/everyone/community-call.md). The Open Library community is here to support you however we can.

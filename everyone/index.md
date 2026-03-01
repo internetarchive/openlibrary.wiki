@@ -19,7 +19,7 @@ There are many ways to contribute to Open Library—no matter your background or
 ### Volunteer Your Time
 
 - **[Sign up as a volunteer](https://openlibrary.org/volunteer)** – Tell us about your interests and skills
-- **Join our weekly [Community Call](/everyone/Community-Call.md)** – Every Tuesday at 9am PT on Zoom. Meet others, share what you're working on, and learn from the community
+- **Join our weekly [Community Call](/everyone/community-call.md)** – Every Tuesday at 9am PT on Zoom. Meet others, share what you're working on, and learn from the community
 - **Connect on Slack** – Join the conversation in our community chat (invite link sent after you sign up as a volunteer)
 
 ### Use Your Skills
@@ -41,7 +41,7 @@ There are many ways to contribute to Open Library—no matter your background or
 
 ## Community Guidelines
 
-All contributors are expected to follow our [Code of Conduct](/everyone/Code-of-Conduct.md). We strive to be welcoming, respectful, and inclusive.
+All contributors are expected to follow our [Code of Conduct](/everyone/code-of-conduct.md). We strive to be welcoming, respectful, and inclusive.
 
 ---
 

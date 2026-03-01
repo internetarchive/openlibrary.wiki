@@ -11,7 +11,7 @@ order: 1
 This guide will take you from zero to making your first contribution to Open Library. It's designed for developers who want to jump in and start contributing quickly, without getting overwhelmed by details.
 
 > [!TIP]
-> Need help? Join our [weekly community calls](../everyone/Community-Call.md) (Tues @ 9am PT) or [request a Slack invite](https://openlibrary.org/volunteer).
+> Need help? Join our [weekly community calls](/everyone/community-call.md) (Tues @ 9am PT) or [request a Slack invite](https://openlibrary.org/volunteer).
 
 ## 📋 What You'll Learn
 
@@ -368,7 +368,7 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 - Look for more [Good First Issues](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 - Try different areas: frontend, backend, data, testing
-- Attend [weekly community calls](../everyone/Community-Call.md)
+- Attend [weekly community calls](/everyone/community-call.md)
 
 ### Learn More
 
@@ -379,8 +379,8 @@ You've just made your first contribution to Open Library! Here's what to do next
 ### Join the Community
 
 - [Request a Slack invite](https://openlibrary.org/volunteer) for real-time help
-- [Weekly Community Calls](../everyone/Community-Call.md) - Meet other contributors
-- [Volunteer for a Fellowship](../everyone/Fellowships.md) - Deep-dive project with mentorship
+- [Weekly Community Calls](/everyone/community-call.md) - Meet other contributors
+- [Volunteer for a Fellowship](/everyone/Fellowships.md) - Deep-dive project with mentorship
 
 ## 🆘 Troubleshooting
 

@@ -83,7 +83,7 @@ Quick references for frequent tasks:
 Get involved with other contributors:
 
 - [Request a Slack Invite](https://openlibrary.org/volunteer)
-- [Attend Weekly Community Calls (Tues @ 9a PT)](/everyone/Community-Call.md)
+- [Attend Weekly Community Calls (Tues @ 9a PT)](/everyone/community-call.md)
 - [Volunteer for a Fellowship](/everyone/Fellowships.md)
 - [Apply for Google Summer of Code (GSoC)](/everyone/Google-Summer-of-Code.md)
 
