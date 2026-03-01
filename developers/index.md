@@ -19,7 +19,7 @@ New to Open Library development? Start here:
 - **Find Your First Task:**
   - [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 - **Version Control & Workflow:**
-  - [Use Git to work on an issue (Git Cheat Sheet)](https://docs.openlibrary.org/developers/Git-Cheat-Sheet.html)
+  - [Use Git to work on an issue (Git Cheat Sheet)](Git-Cheat-Sheet.md)
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
   - [Test your code](misc/Testing)
@@ -40,6 +40,7 @@ Guidance for working on the user interface:
 
 - **HTML Templates:**
   - [Work with HTML Templates (Frontend Guide)](frontend/Frontend-Guide.md#working-with-html)
+  - [Template Rendering Guide (deep dive)](frontend/template-rendering.md)
   - [Asynchronously load Template Partials](frontend/Frontend-Guide#partials)
   - [Internationalize (i18n) Templates](/everyone/internationalization.md)
 - **CSS & JavaScript:**
