@@ -1,6 +1,6 @@
 ## UPDATES
 
-- 2019: `ol-mem[0-2]` trusty VMs have been reprovisioned as `ol-mem[3-5]` following the [Provisioning Guide](https://docs.openlibrary.org/6_Advanced/Provisioning-Guide.html)
+- 2019: `ol-mem[0-2]` trusty VMs have been reprovisioned as `ol-mem[3-5]` following the [Provisioning Guide](https://docs.openlibrary.org/advanced/Provisioning-Guide.html)
 - Dec. 2020: Migration to Docker-based deployments based on docker compose
 - Jan. 2021: Upgrade to Infogami master and drop `docker-compose.infogami-local.yml`
 - Oct./Nov. 2021: Decommission ol-mem{3,4,5} on Ubuntu Xenial in favor of ol-mem{0,1,2} on Ubuntu Focal
@@ -114,7 +114,7 @@ When provisioning a new memcached server, remember to update/edit `/etc/memcache
 
 ## Performing Upgrades
 
-This is in response to <https://github.com/internetarchive/openlibrary/issues/7667>. When performing upgrades on production servers, follow a similar process to <https://docs.openlibrary.org/6_Advanced/Disaster-Recovery-&-Immediate-Response.html#responding-to-a-outage> re:
+This is in response to <https://github.com/internetarchive/openlibrary/issues/7667>. When performing upgrades on production servers, follow a similar process to <https://docs.openlibrary.org/advanced/Disaster-Recovery-&-Immediate-Response.html#responding-to-a-outage> re:
 
 - [ ] create a new tracking issue on GitHub to keep notes and track progress.
 - [ ] notifying the #openlibrary channel and ensuring other staff are available prior to performing a deploy (try to get a 👍 from other staff to confirm)

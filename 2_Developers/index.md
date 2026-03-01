@@ -23,7 +23,7 @@ New to Open Library development? Start here:
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
   - [Test your code](misc/Testing)
-  - [Debug & Profile your code](/6_Advanced/Debugging-and-Performance-Profiling)
+  - [Debug & Profile your code](/advanced/Debugging-and-Performance-Profiling)
 
 ## Understanding the Codebase
 
@@ -54,12 +54,12 @@ Information for server-side development:
 
 - **Data & Search:**
   - [Understand our Database Model (DDL)](/2_Developers/backend/Understanding-The-Data-Model.md)
-  - [Work with the Solr search engine](/6_Advanced/Solr.md)
-  - [Work on the Import Pipeline](/6_Advanced/Developer's-Guide-to-Data-Importing.md)
+  - [Work with the Solr search engine](/advanced/Solr.md)
+  - [Work on the Import Pipeline](/advanced/Developer's-Guide-to-Data-Importing.md)
   - [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/backend/Writing-Bots.html)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
-  - [Diagram the Production Architecture](/6_Advanced/Production-Service-Architecture.md)
+  - [Diagram the Production Architecture](/advanced/Production-Service-Architecture.md)
 
 ## Managing Your Developer Environment
 
@@ -67,14 +67,14 @@ Tips for local development:
 
 - [Import production data into your local environment](/2_Developers/misc/Loading-Production-Book-Data.md)
 - [Login as admin in your local environment](CONTRIBUTING.md#logging-in-as-admin)
-- [Create new users locally](/6_Advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
+- [Create new users locally](/advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
 
 ## Common Coding Recipes & Techniques
 
 Quick references for frequent tasks:
 
 - [Lookup Common Recipes](/Coding-Recipes.md)
-  - [Use cache](/6_Advanced/Using-Cache.md)
+  - [Use cache](/advanced/Using-Cache.md)
   - [Work with cookies](/Coding-Recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
   - [Fetch data efficiently from the database](/Coding-Recipes#fetching-things-in-bulk)
 

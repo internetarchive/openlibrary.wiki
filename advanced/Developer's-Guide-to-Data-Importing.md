@@ -389,7 +389,7 @@ Importing [whitenightsother00dostiala](https://archive.org/details/whitenightsot
 
 Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by ocaid.
 
-**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://docs.openlibrary.org/6_Advanced/archive.org-↔-Open-Library-synchronisation.html). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
+**NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](https://docs.openlibrary.org/advanced/archive.org-↔-Open-Library-synchronisation.html). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
 ### Batch importing JSONL
 
@@ -519,7 +519,7 @@ _.. notes written, pending .._
 ### Related resources
 
 - Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
-- <https://docs.openlibrary.org/6_Advanced/Developer's-Guide-to-Data-Importing.html>
+- <https://docs.openlibrary.org/advanced/Developer's-Guide-to-Data-Importing.html>
 - <https://docs.openlibrary.org/2_Developers/backend/Endpoints.html#importing>
 - <https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot>
 

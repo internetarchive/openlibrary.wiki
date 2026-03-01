@@ -8,7 +8,7 @@ See also the [Open Library Performance Monitoring Playbook](https://docs.google.
 
 - [ ] 1. Report outage on `#openlibrary` and `#ops` on Slack, follow the [escalation guide](https://docs.google.com/spreadsheets/d/1uu2zQ76TPbx9pP3uSYJ0opldgOHVzlK3Mz35Yk3pUq0/edit?gid=0#gid=0)
 - [ ] 2. :exclamation: **Search** previous [post mortem](https://github.com/internetarchive/openlibrary/issues?q=label%3A%22Type%3A+Post-Mortem%22) reports for insights and solutions to common issues
-- [ ] 3. Check the [public monitoring dashboards](https://docs.openlibrary.org/6_Advanced/Monitoring.html) and [internal](https://github.com/internetarchive/olsystem/wiki#error-reporting--analytics):
+- [ ] 3. Check the [public monitoring dashboards](https://docs.openlibrary.org/advanced/Monitoring.html) and [internal](https://github.com/internetarchive/olsystem/wiki#error-reporting--analytics):
   - [NAGIOS](https://monitor.archive.org/cgi-bin/nagios3/status.cgi?hostgroup=24.openlibrary&style=detail)
   - [HAProxy](https://openlibrary.org/admin?stats)
 - [ ] 4. If the bare-metal machine is hanging, contact #ops on slack or [manually restart baremetal](https://gnt-webmgr.us.archive.org/)

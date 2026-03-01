@@ -1,6 +1,6 @@
 ## UPDATES
 
-- 2019: `ol-mem[0-2]` trusty VMs have been reprovisioned as `ol-mem[3-5]` following the [Provisioning Guide](https://docs.openlibrary.org/6_Advanced/Provisioning-Guide.html)
+- 2019: `ol-mem[0-2]` trusty VMs have been reprovisioned as `ol-mem[3-5]` following the [Provisioning Guide](https://docs.openlibrary.org/advanced/Provisioning-Guide.html)
 
 ## Current Production Architecture
 
