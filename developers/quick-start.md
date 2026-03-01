@@ -313,7 +313,7 @@ Time to save your work!
 
 ### Stage and Commit Your Changes
 
-````sh
+```sh
 # See what files have changed
 git status
 
@@ -324,6 +324,7 @@ git add .
 
 # Commit with a descriptive message
 git commit -m "Fix: add typehints for coverstore"
+```
 
 ## 🚀 Step 7: Push and Create a Pull Request (10 minutes)
 
@@ -336,7 +337,7 @@ git push origin 123/fix/broken-login-button
 
 # If the branch already exists remotely:
 git push origin -u 123/fix/broken-login-button
-````
+```
 
 ### Create Your Pull Request
 
