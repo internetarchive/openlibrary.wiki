@@ -1,10 +1,5 @@
 # The Import Pipeline
 
-- [Import Pipeline Flowchart](#import-pipeline-flowchart)
-- [The Automated Import Pipeline](#automated-import-pipeline)
-- [Import Queue](#import-queue)
-- [Code Paths](#code-paths)
-
 Watch [this video](https://archive.org/details/openlibrary-tour-2020/ol_imports_comprehensive.mp4) about how Open Library import pipeline works. Staff should see [these import notes](https://docs.google.com/document/d/1KRtKYFEp40rgWlxWR1G3v60YSKIQBXbKQTjTloD0Vbg/edit).
 
 Open Library offers several "Public Import API Endpoints" that can be used to submit book data for import, including one for MARC records, one for raw json book records (/api/import), and for directly importing against existing partner items (like archive.org) by ID (/api/import/ia).

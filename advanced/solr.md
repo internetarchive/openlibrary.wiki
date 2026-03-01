@@ -1,15 +1,6 @@
 # Solr/Search Tech Guide
 
-## Table of Contents
-
-- [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
-- [Tuning & Improving Search Accuracy](solr.md#improving-search-accuracy)
-  - [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
-  - [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
-- [Re-indexing Solr Guide](https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#readme) (solr-builder)
-- [Smarter Search Blog Post](https://blog.openlibrary.org/2022/12/21/search-is-getting-smarter-on-open-library/) (2022)
-
-### Solr on Open Library
+## Solr on Open Library
 
 [Apache Solr](https://solr.apache.org/) is used to power the search box, but is also used internally by the system and is intrinsic to the correct operation of the system. Some examples of places that it's used include:
 
@@ -23,11 +14,11 @@ Proper operation of the Open Library Solr instance requires that it be updated w
 If you're looking to re-index solr, go here:
 <https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#solr-reindex-from-ol-dump>
 
-### Improving Search Accuracy
+## Improving Search Accuracy
 
 To make a change to the solr search results algorithm, this likely entails adjusting the [boosting parameters](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448), updating the [evaluation spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604), and using the [Side-by-side comparison (codepen)](https://codepen.io/cdrini/full/wvJqzaK) to evaluate the results.
 
-### Expected behavior and timings
+## Expected behavior and timings
 
 Changes to the Solr index are visible on the live Open Library site in no more than about 1 minute. The updater script looks for document changes in the Infobase logs at `http://localhost:7000/openlibrary.org/log` logic to update Solr accordingly.
 
@@ -39,9 +30,9 @@ Here's a useful command for checking how far behind solr-updater is:
 curl "ol-home0:7000/openlibrary.org/log/$(docker exec openlibrary-solr-updater-1 cat /solr-updater-data/solr-update.offset)?limit=1"
 ```
 
-### Troubleshooting
+## Troubleshooting
 
-#### Admin force Solr update endpoint
+### Admin force Solr update endpoint
 
 <https://openlibrary.org/admin/solr>
 
@@ -50,7 +41,7 @@ Check the current value of the key populated by this endpoint that the updater s
 
 **NOTE:** this key is currently overwritten each time the form is submitted, so it is possible the updater script won't get the values if there are sequential POSTs.
 
-#### Solr updater script stuck in an infinite loop
+### Solr updater script stuck in an infinite loop
 
 The [scripts/solr_updater.py](https://github.com/internetarchive/openlibrary/blob/master/scripts/solr_updater.py) file listens for edits from infogami, and updates the solr index accordingly.
 

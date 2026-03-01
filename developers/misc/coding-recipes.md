@@ -1,8 +1,5 @@
 # Coding Recipes
 
-- [Setup](#the-magic-incantation)
-- [Fetching Things in Bulk](#fetching-things-in-bulk)
-
 ## The Magic Incantation
 
 Any time you want to import and test Open Library code that needs access to `web.ctx`, you'll need to run a magic incantation.
