@@ -50,7 +50,7 @@ In order for a new language option to be available in our language drop-down and
 
 ### Submitting translations
 
-You can edit the `message.po` file using your favourite editor, or a .po specific tool such as [poedit](https://poedit.net/), and send in a Pull Request. Pull Request Guidelines can be found on our [CONTRIBUTING](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md) guide and our [Git Workflow guide](/developers/tools/git.md).
+You can edit the `message.po` file using your favourite editor, or a .po specific tool such as [poedit](https://poedit.net/), and send in a Pull Request. Pull Request guidelines are covered in [Contributing](/developers/CONTRIBUTING.md).
 
 ### Viewing and testing your changes
 

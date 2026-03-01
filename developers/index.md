@@ -7,7 +7,7 @@ order: 2
 Welcome to the Open Library Handbook! This guide provides developers with the information needed to get started, understand the codebase, contribute effectively, and participate in the community.
 
 > [!TIP]
-> **New to Open Library?** Start with our [Quick Start Guide](quick-start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
+> **New to Open Library?** Start with [Step 1 of the Getting Started flow](#getting-started).
 
 ## Canonical Guides
 
@@ -28,7 +28,7 @@ Guides for the tools we use to build Open Library:
 
 New to Open Library development? Follow this order:
 
-1. [Quick Start](/developers/quick-start.md)
+1. [Quick Start](/developers/quick-start.md) - environment setup and first PR
 2. [Git Workflow](/developers/tools/git.md)
 3. [Testing Guide](/developers/tools/testing.md)
 4. [Pre-Commit Guide](/developers/tools/pre-commit.md)
