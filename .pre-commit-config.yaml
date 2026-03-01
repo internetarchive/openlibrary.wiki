@@ -2,8 +2,8 @@ repos:
   - repo: https://github.com/codespell-project/codespell
     rev: v2.2.4
     hooks:
-    - id: codespell
-      args: ["--skip=*.json,*internationalization.md"]
+      - id: codespell
+        args: ["--skip=*.json,*internationalization.md"]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
@@ -11,14 +11,14 @@ repos:
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.47.0
     hooks:
-    - id: markdownlint
-      args: ["--fix"]
-      exclude: "advanced/oudated/(.*).md"
+      - id: markdownlint
+        args: ["--fix"]
+        exclude: "advanced/oudated/(.*).md"
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.8.1
     hooks:
       - id: prettier
-        types_or: [markdown]
+        types_or: [markdown, yaml]
   - repo: local
     hooks:
       - id: docs-build
