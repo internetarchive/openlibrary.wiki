@@ -39,8 +39,14 @@ repos:
         args: ["--exclude", "\\.vitepress/"]
   - repo: local
     hooks:
+      - id: check-normalized-links
+        name: check normalized markdown links
+        entry: bash .github/scripts/check-normalized-links.sh
+        language: system
+        types: [markdown]
+        exclude: "AGENTS.md|advanced/outdated/(.*).md"
       - id: docs-build
-        name: Build Documentation
+        name: build documentation
         entry: bash -lc 'CI=1 npm run -s docs:build'
         language: system
         pass_filenames: false
