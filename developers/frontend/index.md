@@ -17,7 +17,7 @@ These guides help you understand and work on Open Library's frontend.
 ## Deep Dives
 
 - [Template Rendering Guide](./template-rendering.md) — Go deeper on server-side template rendering, the site wrapper, and templetor syntax
-- [Using Vue](./Using-Vue.md) — Working with Vue.js components
+- [Using Vue](./using-vue.md) — Working with Vue.js components
 
 ## Related
 
