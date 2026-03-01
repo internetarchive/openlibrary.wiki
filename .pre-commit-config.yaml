@@ -3,7 +3,7 @@ repos:
     rev: v2.2.4
     hooks:
     - id: codespell
-      args: ["--skip=*.json,*Internationalization.md"]
+      args: ["--skip=*.json,*internationalization.md"]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:

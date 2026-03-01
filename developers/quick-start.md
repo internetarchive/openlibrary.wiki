@@ -380,7 +380,7 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 - [Request a Slack invite](https://openlibrary.org/volunteer) for real-time help
 - [Weekly Community Calls](/everyone/community-call.md) - Meet other contributors
-- [Volunteer for a Fellowship](/everyone/Fellowships.md) - Deep-dive project with mentorship
+- [Volunteer for a Fellowship](/everyone/fellowships.md) - Deep-dive project with mentorship
 
 ## 🆘 Troubleshooting
 

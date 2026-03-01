@@ -26,16 +26,16 @@ There are many ways to contribute to Open Library—no matter your background or
 
 | Role            | What you'll do                                         | How to start                                                      |
 | --------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
-| **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/Internationalization.md) the website   |
+| **Translators** | Make Open Library accessible in more languages         | [Help translate](/everyone/internationalization.md) the website   |
 | **Designers**   | Improve the look and feel of Open Library              | [Explore the Design System](/designers/Design-Pattern-Library.md) |
 | **Developers**  | Build features, fix bugs, improve performance          | [Get started as a developer](/developers/)                        |
 | **Librarians**  | Improve catalog data, fix errors, organize information | [Visit the Librarians Portal](https://openlibrary.org/librarians) |
 
 ### Extended Programs
 
-- **Open Library Fellowship** – Self-designed independent study with mentorship. [Apply here](/everyone/Fellowships.md)
-- **Google Summer of Code** – Paid internships for students. [Learn more](/everyone/Google-Summer-of-Code.md)
-- **Hacktoberfest** – Annual contribution event every October. [Join in](/everyone/Hacktoberfest.md)
+- **Open Library Fellowship** – Self-designed independent study with mentorship. [Apply here](/everyone/fellowships.md)
+- **Google Summer of Code** – Paid internships for students. [Learn more](/everyone/google-summer-of-code.md)
+- **Hacktoberfest** – Annual contribution event every October. [Join in](/everyone/hacktoberfest.md)
 
 ---
 
