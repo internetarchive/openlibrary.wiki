@@ -25,7 +25,7 @@ Option 2. If you prefer working with `git` you may instead [fork / clone the rep
 
 ### Adding a new language
 
-If you are starting a new language translation, copy the template to the correct place in the directory hierarchy, add the plural forms info at the top and replace the English version of the `msgstr` text values with the translated versions for your language. A new directory containing a translation template file must be created for each new language. These can be automatically generated if your Docker environment is set up (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md)), or created manually.
+If you are starting a new language translation, copy the template to the correct place in the directory hierarchy, add the plural forms info at the top and replace the English version of the `msgstr` text values with the translated versions for your language. A new directory containing a translation template file must be created for each new language. These can be automatically generated if your Docker environment is set up (see [Docker setup](/developers/tools/docker.md)), or created manually.
 
 Before creating the new directory, you will need to know your language's two-letter ISO 639-1 code. Make a note of the code once you have found it here: <https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>
 
@@ -33,9 +33,9 @@ If you find something which can't be translated correctly (perhaps because the t
 
 ### Adding a language in a Docker environment
 
-1. Run `docker compose up -d`
+Assuming your local stack is already running:
 
-2. Run `docker compose exec -uroot web ./scripts/i18n-messages add [CODE]`, replacing `[CODE]` with your two-letter ISO 639-1 code.
+1. Run `docker compose exec -uroot web ./scripts/i18n-messages add [CODE]`, replacing `[CODE]` with your two-letter ISO 639-1 code.
 
 ### Adding a language manually
 
@@ -53,12 +53,12 @@ You can edit the `message.po` file using your favourite editor, or a .po specifi
 
 ### Viewing and testing your changes
 
-In order to open your language version of the website in the browser, you will need to setup your docker environment (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md)). After having run `docker compose up -d`, run `docker compose run --rm -uroot home make i18n` to build the translation files; then e.g. <http://localhost:8080/?lang=fr> should work.
+In order to open your language version of the website in the browser, you will need a running local environment (see [Docker setup](/developers/tools/docker.md)). Run `docker compose run --rm -uroot home make i18n` to build the translation files; then e.g. <http://localhost:8080/?lang=fr> should work.
 To view production Open Library in a preferred language, you will need to [adjust your browser language preferences](https://www.w3.org/International/questions/qa-lang-priorities). You can also use the `lang=` parameter on the URL with a two character language code, e.g. <https://openlibrary.org/?lang=fr>
 
 ### Updating an existing language
 
-If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. After setting up your docker environment (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md), run the following, replacing `[CODE]` with your two-letter language code:
+If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. With your local environment running (see [Docker setup](/developers/tools/docker.md)), run the following, replacing `[CODE]` with your two-letter language code:
 
 ```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages update [CODE]
@@ -94,7 +94,7 @@ To add i18n support to Open Library, templates and macros are modified to use ge
 <a href="..">$_("More search options")</a>
 ```
 
-The messages in the the templates and macros are extracted and `.pot` file is created. After setting up your docker environment (see our [Docker README](https://github.com/internetarchive/openlibrary/blob/master/docker/README.md), run:
+The messages in the the templates and macros are extracted and `.pot` file is created. With your local environment running (see [Docker setup](/developers/tools/docker.md)), run:
 
 ```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages extract

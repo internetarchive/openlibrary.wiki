@@ -9,6 +9,15 @@ Welcome to the Open Library Handbook! This guide provides developers with the in
 > [!TIP]
 > **New to Open Library?** Start with our [Quick Start Guide](quick-start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
 
+## Canonical Guides
+
+Use these as the source of truth for contributor workflows:
+
+- Setup and first contribution: [Quick Start](/developers/quick-start.md)
+- Git and PR workflow: [Git Workflow](/developers/tools/git.md)
+- Linting and CI checks: [Pre-Commit Guide](/developers/tools/pre-commit.md)
+- Running tests: [Testing Guide](/developers/tools/testing.md)
+
 ## Development Tools
 
 Guides for the tools we use to build Open Library:
@@ -20,18 +29,13 @@ Guides for the tools we use to build Open Library:
 
 ## Getting Started
 
-New to Open Library development? Start here:
+New to Open Library development? Follow this order:
 
-- **Set Up Your Environment:**
-  - [Troubleshooting Docker setup](tools/docker.md)
-- **Find Your First Task:**
-  - [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
-- **Version Control & Workflow:**
-  - [Use Git to work on an issue (Git Cheat Sheet)](tools/git.md)
-  - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
-- **Code Quality:**
-  - [Test your code](tools/testing)
-  - [Debug & Profile your code](/advanced/debugging-and-performance-profiling)
+1. [Quick Start](/developers/quick-start.md)
+2. [Git Workflow](/developers/tools/git.md)
+3. [Testing Guide](/developers/tools/testing.md)
+4. [Pre-Commit Guide](/developers/tools/pre-commit.md)
+5. [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 
 ## Understanding the Codebase
 
