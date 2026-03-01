@@ -21,7 +21,7 @@ In case you want to get started here are the following steps:
 
 Option 1. [Locate the right target language within the project](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/i18n) (e.g. `es` for Spanish) and then click on the `po` file (the raw file where translation strings are contributed), e.g. [this one for Spanish](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/i18n/es). Click on the pencil (edit) option which will bring you to an [editable page like this](https://github.com/internetarchive/openlibrary/edit/master/openlibrary/i18n/es/messages.po) where you can add or edit translations. When you're satisfied with your translations, scroll down to the bottom of the page where it shows **Commit Changes**, leave a description of your changes and make sure to select the radio button of Create a **new branch**. You can call "translations-es" or dash whatever language you're working with. Then, click `Propose Changes` button and you're done! We can follow up if there are any validation issues which may need to be addressed.
 
-Option 2. If you prefer working with `git` you may instead [fork / clone the repository from Github](https://github.com/internetarchive/openlibrary/fork). Install git and follow the instructions on our [Git Cheat Sheet](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html) to get set up.
+Option 2. If you prefer working with `git` you may instead [fork / clone the repository from Github](https://github.com/internetarchive/openlibrary/fork). Install git and follow the instructions on our [Git Cheat Sheet](https://docs.openlibrary.org/developers/Git-Cheat-Sheet.html) to get set up.
 
 ### Adding a new language
 
@@ -49,7 +49,7 @@ In order for a new language option to be available in our language drop-down and
 
 ### Submitting translations
 
-You can edit the `message.po` file using your favourite editor, or a .po specific tool such as [poedit](https://poedit.net/), and send in a Pull Request. Pull Request Guidelines can be found on our [CONTRIBUTING](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md) guide and our [Git Cheat Sheet](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html).
+You can edit the `message.po` file using your favourite editor, or a .po specific tool such as [poedit](https://poedit.net/), and send in a Pull Request. Pull Request Guidelines can be found on our [CONTRIBUTING](https://github.com/internetarchive/openlibrary/blob/master/CONTRIBUTING.md) guide and our [Git Cheat Sheet](https://docs.openlibrary.org/developers/Git-Cheat-Sheet.html).
 
 ### Viewing and testing your changes
 
@@ -66,7 +66,7 @@ docker compose run --rm -uroot home ./scripts/i18n-messages update [CODE]
 
 If you don't have a Docker set-up, you can also use [Poedit](https://poedit.net/) to merge PO and POT via 'Catalog -> Update from POT file' and use it to review and translate changed and missing strings.
 
-See our [i18n guideline in the wiki](https://docs.openlibrary.org/2_Developers/frontend/Frontend-Guide.html#internationalization-i18n---for-translators) for important and useful tips.
+See our [i18n guideline in the wiki](https://docs.openlibrary.org/developers/frontend/Frontend-Guide.html#internationalization-i18n---for-translators) for important and useful tips.
 
 If you are updating an existing translation, run `scripts/i18n-messages update` to merge the new msgids from the `i18n/messages.pot` message templates into your `i18n/<lang>/messages.po` message catalog. Review all `fuzzy` matches and either remove the `fuzzy` keyword, if a correct match, or update and remove the `fuzzy` keyword. Make sure it's an exact match before removing the `fuzzy` label. Sometimes there are minor, but important changes like datatype changes, e.g. `%(count)s` to `%(count)d`. Also review all entries with an empty `msgstr` and add correct translations for them.
 
@@ -169,7 +169,7 @@ When syntaxing messages that are split up by nested HTML tags, consider if the m
 
 ### Enforcement
 
-Non-compliant HTML changes will be flagged by the `detect_missing_i18n` pre-commit script and fail CI. To see all affected lines locally, [install pre-commit](https://pre-commit.com/) and run `pre-commit run detect-missing-i18n`. See the [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html) for more information.
+Non-compliant HTML changes will be flagged by the `detect_missing_i18n` pre-commit script and fail CI. To see all affected lines locally, [install pre-commit](https://pre-commit.com/) and run `pre-commit run detect-missing-i18n`. See the [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html) for more information.
 
 If the i18n error or warning is a false positive, you may append `$# detect-missing-i18n-skip-line` to the end of your line ([example](https://github.com/internetarchive/openlibrary/pull/9428/files#diff-bca2a6fdc75087bace987c1ffb52482a8aa9777a653f9f5b18971218cf8638eaR35)). You may also insert a line above the detected error that only contains `$# detect-missing-i18n-skip-line` ([example](https://github.com/internetarchive/openlibrary/pull/9428/files#diff-bcf3ac61effa00d5a5e5e195cf8be38f6e11d3949e56d4474dd236c89bb01ae4R255)).
 

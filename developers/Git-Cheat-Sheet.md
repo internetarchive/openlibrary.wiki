@@ -218,9 +218,9 @@ A commit message should answer three primary questions:
 docker compose run --rm home make test
 ```
 
-When you submit your pull request, the [GitHub CI server](https://docs.openlibrary.org/2_Developers/Pre-Commit.html#the-github-ci-server) will automatically run a few more tests and formatting checks.
+When you submit your pull request, the [GitHub CI server](https://docs.openlibrary.org/developers/Pre-Commit.html#the-github-ci-server) will automatically run a few more tests and formatting checks.
 
-If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](https://docs.openlibrary.org/2_Developers/Pre-Commit.html#running-pre-commit-locally-recommended).
+If you'd like, you can run these checks before you submit by [installing `pre-commit` locally](https://docs.openlibrary.org/developers/Pre-Commit.html#running-pre-commit-locally-recommended).
 
 **5. Push the branch:**
 
@@ -420,7 +420,7 @@ git push -f origin HEAD
 
 If your commit involves adding, removing or altering text that will be visible to the user and is properly internationalized, an update of the translation template file will be automatically bundled in with your changes via `pre-commit`.
 
-To learn more, see [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html).
+To learn more, see [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html).
 
 ### Could Not Read from Remote Repository
 
@@ -537,7 +537,7 @@ To continue with the rebase, save the file. `git` will then replay all the instr
 
 To automatically ensure that certain formatting practices are maintained throughout the codebase, and that any incoming pull requests pass a set of requisite JavaScript and Python checks, Open Library uses GitHub's Continuous Integration (CI) Server with a set of [`pre-commit` hooks](https://pre-commit.com/) to run a series of automated checks on incoming PRs.
 
-For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html).
+For detailed information about pre-commit, including how to install and run it locally, troubleshooting CI failures, and handling POT file generation, see the [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html).
 
 ## Tips on Code Reviews
 

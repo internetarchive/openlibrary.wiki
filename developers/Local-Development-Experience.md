@@ -10,7 +10,7 @@ Pre-commit hooks are scripts that run automatically before you create a commit. 
 
 Our project's pre-commit configuration and setup instructions are documented in our Pre-Commit Guide.
 
-**➡️ See [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html) for setup instructions.**
+**➡️ See [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html) for setup instructions.**
 
 ---
 

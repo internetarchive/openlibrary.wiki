@@ -10,7 +10,7 @@ Before starting this guide, it is recommended that you:
 
 1. [Clone](https://github.com/internetarchive/openlibrary.git) or [fork](https://github.com/internetarchive/openlibrary/fork) and pull an up-to-date version of the Open Library repository
 2. Successfully launch your local environment using the [docker guide](https://github.com/internetarchive/openlibrary/tree/master/docker#readme)
-3. Complete the [git cheat sheet](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html) tutorial
+3. Complete the [git cheat sheet](https://docs.openlibrary.org/developers/Git-Cheat-Sheet.html) tutorial
 4. Find a [good first issue](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee) to work on
 
 Now you're ready to understand how the code is structured within Open Library.

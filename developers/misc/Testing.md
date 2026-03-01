@@ -30,4 +30,4 @@ Open Library uses automated linting to maintain code quality and consistency. Th
 | Run pre-commit hooks | `pre-commit run --all-files`                |
 | Bypass pre-commit    | `git commit --no-verify`                    |
 
-For details on setting up and troubleshooting pre-commit, see the [Pre-Commit Guide](https://docs.openlibrary.org/2_Developers/Pre-Commit.html).
+For details on setting up and troubleshooting pre-commit, see the [Pre-Commit Guide](https://docs.openlibrary.org/developers/Pre-Commit.html).

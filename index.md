@@ -15,7 +15,7 @@ features:
     link: "everyone/"
   - title: Developers 🧑‍💻
     details: Write some code
-    link: "2_Developers/"
+    link: "developers/"
   - title: Designers 🎨
     details: Make things beautiful
     link: "designers/Design-Pattern-Library"

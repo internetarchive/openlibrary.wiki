@@ -19,7 +19,7 @@ New to Open Library development? Start here:
 - **Find Your First Task:**
   - [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
 - **Version Control & Workflow:**
-  - [Use Git to work on an issue (Git Cheat Sheet)](https://docs.openlibrary.org/2_Developers/Git-Cheat-Sheet.html)
+  - [Use Git to work on an issue (Git Cheat Sheet)](https://docs.openlibrary.org/developers/Git-Cheat-Sheet.html)
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
   - [Test your code](misc/Testing)
@@ -53,10 +53,10 @@ Guidance for working on the user interface:
 Information for server-side development:
 
 - **Data & Search:**
-  - [Understand our Database Model (DDL)](/2_Developers/backend/Understanding-The-Data-Model.md)
+  - [Understand our Database Model (DDL)](/developers/backend/Understanding-The-Data-Model.md)
   - [Work with the Solr search engine](/advanced/Solr.md)
   - [Work on the Import Pipeline](/advanced/Developer's-Guide-to-Data-Importing.md)
-  - [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/backend/Writing-Bots.html)
+  - [Write Librarian Bots](https://docs.openlibrary.org/developers/backend/Writing-Bots.html)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
   - [Diagram the Production Architecture](/advanced/Production-Service-Architecture.md)
@@ -65,7 +65,7 @@ Information for server-side development:
 
 Tips for local development:
 
-- [Import production data into your local environment](/2_Developers/misc/Loading-Production-Book-Data.md)
+- [Import production data into your local environment](/developers/misc/Loading-Production-Book-Data.md)
 - [Login as admin in your local environment](CONTRIBUTING.md#logging-in-as-admin)
 - [Create new users locally](/advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
 
