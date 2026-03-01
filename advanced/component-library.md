@@ -1,6 +1,6 @@
 # Component Library
 
-OpenLibrary does not have one of these yet, but we strive to do so, evolving the foundations laid in the [Design-Pattern-Library](/designers/Design-Pattern-Library.md)
+OpenLibrary does not have one of these yet, but we strive to do so, evolving the foundations laid in the [Design Pattern Library](/designers/design-pattern-library.md)
 
 ## What is a component?
 

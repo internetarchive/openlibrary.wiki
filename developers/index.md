@@ -54,7 +54,7 @@ Guidance for working on the user interface:
 - **CSS & JavaScript:**
   - [Work with and build JS & CSS (Frontend Guide)](frontend/frontend-guide.md#css-js-and-html)
 - **Design Resources:**
-  - [Refer to our Design Pattern Library](/designers/Design-Pattern-Library.md)
+  - [Refer to our Design Pattern Library](/designers/design-pattern-library.md)
   - [Explore the Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
 
 ## Contributing to the Back-end
@@ -64,7 +64,7 @@ Information for server-side development:
 - **Data & Search:**
   - [Understand our Database Model (DDL)](backend/understanding-the-data-model.md)
   - [Work with the Solr search engine](/advanced/solr.md)
-  - [Work on the Import Pipeline](/advanced/developer's-guide-to-data-importing.md)
+  - [Work on the Import Pipeline](/advanced/developers-guide-to-data-importing.md)
   - [Write Librarian Bots](backend/writing-bots.md)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)

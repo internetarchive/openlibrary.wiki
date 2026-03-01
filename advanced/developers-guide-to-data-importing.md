@@ -310,7 +310,7 @@ See #3 on [Batch import by JSONL](#batch-importing-jsonl) above.
 
 #### Direct Import by OCAID
 
-If you are sufficiently privileged, you can import an Archive.org id into Open Library using the <https://openlibrary.org/api/import/ia> endpoint (which will require [authentication](developer's-guide-to-data-importing#api-authentication-for-imports)). This endpoint works both on production and in the local development environment, with the development endpoint being located at <http://localhost:8080/api/import/ia>.
+If you are sufficiently privileged, you can import an Archive.org id into Open Library using the <https://openlibrary.org/api/import/ia> endpoint (which will require [authentication](developers-guide-to-data-importing#api-authentication-for-imports)). This endpoint works both on production and in the local development environment, with the development endpoint being located at <http://localhost:8080/api/import/ia>.
 
 The code for this endpoint is found within the `ia_importapi` class within [`openlibrary/plugins/importapi/code.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py).
 
@@ -321,7 +321,7 @@ By default, the only required argument is `identifier`, which specifies the `oca
 
 ##### JavaScript import using `fetch`
 
-Once you have [authenticated](developer's-guide-to-data-importing#api-authentication-for-imports) and logged into the relevant account on production/development via the web browser in which you're running the JavaScript, you can import an ocaid using the following recipe:
+Once you have [authenticated](developers-guide-to-data-importing#api-authentication-for-imports) and logged into the relevant account on production/development via the web browser in which you're running the JavaScript, you can import an ocaid using the following recipe:
 
 Note: for a production import, simply change the URL to `https://openlibrary.org/api/import/ia`.
 

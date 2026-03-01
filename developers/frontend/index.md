@@ -21,4 +21,4 @@ These guides help you understand and work on Open Library's frontend.
 
 ## Related
 
-- [Design Pattern Library](/designers/Design-Pattern-Library.md)
+- [Design Pattern Library](/designers/design-pattern-library.md)
