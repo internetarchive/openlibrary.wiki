@@ -17,7 +17,7 @@ Welcome to the Front-End Guide for Open Library, a primer for making front-end c
 
 ## File Organization Overview
 
-- **assets**: css/less in /static/css and js in /openlibrary/plugins/openlibrary/js
+- **assets**: css in /static/css and js in /openlibrary/plugins/openlibrary/js
 - **models**: `/openlibrary/core/` and `/openlibrary/plugins/upstream/models.py`, data + ORM
 - **controllers**: in `/openlibrary/plugins/` (maps urls [via regex] → classes w/ GET + POST functions which receive/serve content to clients)
 - **templates**: in `/openlibrary/templates` and `openlibrary/macros`. Macros are special template components because they can be rendered (by librarians + admins) within infogami wiki pages using the syntax:
@@ -88,26 +88,6 @@ Check out the [CSS directory README](https://github.com/internetarchive/openlibr
 
 ### CSS Conventions
 
-**Write native CSS.** We plan to migrate away from LESS, so avoid using LESS specific features such as mixins and color functions (e.g. `lighten()`).
-
-```less
-/* ❌ Avoid LESS-specific features */
-
-/* Mixins */
-.border-radius(@radius) {
-  border-radius: @radius;
-}
-.my-component {
-  .border-radius(5px);
-}
-
-/* Color functions */
-.my-button {
-  background: lighten(@primary-color, 10%);
-  color: fade(@text-color, 80%);
-}
-```
-
 **Use BEM notation**. We use [BEM](https://getbem.com/) for CSS class naming in most instances. The exceptions are Web Components and Vue components. The main goal of BEM is to avoid naming collisions and both Web Components (using Shadow DOM) and Vue components (with`<style scoped>`) provide built-in CSS encapsulation.
 
 ```css
@@ -174,54 +154,56 @@ p {
 
 **Avoid magic numbers, use design tokens.** Design tokens are used for styling properties like colors, fonts, and border radii. They make our styles consistent and easy to update globally.
 
-Design tokens are simply a structured approach to using variables. There are two tiers in our system:
+Design tokens are implemented using CSS custom properties. There are two tiers in our system:
 
 1. **Primitives** are raw values like hex colors and font sizes. A small, curated set of base values that work well together.
 2. **Semantic tokens** map to intent. Their names communicate where they should be used. This provides a single point of control for updating categories of components.
 
-```less
-// Primitives - DON'T use these directly
-@border-radius-sm: 2px;
-@border-radius-md: 4px;
-@border-radius-lg: 8px;
-@border-radius-xl: 16px;
-@border-radius-xxl: 32px;
-@border-radius-pill: 9999px;
-@border-radius-circle: 50%;
-@border-radius-square: 0;
+```css
+/* Primitives - DON'T use these directly */
+:root {
+  --border-radius-sm: 2px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 16px;
+  --border-radius-xxl: 32px;
+  --border-radius-pill: 9999px;
+  --border-radius-circle: 50%;
+  --border-radius-square: 0;
 
-// Semantic tokens - USE these
-@border-radius-button: @border-radius-md; // buttons, tabs
-@border-radius-input: @border-radius-md; // inputs, textareas
-@border-radius-thumbnail: @border-radius-sm; // small images
-@border-radius-media: @border-radius-lg; // large images, videos
-@border-radius-card: @border-radius-lg; // cards
-@border-radius-overlay: @border-radius-xl; // dialogs, modals
-@border-radius-badge: @border-radius-sm; // badges, tags
-@border-radius-notification: @border-radius-lg; // notifications, alerts
-@border-radius-avatar: @border-radius-circle; // avatars, profile pictures
+  /* Semantic tokens - USE these */
+  --border-radius-button: var(--border-radius-md);
+  --border-radius-input: var(--border-radius-md);
+  --border-radius-thumbnail: var(--border-radius-sm);
+  --border-radius-media: var(--border-radius-lg);
+  --border-radius-card: var(--border-radius-lg);
+  --border-radius-overlay: var(--border-radius-xl);
+  --border-radius-badge: var(--border-radius-sm);
+  --border-radius-notification: var(--border-radius-lg);
+  --border-radius-avatar: var(--border-radius-circle);
+}
 ```
 
-```less
+```css
 /* ✅ Do this */
 .my-card {
-  border-radius: @border-radius-card;
+  border-radius: var(--border-radius-card);
 }
 
 .profile-pic {
-  border-radius: @border-radius-avatar;
+  border-radius: var(--border-radius-avatar);
 }
 ```
 
-```less
+```css
 /* ❌ Don't do this - Using primitives directly */
 .my-card {
-  border-radius: @border-radius-lg; // Use @border-radius-card instead
+  border-radius: var(--border-radius-lg); /* Use --border-radius-card instead */
 }
 
 /* ❌ Hardcoding values */
 .profile-pic {
-  border-radius: 50%; // Use @border-radius-avatar instead
+  border-radius: 50%; /* Use --border-radius-avatar instead */
 }
 ```
 
@@ -628,7 +610,7 @@ button:focus {
 
 #### Styling
 
-**Use Open Library design tokens.** Import tokens from our LESS files (`colors.less`, `font-families.less`, etc.) to maintain visual consistency. See the CSS section for details on semantic tokens.
+**Use Open Library design tokens.** Use CSS custom properties from our design tokens to maintain visual consistency. See the CSS section for details on semantic tokens.
 
 ```js
 /* ✅ Use CSS custom properties mapped from tokens */
@@ -796,7 +778,7 @@ When adding CSS content, you may encounter an error like this:
 
 This indicates that your changes have increased the CSS payload beyond the allowed limit. This can lead to performance degradation and should be avoided unless well justified.
 
-These problems are especially a concern for [CSS files on the critical path](https://www.smashingmagazine.com/2015/08/understanding-critical-css/). Always consider placing styles in an JavaScript entrypoint file e.g. `<file_name>--js.less` and load it inside `static/css/js-all.less` via `@import`. This CSS will only get loaded via JavaScript and has a much higher bundlesize threshold.
+These problems are especially a concern for [CSS files on the critical path](https://www.smashingmagazine.com/2015/08/understanding-critical-css/). Always consider placing styles in a JavaScript entrypoint file (e.g. `<file_name>--js.css`) and load it via JavaScript. This CSS will only get loaded after the page loads and has a much higher bundlesize threshold.
 
 ## Browser Support
 

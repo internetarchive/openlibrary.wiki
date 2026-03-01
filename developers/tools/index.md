@@ -18,11 +18,9 @@ This section covers the tools we use to build and develop Open Library. Unlike t
 
 The following instructions help you configure VS Code for an optimal experience with this project.
 
-#### Auto-formatting LESS/CSS with Prettier
+#### Auto-formatting CSS with Prettier
 
-This setup configures VS Code to automatically format `.less` files on save, ensuring consistent styling across the project.
-
-> **Important:** Currently, this project only uses Prettier for `.less` files. This configuration is scoped accordingly to prevent accidentally reformatting other files.
+This setup configures VS Code to automatically format CSS files on save, ensuring consistent styling across the project.
 
 ##### 1. Install Project Dependencies
 
@@ -46,17 +44,17 @@ We recommend disabling the extension globally and enabling it only for this work
 2. Select **Disable** to turn it off globally.
 3. Select **Enable (Workspace)** to activate it only for this project.
 
-##### 4. Enable Format on Save for LESS Files
+##### 4. Enable Format on Save for CSS Files
 
 1. Open the workspace settings file. The easiest way is to open the VS Code command palette (Ctrl+Shift+P or ⌘+Shift+P), type `Open Workspace Settings (JSON)`, and press Enter.
 
 2. Add the following JSON object to your `.vscode/settings.json` file. If the file already has content, add this as a new top-level key.
 
    ```json
-   "[less]": {
+   "[css]": {
      "editor.defaultFormatter": "esbenp.prettier-vscode",
      "editor.formatOnSave": true
    }
    ```
 
-Now, whenever you save a `.less` file in this project, VS Code will automatically format it using Prettier.
+Now, whenever you save a CSS file in this project, VS Code will automatically format it using Prettier.
