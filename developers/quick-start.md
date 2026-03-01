@@ -374,8 +374,8 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 - [Frontend Guide](frontend/frontend-guide.md) - Work on UI/UX
 - [Template Rendering Guide](frontend/template-rendering.md) - Deep dive into server-side template rendering
-- [Lifecycle of a Network Request](misc/The-Lifecycle-of-a-Network-Request.md) - Full request flow through the application
-- [Backend Documentation](backend/Understanding-The-Data-Model.md) - Database and APIs
+- [Lifecycle of a Network Request](misc/the-lifecycle-of-a-network-request.md) - Full request flow through the application
+- [Backend Documentation](backend/understanding-the-data-model.md) - Database and APIs
 - [Coding Recipes](/developers/misc/coding-recipes.md) - Quick solutions to common tasks
 
 ### Join the Community
@@ -472,9 +472,9 @@ Want to learn more? Check out these resources:
 
 ### Understanding the Codebase
 
-- [Lifecycle of a Network Request](misc/The-Lifecycle-of-a-Network-Request.md) - How requests flow through the app
+- [Lifecycle of a Network Request](misc/the-lifecycle-of-a-network-request.md) - How requests flow through the app
 - [Frontend Guide](frontend/frontend-guide.md) - HTML, CSS, JavaScript, and Vue
-- [Backend Documentation](backend/General.html) - Database and data model
+- [Backend Documentation](backend/general.md) - Database and data model
 
 ### Advanced Topics
 
