@@ -154,6 +154,20 @@ When contributing, you'll follow this pattern:
 6. Open a pull request
 ```
 
+### Add the Upstream Repository
+
+This lets you stay in sync with the official Open Library repository:
+
+```sh
+# Add the main repo as a remote called "upstream"
+git remote add upstream https://github.com/internetarchive/openlibrary.git
+
+# Verify it was added
+git remote -v
+```
+
+You should see both `origin` (your fork) and `upstream` (the official repo).
+
 ### Create Your First Branch
 
 Let's create a branch for your first contribution. We use a consistent branch naming convention that includes the issue number and a brief description:
@@ -176,20 +190,6 @@ git switch -c 123/fix/broken-login-button
 >
 > - Types include: `fix`, `feature`, `refactor`, `docs`, `test`
 > - This helps track your work and links branches to issues
-
-### Add the Upstream Repository
-
-This lets you stay in sync with the official Open Library repository:
-
-```sh
-# Add the main repo as a remote called "upstream"
-git remote add upstream https://github.com/internetarchive/openlibrary.git
-
-# Verify it was added
-git remote -v
-```
-
-You should see both `origin` (your fork) and `upstream` (the official repo).
 
 ## 🎯 Step 3: Find Your First Issue (15 minutes)
 
@@ -371,13 +371,16 @@ You've just made your first contribution to Open Library! Here's what to do next
 - Try different areas: frontend, backend, data, testing
 - Attend [weekly community calls](/everyone/community-call.md)
 
-### Learn More
+### Continue Learning
 
-- [Frontend Guide](/developers/frontend/frontend-guide.md) - Work on UI/UX
-- [Template Rendering Guide](/developers/frontend/template-rendering.md) - Deep dive into server-side template rendering
-- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - Full request flow through the application
-- [Backend Documentation](/developers/backend/understanding-the-data-model.md) - Database and APIs
-- [Coding Recipes](/developers/misc/coding-recipes.md) - Quick solutions to common tasks
+- [Git Workflow](/developers/tools/git.md) - Day-to-day branch, rebase, and PR update workflow
+- [Testing Guide](/developers/tools/testing.md) - Run targeted tests before pushing
+- [Pre-Commit Guide](/developers/tools/pre-commit.md) - Lint and formatting checks used in CI
+- [Frontend Guide](/developers/frontend/frontend-guide.md) - UI templates, CSS, JavaScript, and components
+- [Backend Guide](/developers/backend/index.md) - Current backend stack and migration context
+- [Data Importing Guide](/advanced/developers-guide-to-data-importing.md) - Operational import paths and caveats
+- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - End-to-end request flow through Open Library
+- [Coding Recipes](/developers/misc/coding-recipes.md) - Common implementation patterns
 
 ### Join the Community
 
@@ -460,27 +463,6 @@ git submodule update
 1. [Generate SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 2. [Add SSH key to GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 3. Re-clone using SSH: `git clone git@github.com:YOUR_USERNAME/openlibrary.git`
-
-## 📚 Further Reading
-
-Want to learn more? Check out these resources:
-
-### Getting Started
-
-- [Installation Guide](/developers/tools/docker.md) - Detailed Docker setup
-- [Git Cheat Sheet](/developers/tools/git.md) - Comprehensive Git reference
-- [Contributing Guide](/developers/CONTRIBUTING.md) - Contribution guidelines and best practices
-
-### Understanding the Codebase
-
-- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - How requests flow through the app
-- [Frontend Guide](/developers/frontend/frontend-guide.md) - HTML, CSS, JavaScript, and Vue
-- [Backend Documentation](/developers/backend/general.md) - Database and data model
-
-### Advanced Topics
-
-- [Testing Guide](/developers/tools/testing.md) - How to write and run tests
-- [Debugging and Profiling](/advanced/debugging-and-performance-profiling.md) - Debug your code
 
 ## 💡 Tips for Success
 
