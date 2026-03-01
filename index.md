@@ -5,6 +5,9 @@ layout: home
 hero:
   name: "Open Library Docs"
   tagline: "One web page for every book ever published"
+  image:
+    light: "https://openlibrary.org/static/images/openlibrary-logo-tighter.svg"
+    dark: "https://openlibrary.org/static/images/openlibrary-logo-tighter-on-dark.svg"
 
 features:
   - title: Welcome 🏠
