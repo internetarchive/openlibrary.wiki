@@ -11,7 +11,7 @@ Participating in Hacktoberfest is easy. Follow these steps to get started:
 
 ## Set Up Your Development Environment
 
-Before you can contribute, you'll need to set up a local development environment. Open Library uses Docker for local development. Follow the [Quick Start Guide](/2_Developers/1_Quick-Start.md).
+Before you can contribute, you'll need to set up a local development environment. Open Library uses Docker for local development. Follow the [Quick Start Guide](/2_Developers/quick-start.md).
 
 ## How do I find an appropriate task?
 
@@ -22,7 +22,7 @@ To find tasks suitable for Hacktoberfest, look for issues labeled with Hacktober
 
 ## Contribution Guidelines
 
-To get started with contributing to Open Library, follow our [Quick Start Guide](/2_Developers/1_Quick-Start.md) which covers:
+To get started with contributing to Open Library, follow our [Quick Start Guide](/2_Developers/quick-start.md) which covers:
 
 - Setting up your development environment with Docker
 - Finding and selecting a good first issue

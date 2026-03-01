@@ -372,8 +372,8 @@ You've just made your first contribution to Open Library! Here's what to do next
 
 ### Learn More
 
-- [Frontend Guide](2_Frontend/Frontend-Guide.md) - Work on UI/UX
-- [Backend Documentation](3_Backend/Understanding-The-Data-Model.md) - Database and APIs
+- [Frontend Guide](frontend/Frontend-Guide.md) - Work on UI/UX
+- [Backend Documentation](backend/Understanding-The-Data-Model.md) - Database and APIs
 - [Coding Recipes](/Coding-Recipes.md) - Quick solutions to common tasks
 
 ### Join the Community
@@ -471,8 +471,8 @@ Want to learn more? Check out these resources:
 ### Understanding the Codebase
 
 - [Lifecycle of a Network Request](misc/The-Lifecycle-of-a-Network-Request.md) - How requests flow through the app
-- [Frontend Guide](2_Frontend/Frontend-Guide.md) - HTML, CSS, JavaScript, and Vue
-- [Backend Documentation](3_Backend/General.html) - Database and data model
+- [Frontend Guide](frontend/Frontend-Guide.md) - HTML, CSS, JavaScript, and Vue
+- [Backend Documentation](backend/General.html) - Database and data model
 
 ### Advanced Topics
 

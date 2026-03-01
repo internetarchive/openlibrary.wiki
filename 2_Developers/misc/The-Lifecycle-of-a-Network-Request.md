@@ -31,13 +31,13 @@ Re-iterated, infogami pages don't have different explicit controllers defined wi
 
 As an example, a url request for book pages (e.g. `/books/OL...M`) will not have routers/controllers defined within the code. Instead, the key in the url will be automatically resolved to an edition [infogami](https://openlibrary.org/dev/docs/infogami) object in the database, and then this fetched object will be passed directly into its corresponding [`type/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/type) template (e.g. <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html#L1>), often as the parameter `page` or `doc`.
 
-This special [infogami](https://openlibrary.org/dev/docs/infogami) pattern applies for any of the first-class types defined in [`core/models.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/models.py#L1228-L1241), such as `authors` and `tags`. You can check the [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) table to see which templates correspond to which endpoint.
+This special [infogami](https://openlibrary.org/dev/docs/infogami) pattern applies for any of the first-class types defined in [`core/models.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/models.py#L1228-L1241), such as `authors` and `tags`. You can check the [Endpoints](https://docs.openlibrary.org/2_Developers/backend/Endpoints.html) table to see which templates correspond to which endpoint.
 
 ### Routing & Controllers
 
-Most [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) on Open Library are explicitly defined by us in the [`plugins/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) directory, whose organization is described in depth by [this technical overview video](https://archive.org/embed/openlibrary-tour-2020/technical_overview.mp4?start=1017).
+Most [Endpoints](https://docs.openlibrary.org/2_Developers/backend/Endpoints.html) on Open Library are explicitly defined by us in the [`plugins/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) directory, whose organization is described in depth by [this technical overview video](https://archive.org/embed/openlibrary-tour-2020/technical_overview.mp4?start=1017).
 
-In the case of our example, where the patron is requesting the `/home` page, the [Endpoints](https://docs.openlibrary.org/2_Developers/3_Backend/Endpoints.html) map shows us its corresponding controller is defined in [`plugins/openlibrary/home.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L94-L102).
+In the case of our example, where the patron is requesting the `/home` page, the [Endpoints](https://docs.openlibrary.org/2_Developers/backend/Endpoints.html) map shows us its corresponding controller is defined in [`plugins/openlibrary/home.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L94-L102).
 
 This `home` controller class asserts a url pattern that it's responsible for handling (i.e. `/home`).
 

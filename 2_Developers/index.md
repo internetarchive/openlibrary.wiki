@@ -7,7 +7,7 @@ order: 2
 Welcome to the Open Library Handbook! This guide provides developers with the information needed to get started, understand the codebase, contribute effectively, and participate in the community.
 
 > [!TIP]
-> **New to Open Library?** Start with our [Quick Start Guide](1_Quick-Start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
+> **New to Open Library?** Start with our [Quick Start Guide](quick-start.md) - it will walk you through setting up your environment and making your first contribution in 1-2 hours!
 
 ## Getting Started
 
@@ -39,11 +39,11 @@ Learn how the Open Library application is structured:
 Guidance for working on the user interface:
 
 - **HTML Templates:**
-  - [Work with HTML Templates (Frontend Guide)](2_Frontend/Frontend-Guide.md#working-with-html)
-  - [Asynchronously load Template Partials](2_Frontend/Frontend-Guide#partials)
+  - [Work with HTML Templates (Frontend Guide)](frontend/Frontend-Guide.md#working-with-html)
+  - [Asynchronously load Template Partials](frontend/Frontend-Guide#partials)
   - [Internationalize (i18n) Templates](/1_Everyone/Internationalization.md)
 - **CSS & JavaScript:**
-  - [Work with and build JS & CSS (Frontend Guide)](2_Frontend/Frontend-Guide#css-js-and-html)
+  - [Work with and build JS & CSS (Frontend Guide)](frontend/Frontend-Guide#css-js-and-html)
 - **Design Resources:**
   - [Refer to our Design Pattern Library](/3_Designers/Design-Pattern-Library.md)
   - [Explore the Figma Design System](https://www.figma.com/file/dYQkIJOJeMo9hx7ewZQH9x/Open-Library%3A-Design-System-%26-Component-Library)
@@ -53,10 +53,10 @@ Guidance for working on the user interface:
 Information for server-side development:
 
 - **Data & Search:**
-  - [Understand our Database Model (DDL)](/2_Developers/3_Backend/Understanding-The-Data-Model.md)
+  - [Understand our Database Model (DDL)](/2_Developers/backend/Understanding-The-Data-Model.md)
   - [Work with the Solr search engine](/6_Advanced/Solr.md)
   - [Work on the Import Pipeline](/6_Advanced/Developer's-Guide-to-Data-Importing.md)
-  - [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/3_Backend/Writing-Bots.html)
+  - [Write Librarian Bots](https://docs.openlibrary.org/2_Developers/backend/Writing-Bots.html)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
   - [Diagram the Production Architecture](/6_Advanced/Production-Service-Architecture.md)
