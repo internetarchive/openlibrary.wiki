@@ -31,7 +31,7 @@ New to Open Library development? Start here:
   - [Submit a good Pull Request (Contribution Guide)](CONTRIBUTING.md#submitting-pull-requests)
 - **Code Quality:**
   - [Test your code](tools/testing)
-  - [Debug & Profile your code](/advanced/Debugging-and-Performance-Profiling)
+  - [Debug & Profile your code](/advanced/debugging-and-performance-profiling)
 
 ## Understanding the Codebase
 
@@ -62,29 +62,29 @@ Guidance for working on the user interface:
 Information for server-side development:
 
 - **Data & Search:**
-  - [Understand our Database Model (DDL)](/developers/backend/understanding-the-data-model.md)
-  - [Work with the Solr search engine](/advanced/Solr.md)
-  - [Work on the Import Pipeline](/advanced/Developer's-Guide-to-Data-Importing.md)
-  - [Write Librarian Bots](https://docs.openlibrary.org/developers/backend/Writing-Bots.html)
+  - [Understand our Database Model (DDL)](backend/understanding-the-data-model.md)
+  - [Work with the Solr search engine](/advanced/solr.md)
+  - [Work on the Import Pipeline](/advanced/developer's-guide-to-data-importing.md)
+  - [Write Librarian Bots](backend/writing-bots.md)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
-  - [Diagram the Production Architecture](/advanced/Production-Service-Architecture.md)
+  - [Diagram the Production Architecture](/advanced/production-service-architecture.md)
 
 ## Managing Your Developer Environment
 
 Tips for local development:
 
-- [Import production data into your local environment](/developers/misc/loading-production-book-data.md)
+- [Import production data into your local environment](misc/loading-production-book-data.md)
 - [Login as admin in your local environment](CONTRIBUTING.md#logging-in-as-admin)
-- [Create new users locally](/advanced/Creating-and-Logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
+- [Create new users locally](/advanced/creating-and-logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
 
 ## Common Coding Recipes & Techniques
 
 Quick references for frequent tasks:
 
-- [Lookup Common Recipes](/developers/misc/coding-recipes.md)
-  - [Use cache](/advanced/Using-Cache.md)
-  - [Work with cookies](/developers/misc/coding-recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
+- [Lookup Common Recipes](misc/coding-recipes.md)
+  - [Use cache](/advanced/using-cache.md)
+  - [Work with cookies](misc/coding-recipes.md#setting--unsetting-a-cookie-on-login-or-registration)
   - [Fetch data efficiently from the database](/developers/misc/coding-recipes.md#fetching-things-in-bulk)
 
 ## Participating in the Community

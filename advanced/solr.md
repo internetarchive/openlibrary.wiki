@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [Public **Book Search API** Documentation](https://openlibrary.org/dev/docs/api/search)
-- [Tuning & Improving Search Accuracy](Solr#improving-search-accuracy)
+- [Tuning & Improving Search Accuracy](solr.md#improving-search-accuracy)
   - [Search Tuning Evaluation Spreadsheet](https://docs.google.com/spreadsheets/d/1BN5I7-OkTPaoTr2Es6jQ4O9ICWFmH0q9CP6kEgolCgg/edit#gid=1006480604) & [Side-by-side comparison](https://codepen.io/cdrini/full/wvJqzaK) (codepen)
   - [Parameter Boosting](https://github.com/internetarchive/openlibrary/blob/dc49fddb78a3cb25138922790ddd6a5dd2b5741c/openlibrary/plugins/worksearch/schemes/works.py#L439-L448)
 - [Re-indexing Solr Guide](https://github.com/internetarchive/openlibrary/tree/master/scripts/solr_builder#readme) (solr-builder)

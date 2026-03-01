@@ -479,7 +479,7 @@ Want to learn more? Check out these resources:
 ### Advanced Topics
 
 - [Testing Guide](tools/testing.md) - How to write and run tests
-- [Debugging and Profiling](/advanced/Debugging-and-Performance-Profiling.md) - Debug your code
+- [Debugging and Profiling](/advanced/debugging-and-performance-profiling.md) - Debug your code
 
 ## 💡 Tips for Success
 
