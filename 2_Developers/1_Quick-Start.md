@@ -1,3 +1,7 @@
+---
+order: 1
+---
+
 # Quick Start
 
 **Estimated time:** 45-90 minutes
