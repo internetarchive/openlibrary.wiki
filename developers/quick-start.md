@@ -363,7 +363,13 @@ git push origin -u 123/fix/broken-login-button
 
 ## 🎉 Congratulations
 
-You've just made your first contribution to Open Library! Here's what to do next:
+You've just made your first contribution to Open Library!
+
+### ⭐ Star Our Repository
+
+If you find Open Library valuable, please consider [starring our repository on GitHub](https://github.com/internetarchive/openlibrary) to help others discover the project!
+
+Here's what to do next:
 
 ### Keep Contributing
 
