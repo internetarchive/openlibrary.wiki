@@ -480,5 +480,3 @@ git submodule update
 - **Celebrate!** Every contribution, no matter how small, helps improve Open Library
 
 **Ready to make a difference? Let's build a better library, together!** 📚✨
-
-[Back to Developers Handbook](/developers/index.md)
