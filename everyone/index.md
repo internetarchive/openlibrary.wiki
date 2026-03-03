@@ -37,13 +37,9 @@ There are many ways to contribute to Open Library—no matter your background or
 - **Google Summer of Code** – Paid internships for students. [Learn more](/everyone/google-summer-of-code.md)
 - **Hacktoberfest** – Annual contribution event every October. [Join in](/everyone/hacktoberfest.md)
 
----
-
 ## Community Guidelines
 
 All contributors are expected to follow our [Code of Conduct](/everyone/code-of-conduct.md). We strive to be welcoming, respectful, and inclusive.
-
----
 
 ## Questions?
 

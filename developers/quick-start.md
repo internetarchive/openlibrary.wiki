@@ -65,8 +65,6 @@ If these commands succeed and show version numbers, you're all set! 🎉
 > [!TIP]
 > **Docker Desktop Settings:** After installing Docker Desktop, we recommend allocating at least 4GB of RAM (8GB is better) in Docker Desktop → Settings → Resources to prevent memory issues during development.
 
----
-
 ### 1.1 Clone the Open Library Repository (5 min)
 
 <!-- TODO: Streamline this by suggesting to use gh cli -->

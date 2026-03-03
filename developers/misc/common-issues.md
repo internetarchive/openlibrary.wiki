@@ -22,8 +22,6 @@
 
 **Issue link:** For a full description see: <https://github.com/internetarchive/openlibrary/issues/1897>
 
----
-
 ### Book covers
 
 By default, uploading book covers works in the local development environment, but some existing books may return 404 for their covers. This is expected because no actual images are included in the test database.
