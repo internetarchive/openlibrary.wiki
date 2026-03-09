@@ -438,6 +438,9 @@ docker compose up
 - Set memory to at least 4GB (8GB recommended)
 - Add swap space: 2GB minimum
 
+> [!TIP]
+> For more Docker troubleshooting, see the [Docker Guide](/developers/tools/docker.md).
+
 ### Can't Access localhost:8080
 
 **Problem:** Browser won't connect to <http://localhost:8080>
