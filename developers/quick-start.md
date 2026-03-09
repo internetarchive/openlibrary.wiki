@@ -44,23 +44,15 @@ Please review our [Code of Conduct](https://github.com/internetarchive/openlibra
 
 ### Prerequisites
 
-Before starting, ensure you have Docker, Git, and Pre-commit installed on your system.
+Install these tools first: [Docker](https://docs.docker.com/get-docker/), [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), [pre-commit](https://pre-commit.com/#install)
 
-**Check if they're installed:**
+Check that they’re installed:
 
 ```bash
-docker --version
-git --version
-pre-commit --version
+docker -v && git -v && pre-commit --version
 ```
 
-If these commands succeed and show version numbers, you're all set! 🎉
-
-**Need to install?**
-
-- **Docker:** Follow the [Official Docker Installation Guide](https://docs.docker.com/get-docker/)
-- **Git:** Follow the [Official Git Installation Guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- **Pre-commit:** Follow [Official Pre-commit Installation Guide](https://pre-commit.com/#install)
+If this command shows a version number for each, you’re all set.
 
 > [!TIP]
 > **Docker Desktop Settings:** After installing Docker Desktop, we recommend allocating at least 4GB of RAM (8GB is better) in Docker Desktop → Settings → Resources to prevent memory issues during development.
