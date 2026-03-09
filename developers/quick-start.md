@@ -108,6 +108,9 @@ Time to get Open Library running locally!
 docker compose build
 ```
 
+> [!WARNING]
+> **Windows users:** If the build fails with errors about "no such file or directory" or Python scripts won't run, you may need to fix line endings and symlinks first. See [Fix line endings and symlinks for Windows](/developers/tools/git.md#fix-line-endings-symlinks-and-git-submodules-only-for-windows-users-not-using-a-linux-vm).
+
 > [!NOTE]
 > This can take 15-30 minutes on older hardware. If it times out or fails, just run the command again.
 
