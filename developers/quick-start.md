@@ -362,6 +362,15 @@ git push origin -u 123/fix/broken-login-button
 > - Ask questions if you don't understand a request
 > - It's okay if it takes multiple iterations to get merged
 
+## 💡 Tips for Success
+
+- **Start small:** Pick a simple issue for your first contribution
+- **Ask for help:** Don't hesitate to ask questions in Slack or on issues
+- **Learn by doing:** The best way to understand is to make changes and see what breaks
+- **Read existing code:** Look at similar changes in the codebase
+- **Be patient:** Code review may take a few days
+- **Celebrate!** Every contribution, no matter how small, helps improve Open Library
+
 ## 🎉 Congratulations
 
 You've just made your first contribution to Open Library!
@@ -473,14 +482,5 @@ git submodule update
 1. [Generate SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 2. [Add SSH key to GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 3. Re-clone using SSH: `git clone git@github.com:YOUR_USERNAME/openlibrary.git`
-
-## 💡 Tips for Success
-
-- **Start small:** Pick a simple issue for your first contribution
-- **Ask for help:** Don't hesitate to ask questions in Slack or on issues
-- **Learn by doing:** The best way to understand is to make changes and see what breaks
-- **Read existing code:** Look at similar changes in the codebase
-- **Be patient:** Code review may take a few days
-- **Celebrate!** Every contribution, no matter how small, helps improve Open Library
 
 **Ready to make a difference? Let's build a better library, together!** 📚✨
