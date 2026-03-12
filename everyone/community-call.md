@@ -4,10 +4,16 @@ Welcome to the Open Library Community Call! We're thrilled to have you join our 
 
 If you haven't already **please fill out the appropriate form on the [Volunteers Page](https://openlibrary.org/volunteer).**
 
-## Important Links
+## Community Call Schedule
 
-- [Zoom Meeting](https://zoom.us/j/369477551) for Community Call
-- [2026 Community Calls Meeting Notes](https://docs.google.com/document/d/1fP6FMw8onNMhLqJJgxJDtf-4jKaRSM0-jfGFA9NwQu8/)
+| Type of Call        | Schedule                                                                             | Description                                                                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Community Call      | Every Tuesday at [9 AM Pacific](https://time.is/compare/0900_in_San_Francisco)       | All community members are welcome to participate. Join: [Zoom](https://zoom.us/j/369477551) • [Meeting Notes](https://docs.google.com/document/d/1fP6FMw8onNMhLqJJgxJDtf-4jKaRSM0-jfGFA9NwQu8/) |
+| Communications Call | Monthly, Thursdays at [10 AM Pacific](https://time.is/compare/1000_in_San_Francisco) | Geared towards the communications team. Contact team for link and notes.                                                                                                                        |
+| Design Call         | As needed                                                                            | For those interested in design-related discussions. Contact team for link.                                                                                                                      |
+
+> [!NOTE]
+> Design and Communications calls usually have different Zoom links. Design meetings are scheduled when the need arises.
 
 ## Agenda
 
@@ -28,16 +34,6 @@ Our calls typically follow this agenda:
    - Feedback on new team page
 
 If there's a longer topic you'd like to discuss during the Community Call, please add it to the Agenda under "Open-Mic Topics."
-
-## Types of Calls
-
-| Type of Call        | Schedule                                                                             | Description                                         |
-| ------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| Community Call      | Every Tuesday at [9 AM Pacific](https://time.is/compare/0900_in_San_Francisco)       | All community members are welcome to participate.   |
-| Communications Call | Monthly, Thursdays at [10 AM Pacific](https://time.is/compare/1000_in_San_Francisco) | Geared towards the communications team.             |
-| Design Call         | As needed                                                                            | For those interested in design-related discussions. |
-
-Note: Design and Communications calls usually have different Zoom links. Design meetings are scheduled when the need arises.
 
 ## Roles and Responsibilities
 
@@ -74,10 +70,6 @@ Post in Slack or leave a note in the document ahead of time including what you'd
 ### How often does the meeting notes link change?
 
 Yearly, around December.
-
-### Where are the links for the design and communications calls?
-
-The design call notes are in the same document as the community call, to keep things in one place and searchable.
 
 ## Get Involved
 
