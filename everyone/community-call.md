@@ -1,8 +1,9 @@
-# Community Calls
+# Community Call
 
 Welcome to the Open Library Community Call! We're thrilled to have you join our community. Whether you're a long-time member or brand new, we encourage everyone to participate in these calls to discuss the evolution of OpenLibrary.org.
 
-If you haven't already **please fill out the appropriate form on the [Volunteers Page](https://openlibrary.org/volunteer).**
+> [!IMPORTANT]
+> Please fill out the appropriate form on the [Volunteers Page](https://openlibrary.org/volunteer) **before joining the call**.
 
 ## Community Call Schedule
 
@@ -35,6 +36,16 @@ Our calls typically follow this agenda:
 
 If there's a longer topic you'd like to discuss during the Community Call, please add it to the Agenda under "Open-Mic Topics."
 
+## Community Call Norms
+
+We want everyone to feel comfortable and included during our Community Calls. Here are a few norms we follow to make that happen:
+
+- You don't have to have your camera on, but we'd love to see your smiling face if you're comfortable with it!
+- Please keep yourself muted when you're not talking to minimize background noise.
+- You may speak up during the meeting. We also encourage the use of [raised hands](https://support.zoom.us/hc/en-us/articles/205566129-Raising-your-hand-in-webinars-and-meetings) and [emoji reactions](https://support.zoom.us/hc/en-us/articles/115001286183-Using-non-verbal-feedback-and-meeting-reactions-). However, be mindful that if someone is sharing their screen they may not see it.
+
+We hope these norms help create a welcoming and productive environment for everyone. Thank you for being a part of our community!
+
 ## Roles and Responsibilities
 
 A member of the community will take on each of these roles, which are rotated regularly.
@@ -43,41 +54,20 @@ A member of the community will take on each of these roles, which are rotated re
 - Facilitator: Guides the flow of the call.
 - Notetaker: Records the meeting minutes.
 
-## Community Call Norms
-
-We want everyone to feel comfortable and included during our Community Calls. Here are a few norms we follow to make that happen:
-
-- You don't have to have your camera on, but we'd love to see your smiling face if you're comfortable with it!
-- Please keep yourself muted when you're not talking to minimize background noise.
-- You may speak up during the meeting. We also encourage the use of [raised hands](https://support.zoom.us/hc/en-us/articles/205566129-Raising-your-hand-in-webinars-and-meetings) and [emoji reactions](https://support.zoom.us/hc/en-us/articles/115001286183-Using-non-verbal-feedback-and-meeting-reactions-). However, be mindful that if someone is sharing their screen they may not be able to see it.
-
-We hope these norms help create a welcoming and productive environment for everyone. Thank you for being a part of our community!
-
-## Recording Policy
-
-We typically do not record our Community Calls. However, if we plan to record a specific segment, such as a demo, we will notify participants in advance.
-
-## Accessibility
-
-We provide Zoom's automated captions (live transcription) during our community calls. For more information, please refer to [Zoom's documentation](https://support.zoom.us/hc/en-us/articles/4403492514829-Viewing-captions-in-a-meeting-or-webinar). If you encounter any issues with the captions, please let us know.
-
 ## FAQs
 
 ### What if I can't attend a call?
 
 Post in Slack or leave a note in the document ahead of time including what you'd like discussed or need help with.
 
-### How often does the meeting notes link change?
+### What is your Recording Policy?
 
-Yearly, around December.
+We typically do not record our Community Calls. However, if we plan to record a specific segment, such as a demo, we will notify participants in advance.
 
-## Get Involved
+### Do you have transcripts for accessibility?
 
-We're thrilled to have you as part of our Open Library community. Please feel free to join any of our calls, share your insights, and contribute to the growth of OpenLibrary.org. Your input is invaluable to us, and we look forward to your participation.
-
-If you're new to our community, don't forget to fill out the [volunteer form](https://openlibrary.org/volunteer) before joining the Zoom call. It helps us get to know you better!
+We provide Zoom's automated captions (live transcription) during our community calls. For more information, please refer to [Zoom's documentation](https://support.zoom.us/hc/en-us/articles/4403492514829-Viewing-captions-in-a-meeting-or-webinar). If you encounter any issues with the captions, please let us know.
 
 ## Additional Links
 
 - [Open Library Index of Important Document](https://docs.google.com/document/d/1KJr3A81Gew7nfuyo9PnCLCjNBDs5c7iR4loOGm1Pafs/edit)
-- [All Past Open Library Community Call Notes Minutes](/advanced/outdated/open-library-community-call-minutes.md)
