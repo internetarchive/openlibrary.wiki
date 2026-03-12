@@ -109,12 +109,20 @@ docker compose build
 **Start the application:**
 
 ```sh
-# Start Open Library (Ctrl-C to stop)
-docker compose up
-
-# Or start in background mode
+# Start in background mode
 docker compose up -d
 ```
+
+**Enable hot-reload for CSS/JS (optional but recommended):**
+
+In a new terminal, run:
+
+```sh
+docker compose run --rm home npm run watch
+```
+
+> [!NOTE]
+> **Windows users (Docker Desktop):** Please use `docker compose run --rm home npm run watch-polling` for hot-reload of CSS/JS for faster development.
 
 **Verify it's working:**
 
@@ -255,7 +263,7 @@ Need to find where something is in the codebase? Use your code editor's search f
 
 - Refresh your browser at <http://localhost:8080>
 - Changes to HTML templates usually show immediately
-- CSS/JS changes may need a rebuild: `docker compose run --rm home npm run build-assets`
+- For CSS/JS changes, start the watch process (see Step 1.2) for faster development with hot-reload
 
 **For backend changes:**
 
