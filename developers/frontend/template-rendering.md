@@ -4,7 +4,7 @@ order: 5
 
 # Template Rendering Guide
 
-A deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see. This is the foundation layer of the frontend architecture described in [Understanding the Frontend](/developers/frontend/understanding-the-frontend.md).
+A deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see. This is the foundation layer of the frontend architecture described in the [Frontend overview](/developers/frontend/index.md).
 
 ## The Anatomy of the Site
 
@@ -98,14 +98,4 @@ Here's what the infogami edit UI looks like for a collection:
 Here's what the page looks like when it's rendered with a macro:
 <img width="624" alt="Screenshot 2024-09-04 at 8 31 28 AM" src="https://github.com/user-attachments/assets/1b72db4e-8258-40f4-aa8c-206ffc82d5bc">
 
-## Next Steps
-
-Based on this guide, you should now be able to:
-
-1. Find the corresponding HTML template file for an Open Library webpage in the `templates/` directory
-2. Make changes to the site wrapper (for example, modifying the header or footer)
-3. Add a new template and render it... But from where?
-
 To learn where to add `render_template(...)` code and how to connect a URL to a response, see the [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme).
-
-For other frontend topics, return to the [Frontend overview](/developers/frontend/index.md).

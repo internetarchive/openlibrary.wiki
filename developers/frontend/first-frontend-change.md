@@ -4,13 +4,13 @@ order: 2
 
 # Making Your First Frontend Change
 
-This guide walks you through the practical steps of making a frontend change to Open Library. It assumes you've read [Understanding the Frontend](/developers/frontend/understanding-the-frontend.md) and completed the [Quick Start](/developers/quick-start.md).
+This guide walks you through the practical steps of making a frontend change to Open Library. It assumes you've read the [Frontend overview](/developers/frontend/index.md) and completed the [Quick Start](/developers/quick-start.md).
 
 ## Before You Start
 
 Before writing any code, take a few minutes to set yourself up for success:
 
-1. **Check that the issue is ready for work.** Look for labels like `Needs: Staff Decision`, `Needs: Designs`, or `Needs: Lead`. If the issue hasn't been vetted by staff, confirm with a maintainer before investing time. Some issues have been previously discussed and declined — check for linked issues or PRs.
+1. **Find an issue.** Look for issues labeled [`Good First Issue`](https://github.com/internetarchive/openlibrary/labels/Good%20First%20Issue) if you're new to the project. Avoid issues with labels like `Needs: Staff Decision`, `Needs: Designs`, or `Needs: Lead` — these haven't been vetted yet. Some issues have been previously discussed and declined — check for linked issues or PRs.
 
 2. **Get assigned.** Comment on the issue to express interest and wait for assignment. This prevents duplicate work.
 
@@ -28,7 +28,7 @@ The most common question: "I want to change X — where do I look?"
 
 ### "I want to change how a page looks"
 
-1. **Find the template.** Use the URL to trace the route. The [route lookup tool](https://dev.openlibrary.org/developers/routes) maps URLs to view classes, which point to templates in `openlibrary/templates/`. For example, `/books/OL...M` renders `templates/type/edition/view.html`.
+1. **Find the template.** Use the URL to trace the route. Routing lives in [openlibrary/plugins](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) — view classes point to templates in `openlibrary/templates/`. For example, `/books/OL...M` renders `templates/type/edition/view.html`.
 
 2. **Find the CSS.** Use your browser's developer tools to inspect the element and find the CSS class name. Then search for it in `static/css/`:
 
@@ -61,7 +61,7 @@ After making your change, verify it works in the local Docker environment.
 
 ### Finding the right page
 
-Use the [route lookup tool](https://dev.openlibrary.org/developers/routes) to find which URL renders the template you changed. Some common pages to test:
+Some common pages to test:
 
 - **Book page**: `localhost:8080/books/OL1M` (edition) or `localhost:8080/works/OL1W` (work)
 - **Author page**: `localhost:8080/authors/OL1A`
@@ -95,9 +95,3 @@ Before opening a pull request, run through this checklist:
 - [ ] **Uses design tokens**: No hardcoded colors, spacing, or radii — use tokens from `static/css/tokens/`
 - [ ] **Follows conventions**: BEM naming for CSS classes, `ol-` prefix for web components, semantic HTML
 - [ ] **Screenshots included**: Add before/after screenshots for any visual change. Screen recordings are even better for interactive changes.
-
-## Next Steps
-
-- Deeper understanding of templates? [Template Rendering Guide](/developers/frontend/template-rendering.md)
-- Building interactive UI? [Building Components](/developers/frontend/building-components.md)
-- Return to the [Frontend overview](/developers/frontend/index.md)

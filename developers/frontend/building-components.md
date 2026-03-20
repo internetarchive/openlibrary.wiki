@@ -104,15 +104,7 @@ customElements.define("ol-example", OlExample);
 
 **Start with a narrow API.** Only expose properties and attributes that are immediately needed. It's easy to add later, hard to remove.
 
-**Use design tokens for styling.** Components should consume semantic tokens (tier 2) from `static/css/tokens/`, not hardcoded values. This keeps components visually consistent and allows global updates.
-
-```css
-button {
-  background: var(--color-primary);
-  border-radius: var(--border-radius-button);
-  font-family: var(--font-body);
-}
-```
+**Use design tokens for styling.** Components should consume semantic tokens from `static/css/tokens/`, not hardcoded values. See the [Design Token Guide](/developers/frontend/design-tokens.md) for the two-tier system and usage examples.
 
 **Accessibility is required.** Every component must:
 
@@ -167,9 +159,3 @@ If you think a new component is needed:
    - Whether this replaces or enhances existing functionality
 
 3. **Get feedback before building.** Component APIs are hard to change once in use. A quick discussion saves rework.
-
-## Next Steps
-
-- New to the codebase? Start with [Making Your First Frontend Change](/developers/frontend/first-frontend-change.md)
-- Need to understand server rendering? See the [Template Rendering Guide](/developers/frontend/template-rendering.md)
-- Return to the [Frontend overview](/developers/frontend/index.md)

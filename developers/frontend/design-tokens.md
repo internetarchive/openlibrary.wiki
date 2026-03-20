@@ -4,39 +4,17 @@ order: 6
 
 # Design Token Guide
 
-A deep dive into Open Library's design token system — how it works, why we use it, and how to apply tokens in your code. For a quick overview, see the [Design Token System section](/developers/frontend/understanding-the-frontend.md#the-design-token-system) in Understanding the Frontend.
+A deep dive into Open Library's design token system — how it works, why we use it, and how to apply tokens in your code.
 
 ## Why Tokens?
 
 In a large codebase maintained by many contributors, it's common for one-off CSS values to drift over time. One developer writes `color: #1264a3`, another writes `color: #1366a8`, and a third writes `color: rgb(18, 100, 163)`. All three intended the same blue, but now there are three slightly different values to maintain.
 
-Design tokens solve this by defining shared values in one place:
+Design tokens solve this by defining shared values in one place. Instead of three slightly different blues, every link uses `var(--color-link)` — one value to find, one value to update.
 
-```css
-/* Without tokens — values drift */
-.link-a {
-  color: #1264a3;
-}
-.link-b {
-  color: #1366a8;
-}
-.link-c {
-  color: rgb(18, 100, 163);
-}
+Beyond consistency, tokens make the codebase manageable at scale: site-wide visual changes come from editing a small set of token files, and theming (dark mode, brand refreshes) is a matter of swapping token values rather than touching every component.
 
-/* With tokens — single source of truth */
-.link-a {
-  color: var(--color-link);
-}
-.link-b {
-  color: var(--color-link);
-}
-.link-c {
-  color: var(--color-link);
-}
-```
-
-Tokens are just [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) (CSS variables). There's no build tool or preprocessor required — they're native to the browser.
+Tokens are [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) — native to the browser, no build tool required.
 
 ## The Two-Tier Architecture
 
@@ -151,9 +129,3 @@ static styles = css`
 > The two-tier token system is being implemented incrementally. The token files in `static/css/tokens/` are partially migrated — some are fully two-tier (like border-radius), others are still a mix. See [tracking issue #11555](https://github.com/internetarchive/openlibrary/issues/11555) for progress.
 
 When working in an area that still uses hardcoded values, consider migrating them to tokens as part of your change. This incremental approach is how the system grows.
-
-## Next Steps
-
-- New to the codebase? Start with [Making Your First Frontend Change](/developers/frontend/first-frontend-change.md)
-- Building interactive UI? See [Building Components](/developers/frontend/building-components.md)
-- Return to the [Frontend overview](/developers/frontend/index.md)

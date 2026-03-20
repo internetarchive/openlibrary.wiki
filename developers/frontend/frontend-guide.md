@@ -4,7 +4,7 @@ order: 3
 
 # Frontend Reference
 
-Detailed reference for working with CSS, JavaScript, routing, and partials in the Open Library codebase. For an introduction to the frontend architecture and how to get started, see [Understanding the Frontend](/developers/frontend/understanding-the-frontend.md) and [Making Your First Frontend Change](/developers/frontend/first-frontend-change.md).
+Detailed reference for working with CSS, JavaScript, routing, and partials in the Open Library codebase. For an introduction to the frontend architecture and how to get started, see the [Frontend overview](/developers/frontend/index.md) and [Making Your First Frontend Change](/developers/frontend/first-frontend-change.md).
 
 ## Quick Reference
 
@@ -83,27 +83,7 @@ p {
 }
 ```
 
-**Use design tokens, not magic numbers.** See the [Design Token Guide](/developers/frontend/design-tokens.md) for the two-tier token architecture. In practice:
-
-```css
-/* ✅ Semantic token */
-.my-card {
-  border-radius: var(--border-radius-card);
-}
-
-/* ❌ Primitive directly */
-.my-card {
-  border-radius: var(--border-radius-lg);
-}
-
-/* ❌ Hardcoded */
-.my-card {
-  border-radius: 8px;
-}
-```
-
-> [!NOTE]
-> Design Tokens implementation began Dec 2025 and is WIP. [See progress](https://github.com/internetarchive/openlibrary/issues/11555)
+**Use design tokens, not magic numbers.** Always use semantic tokens (e.g. `var(--border-radius-card)`) instead of primitives or hardcoded values. See the [Design Token Guide](/developers/frontend/design-tokens.md) for the two-tier architecture and usage examples.
 
 ### Applying CSS to Templates
 
@@ -159,7 +139,7 @@ Build with `docker compose run --rm home make js` or use the watch script, then 
 
 ## URL Routing
 
-Use the [route lookup tool](https://dev.openlibrary.org/developers/routes) to find which view class handles a given URL. Most routing is in [openlibrary/plugins](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins). Some routes (like `/books/OL..M/:title`) pass through to Infogami — see route patterns at the bottom of `openlibrary/core/models.py`.
+Most routing is in [openlibrary/plugins](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins). Some routes (like `/books/OL..M/:title`) pass through to Infogami — see route patterns at the bottom of `openlibrary/core/models.py`.
 
 See also: [The Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) | [Adding a new Router](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/README.md)
 
