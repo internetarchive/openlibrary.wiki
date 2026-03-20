@@ -1,16 +1,10 @@
+---
+order: 5
+---
+
 # Template Rendering Guide
 
-This guide is part of the Frontend Guide series. It provides a deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see.
-
-For an overview of all frontend topics (CSS, JavaScript, components, build process), see the [Frontend Guide](/developers/frontend/frontend-guide.md).
-
-## Prerequisites
-
-Before starting this guide, it is recommended that you follow the [Quick Start](/developers/quick-start.md) guide to set up your local environment.
-
-## Approach
-
-This guide follows a "working backwards" approach, starting from what visitors see on the Open Library website and then exploring the sequence of actions (the "lifecycle") that takes place to serve the HTML.
+A deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see. This is the foundation layer of the frontend architecture described in [Understanding the Frontend](/developers/frontend/understanding-the-frontend.md).
 
 ## The Anatomy of the Site
 
@@ -114,4 +108,4 @@ Based on this guide, you should now be able to:
 
 To learn where to add `render_template(...)` code and how to connect a URL to a response, see the [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme).
 
-For other frontend topics, return to the [Frontend Guide](/developers/frontend/frontend-guide.md).
+For other frontend topics, return to the [Frontend overview](/developers/frontend/index.md).
