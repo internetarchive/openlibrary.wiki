@@ -100,30 +100,243 @@ class OlExample extends LitElement {
 customElements.define("ol-example", OlExample);
 ```
 
-### Key principles
+### API design
 
-**Start with a narrow API.** Only expose properties and attributes that are immediately needed. It's easy to add later, hard to remove.
+**Start narrow — it's easy to add, hard to remove.** Only expose properties and attributes that are immediately needed.
 
-**Use design tokens for styling.** Components should consume semantic tokens from `static/css/tokens/`, not hardcoded values. See the [Design Token Guide](/developers/frontend/design-tokens.md) for the two-tier system and usage examples.
+**Use kebab-case for attribute names.** Lit maps camelCase properties to kebab-case attributes automatically when you set the `attribute` option:
 
-**Accessibility is required.** Every component must:
+```js
+/* ✅ Kebab-case, semantic names */
+static properties = {
+  isOpen: { type: Boolean, attribute: 'is-open' },
+  maxResults: { type: Number, attribute: 'max-results' },
+};
 
-- Use semantic HTML elements (`<button>`, `<nav>`, `<a>`)
-- Include ARIA roles and states where needed (`aria-expanded`, `aria-current`, `aria-label`)
-- Support keyboard navigation (Tab, Enter, Space, Arrow keys, Escape as appropriate)
-- Provide visible focus indicators with `:focus-visible`
+/* ❌ Avoid camelCase attributes */
+static properties = {
+  isOpen: { type: Boolean, attribute: 'isOpen' },
+};
+```
 
-**Events follow the `ol-<component>-<action>` pattern.** Use `CustomEvent` with `bubbles: true` and `composed: true` so events cross the Shadow DOM boundary.
+**Boolean attributes use presence = true.** Follow the HTML convention where the attribute's presence means true and its absence means false:
+
+```html
+<!-- ✅ Boolean attribute patterns -->
+<ol-dialog open>...</ol-dialog>
+<!-- open = true -->
+<ol-dialog>...</ol-dialog>
+<!-- open = false -->
+<ol-button disabled>Click</ol-button>
+<!-- disabled = true -->
+
+<!-- ❌ Don't require explicit true/false -->
+<ol-dialog open="true">...</ol-dialog>
+```
+
+### Styling
+
+Use design tokens from `static/css/tokens/`, not hardcoded values. CSS custom properties inherit through the Shadow DOM boundary, so tokens work directly in component styles:
+
+```js
+static styles = css`
+  :host {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+  }
+  button {
+    background: var(--color-primary);
+    border-radius: var(--border-radius-button);
+  }
+`;
+```
+
+See the [Design Token Guide](/developers/frontend/design-tokens.md) for the two-tier system and usage examples.
+
+### Accessibility
+
+Every component must meet these requirements.
+
+**Use semantic HTML.** Prefer `<button>`, `<nav>`, `<a>`, and other semantic elements over generic `<div>` and `<span>` elements. Semantic elements provide keyboard handling and screen reader announcements for free.
+
+**Include ARIA roles and states.** Add ARIA attributes when semantic HTML alone isn't sufficient:
+
+```js
+/* Dialog with proper ARIA */
+render() {
+  return html`
+    <div role="dialog" aria-modal="true" aria-labelledby="title">
+      <h2 id="title">${this.heading}</h2>
+      <div>${this.content}</div>
+    </div>
+  `;
+}
+
+/* Expandable section */
+html`
+  <button
+    aria-expanded=${this.isOpen}
+    aria-controls="panel"
+    @click=${() => this.isOpen = !this.isOpen}
+  >
+    ${this.heading}
+  </button>
+  <div id="panel" ?hidden=${!this.isOpen}>
+    ${this.content}
+  </div>
+`;
+```
+
+**Use `aria-live` for dynamic content** so screen readers announce changes:
+
+```js
+html`
+  <div aria-live="polite" aria-atomic="true">
+    ${this.results.length} results found
+  </div>
+`;
+```
+
+**Use `aria-busy` during loading states:**
+
+```js
+html`
+  <div aria-busy=${this.loading}>
+    ${this.loading
+      ? html`<span>Loading...</span>`
+      : html`<ul>
+          ${this.items.map((item) => html`<li>${item}</li>`)}
+        </ul>`}
+  </div>
+`;
+```
+
+### Keyboard navigation
+
+**Prefer native elements.** `<button>` handles Enter and Space automatically. If you must use a non-button element, add keyboard handlers:
+
+```js
+/* ✅ Prefer native button */
+html`<button @click=${this._handleClick}>Action</button>`;
+
+/* If you must use a div, replicate button behavior */
+html`
+  <div
+    role="button"
+    tabindex="0"
+    @click=${this._handleClick}
+    @keydown=${(e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        this._handleClick();
+      }
+    }}
+  >
+    Action
+  </div>
+`;
+```
+
+**Arrow keys navigate composite widgets.** For tabs, menus, and listboxes, arrow keys move between options while Tab moves focus out of the widget. Home/End jump to first/last items.
+
+**Escape closes overlays.** Dialogs, dropdowns, and popovers should close on Escape:
+
+```js
+connectedCallback() {
+  super.connectedCallback();
+  this._handleKeydown = (e) => {
+    if (e.key === 'Escape' && this.open) {
+      this.open = false;
+    }
+  };
+  document.addEventListener('keydown', this._handleKeydown);
+}
+
+disconnectedCallback() {
+  super.disconnectedCallback();
+  document.removeEventListener('keydown', this._handleKeydown);
+}
+```
+
+**Trap focus in modals.** When a modal is open, Tab should cycle through focusable elements within it, not escape to the page behind.
+
+**Provide visible focus indicators.** Use `:focus-visible` to show outlines only for keyboard users:
+
+```css
+/* ✅ Visible focus for keyboard users */
+button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* ❌ Never do this without an alternative */
+button:focus {
+  outline: none;
+}
+```
+
+**Don't use positive `tabindex` values.** Use `tabindex="0"` to add elements to the natural tab order, and `tabindex="-1"` for programmatic focus only.
+
+### Events
+
+**Use `CustomEvent` with `bubbles: true` and `composed: true`** so events cross the Shadow DOM boundary:
+
+```js
+this.dispatchEvent(
+  new CustomEvent("ol-book-select", {
+    detail: {
+      bookId: this.bookId,
+      title: this.title,
+    },
+    bubbles: true,
+    composed: true,
+  }),
+);
+```
+
+**Follow the `ol-<component>-<action>` naming pattern:**
 
 ```js
 "ol-pagination-change"; // ✅ Namespaced, descriptive
 "ol-dialog-close"; // ✅
+"ol-search-submit"; // ✅
+
 "change"; // ❌ Conflicts with native event
+"slideChange"; // ❌ camelCase, not standard
+"update:page"; // ❌ Vue convention, not standard
 ```
 
-**Use slots for composition.** Named slots let consumers inject content without the component needing to know about it.
+**Document all emitted events** in the JSDoc block:
+
+```js
+/**
+ * Search input with autocomplete.
+ *
+ * @element ol-search-input
+ * @fires ol-search-input - Fired on each keystroke. detail: { query: string }
+ * @fires ol-search-submit - Fired when search is submitted. detail: { query: string }
+ * @fires ol-search-clear - Fired when input is cleared
+ */
+```
+
+### Slots
+
+Named slots let consumers inject content without the component needing to know about it:
+
+```js
+render() {
+  return html`
+    <div class="card">
+      <header><slot name="header"></slot></header>
+      <div class="content"><slot></slot></div>
+      <footer><slot name="footer"></slot></footer>
+    </div>
+  `;
+}
+```
 
 ```html
+<!-- Usage -->
 <ol-card>
   <h3 slot="header">Book Title</h3>
   <p>Description in the default slot.</p>
@@ -132,7 +345,7 @@ customElements.define("ol-example", OlExample);
 ```
 
 > [!TIP]
-> For the full component specification — including detailed accessibility patterns, keyboard navigation requirements, and performance guidelines — see `docs/ai/web-components.md` in the codebase. That file is the authoritative reference for implementation details.
+> For the full component specification — including performance guidelines and additional patterns — see `docs/ai/web-components.md` in the codebase.
 
 ## Vue Components
 
