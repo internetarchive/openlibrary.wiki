@@ -44,22 +44,20 @@ If you find something which can't be translated correctly (perhaps because the t
 
 2. **Make a copy of the latest messages to translate.** The messages template file, `/openlibrary/i18n/messages.pot` should be copied as `messages.po` (note the difference in extension, the `t` for template is dropped for the copy) to your newly created folder.
 
-### Updating UI to include new language
+### Updating UI for New Language
 
-In order for a new language option to be available in our language drop-down and footer, the [language_list.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/languages/language_list.html) template must be updated to include the new language. An Open Library staff member can do this if you are unfamiliar with HTML.
+For a new language to appear in our language dropdown and footer, [language_list.html](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/languages/language_list.html) must be updated. An Open Library staff member can do this if you're unfamiliar with HTML.
 
-### Submitting translations
+### Submitting Translations
 
-You can edit the `message.po` file using your favourite editor, or a .po specific tool such as [poedit](https://poedit.net/), and send in a Pull Request. Pull Request guidelines are covered in [Contributing](/developers/CONTRIBUTING.md).
+Edit the `messages.po` file using your preferred editor or a .po-specific tool like [Poedit](https://poedit.net/), then submit a Pull Request. See [Contributing](/developers/CONTRIBUTING.md) for PR guidelines.
 
-### Viewing and testing your changes
+### Testing Your Changes
 
 Run `docker compose run --rm -uroot home make i18n` to build the translation files; then e.g. <http://localhost:8080/?lang=fr> should work.
 To view production Open Library in a preferred language, you will need to [adjust your browser language preferences](https://www.w3.org/International/questions/qa-lang-priorities). You can also use the `lang=` parameter on the URL with a two character language code, e.g. <https://openlibrary.org/?lang=fr>
 
-### Updating an existing language
-
-If changes have been made to the `.pot` file, to reflect those changes to a given language you need to merge the two files. Run the following, replacing `[CODE]` with your two-letter language code:
+### Updating an Existing Language
 
 ```sh
 docker compose run --rm -uroot home ./scripts/i18n-messages update [CODE]
@@ -79,9 +77,9 @@ Remember:
 - don't translate embedded HTML markup (e.g. `<b>`, `<a href=>`, etc)
 - do escape any embedded quotes (e.g. `\"`)
 
-### Validating your translations
+### Validating Translations
 
-Before submitting a PR with your translations, we recommend correcting any validation errors identified by the following script (replace `[CODE]` with your language code):
+Before submitting your PR, run validation (replace `[CODE]` with your language code):
 
 ```sh
 docker compose exec -uroot web ./scripts/i18n-messages validate [CODE]
