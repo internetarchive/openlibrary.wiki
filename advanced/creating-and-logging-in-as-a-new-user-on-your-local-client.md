@@ -1,16 +1,18 @@
-# Creating and Logging into New Users
+# Creating and Logging In as a New User
 
-Typically, logging into the Open Library entails cross-authenticating with an Internet Archive account. This isn't an option on the local-host, so a few work-arounds are needed to properly reproduce certain bugs.
+Open Library normally authenticates through Internet Archive accounts, which isn't available on localhost. To reproduce bugs requiring authentication, you can create users directly through Infogami using the Python shell in your web container.
 
-However, all is not lost! By delving into the python shell within your web container, we can directly add users through infogami, bypassing the typical process account creation process.
+## Step 1: Initialize Infogami
 
-## Step 1: Loading up Infogami
+Access the Python REPL within the `web` container:
 
-First, we have to execute the Python REPL within the `web` container in Docker; one way to accomplish this is `docker compose exec web python`.
+```bash
+docker compose exec web python
+```
 
-From here, we have to load up Infogami, and get it started.
+Load the Infogami configuration and initialize:
 
-```py
+```python
 import web
 import infogami
 from openlibrary.config import load_config
@@ -19,59 +21,85 @@ load_config('conf/openlibrary.yml') # for local dev
 infogami._setup()
 from infogami import config
 from infogami.infobase import server
+
+# Verify setup - should return a Site object:
+web.ctx.site
+# Output: <infogami.infobase.client.Site object at 0x7506c00c84d0>
 ```
 
-These commands get the necessary portions of infogami and the open library running. (Tip: While ctrl + V does not function to paste sections of code into the python command-line, right clicking will paste whatever's stored in your clipboard. If you're on Mac, or otherwise don't have right functionality, you might have to manually enter the code. Shift+Insert will also paste on some configurations.)
+## Step 2: Create and Activate the Account
 
-To test that this is working as intended, type `web.ctx.site` into the REPL. If it doesn't show up, something has gone wrong.
+Register a new user through the Infogami site connection, then activate it. Note the email address—you'll use it to log in:
 
-```py
->>> web.ctx.site
-<infogami.infobase.client.Site object at 0x7506c00c84d0>
-```
+```python
+# Set your username (modify this as needed):
+username = 'test_username'
 
-## Step 2: Creating and Activating the Account
+# Register the user:
+web.ctx.site.register(username, 'test_displayname', 'test@example.com', 'test_password')
+# Output:
+# 0.0 (5): SELECT * FROM store WHERE key='account/test_username'
+# 0.03 (2): 200 POST /openlibrary.org/account/register {'username': 'test_username', 'displayname': 'test_displayname', 'email': 'test@example.com', 'password': 'test_password'}
+# <Storage {'activation_code': None, 'email': 'test@example.com'}>
 
-Next, we run the account creation process through the connection in `web.ctx.site`. (If you want to look further into what's being done, the relevant class is located in `Infogami.infobase.client.py`.)
-
-```py
->>> web.ctx.site.register('test_username', 'test_displayname', 'test@example.com', 'test_password')
-0.0 (5): SELECT * FROM store WHERE key='account/test_username'
-0.03 (2): 200 POST /openlibrary.org/account/register {'username': 'test_username', 'displayname': 'test_displayname', 'email': 'test@example.com', 'password': 'test_password'}
-<Storage {'activation_code': None, 'email': 'test@example.com'}>
-```
-
-Keep in mind the email that you use here; it'll be necessary for logging in.
-
-Next, we have to initialize the site on the server's end, to be able to properly activate the account.
-
-```py
+# Activate the account on the server:
 site = server.get_site('openlibrary.org')
-site.account_manager.activate(<username>)
+site.account_manager.activate(username)
 ```
 
-At this point, the account should be activated. However, we're not quite finished. In order to login, we have to edit how the program spoofs the information that would normally be returned by the internet archive.
+## Step 3: Add Users to User Groups (Optional)
 
-## Step 3: Logging in
+Depending on the behavior you are testing locally, you may need to assign users to specific user groups. For example, to test the merge request process with a librarian account, you must add your test user to the librarians user group.
 
-In `openlibrary.plugins.upstream.account.py`, there should be a class called `xauth`.
+By default, new users created through this process have basic permissions only and cannot access librarian tools.
 
-![image](https://github.com/internetarchive/openlibrary/assets/131627264/439fe897-1a09-4914-b2fd-59f5ab9fd95f)
+### View Available User Groups
 
-In order to log-in to an account, result['itemname'] on line 121 (on this image), must be set to the account's username that you are trying to log into.
-
-Once this is set, you should be able to log into that account with the same email on your typical log-in screen. Remember; in order to access your admin account again, you'll have to change the item name back to `@openlibrary`.
-
-## Step 4 (Optional): Adding users to user groups
-
-Depending on the behavior that you are trying to recreate locally, it might become necessary to add your users to different user groups. For example, you may need to create merge requests using a user assigned to the librarians usergroup in order to test the merge process. The test user that you have created following the above instructions will only have basic permissions and will not be able to access librarian tools. By adding that user to the librarians usergroup, you will be able to log in as that user and access the functionality that you wish to test. With your local development instance running, the list of all usergroups can be viewed at [http://localhost:8080/usergroup](http://localhost:8080/usergroup).
+With your local development instance running, navigate to [http://localhost:8080/usergroup](http://localhost:8080/usergroup) to see all available user groups.
 
 ![Screenshot of the open library usergroup page](https://github.com/user-attachments/assets/d28a9e81-63d9-4f7c-acae-a0df5d6796db)
 
-Following the librarian user example, we can find the librarians usergroup page at [http://localhost:8080/usergroup/librarians](http://localhost:8080/usergroup/librarians). To add a user to a specific usergroup, open the page for that group from the list pictured above and append, `?m=edit`, to the end of the url. This will load the edit form for that usergroup which will allow you to add your newly created user.
+### Add a User to a User Group
+
+1. Open the user group page (e.g., [http://localhost:8080/usergroup/librarians](http://localhost:8080/usergroup/librarians))
+2. Click edit access the edit form
+3. In the members section, enter `/people/` followed by the username (e.g., `/people/test_username`)
+4. Save your changes
 
 ![Screenshot of the edit page for the librarians usergroup page](https://github.com/user-attachments/assets/e6146d93-6319-41ab-8605-9b9764f50afd)
 
-In the above screenshot, the librarians usergroup is being edited at the url, [http://localhost:8080/usergroup/librarians?m=edit](http://localhost:8080/usergroup/librarians?m=edit). To add your user, in the members section, enter `/people/` followed by the user's screen name (`/people/test_username` for the user, `test_username`, in the above example) and then click save once you are finished. After saving your changes, any valid users that you have added should now be added to that specific usergroup. You can verify this by logging in as that user and ensuring that the appropriate pages for that usergroup are now accessible. You can also check by navigating to the newly updated usergroup page to see if the user appears in the list of usergroup members.
+### Verify Membership
+
+Log in as the user to confirm that the appropriate user group pages and tools are now accessible. You can also verify membership by checking the user group page to see if the user appears in the member list.
 
 ![Screenshot of the librarians usergroup page with the newly added test user in the list of members](https://github.com/user-attachments/assets/aac8f287-e2ba-4db3-8ba2-5850cbaca9c8)
+
+## Step 4: Log In as the User
+
+If logged in as an admin, you can log in as the new user without modifying code:
+
+1. Navigate to the admin page: `http://localhost:8080/admin/people/test_username` (replace `test_username` if needed)
+2. Click "Login as this user"
+
+This automatically logs you in as that user.
+
+## Step 5 (Optional): Configure Authentication
+
+If you can't use the admin login method, modify the code directly.
+
+In `openlibrary/plugins/upstream/account.py`, locate the `xauth` class and find the `result` dictionary. Set `result['itemname']` to your username:
+
+```python
+result = {
+    "success": True,
+    "values": {
+        "locked": False,
+        "email": "openlibrary@example.org",
+        "itemname": "@openlibrary",  # Change to your username (e.g., "test_username")
+        "screenname": "openlibrary",
+        "verified": True,
+    },
+}
+```
+
+After making this change, you can log in using the email address you provided during registration. To restore admin access, change `result['itemname']` back to `@openlibrary`.
