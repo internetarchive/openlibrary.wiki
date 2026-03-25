@@ -5,7 +5,7 @@ import { pagefindPlugin } from 'vitepress-plugin-pagefind'
 // https://vitepress.dev/reference/site-config
 const vitePressConfigs = {
   title: "Open Library Docs", // Used in page title (like the tab) and metadata
-  description: "A new docs experience for Open Library",
+  description: "Documentation for openlibrary.org featuring guides and resources for developers, designers, librarians, and contributors",
   lang: 'en-US',
   head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }]],
   ignoreDeadLinks: [/^https?:\/\/localhost/], // set to true if you want to ignore all dead links
