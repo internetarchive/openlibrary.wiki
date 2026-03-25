@@ -18,10 +18,10 @@ features:
     link: "developers/"
   - title: Designers 🎨
     details: Make things beautiful
-    link: "designers/design-pattern-library"
+    link: "designers/design-pattern-library.md"
   - title: Translators 🌍
     details: Add your language
-    link: "everyone/internationalization"
+    link: "everyone/internationalization.md"
   - title: Librarians 📚
     details: Improve our catalogue
     link: "https://openlibrary.org/librarians"
