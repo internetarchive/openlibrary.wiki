@@ -42,7 +42,7 @@ Data dumps (e.g. ol_dump.txt.gz) may be manually regenerated on `ol-home0` withi
 
 ## History
 
-See original by @gdamdam at: <http://gio.blog.archive.org/2015/03/11/ol-how-to-generate-the-dump-files/>
+See original by @gdamdam at: <https://web.archive.org/web/20161204041456/http://gio.blog.archive.org/2015/03/11/ol-how-to-generate-the-dump-files/>
 
 ## How it Works
 
