@@ -38,7 +38,7 @@ New to Open Library development? Follow this order:
 
 Learn how the Open Library application is structured:
 
-- [Trace the **step-by-step** Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md)
+- [Trace the **step-by-step** Lifecycle of a Network Request](/developers/misc/request-lifecycle.md)
 - [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
 - [Understand Infogami](https://openlibrary.org/dev/docs/infogami)
 - [Review the Tech Stack](https://openlibrary.org/about/tech)
@@ -65,7 +65,7 @@ Information for server-side development:
 - **Data & Search:**
   - [Understand our Database Model (DDL)](/developers/backend/understanding-the-data-model.md)
   - [Work with the Solr search engine](/advanced/solr.md)
-  - [Work on the Import Pipeline](/advanced/developers-guide-to-data-importing.md)
+  - [Work on the Import Pipeline](/advanced/data-importing.md)
   - [Write Librarian Bots](/developers/backend/writing-bots.md)
 - **APIs & Architecture:**
   - [Use or Write APIs](https://openlibrary.org/developers/api)
@@ -77,7 +77,7 @@ Tips for local development:
 
 - [Import production data into your local environment](/developers/misc/loading-production-book-data.md)
 - [Login as admin in your local environment](/developers/CONTRIBUTING.md#logging-in-as-admin)
-- [Create new users locally](/advanced/creating-and-logging-in-as-a-new-user-on-your-local-client.md#creating-and-logging-into-new-users)
+- [Create new users locally](/advanced/local-user-setup.md#creating-and-logging-into-new-users)
 
 ## Common Coding Recipes & Techniques
 

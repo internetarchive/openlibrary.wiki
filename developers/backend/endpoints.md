@@ -16,7 +16,7 @@ If you are trying to find which handler/template serves a URL, it's best to sear
 
 If you are working with import APIs, start here:
 
-- [Data Importing Guide](/advanced/developers-guide-to-data-importing.md)
+- [Data Importing Guide](/advanced/data-importing.md)
 - [Public API docs](https://openlibrary.org/developers/api)
 
 ## FastAPI API Docs (Upcoming)

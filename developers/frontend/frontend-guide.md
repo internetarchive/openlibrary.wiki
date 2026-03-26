@@ -141,7 +141,7 @@ Build with `docker compose run --rm home make js` or use the watch script, then 
 
 Most routing is in [openlibrary/plugins](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins). Some routes (like `/books/OL..M/:title`) pass through to Infogami — see route patterns at the bottom of `openlibrary/core/models.py`.
 
-See also: [The Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) | [Adding a new Router](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/README.md)
+See also: [The Lifecycle of a Network Request](/developers/misc/request-lifecycle.md) | [Adding a new Router](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins/README.md)
 
 ## Partials
 

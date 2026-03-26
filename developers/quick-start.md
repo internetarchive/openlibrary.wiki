@@ -394,8 +394,8 @@ Here's what to do next:
 - [Pre-Commit Guide](/developers/tools/pre-commit.md) - Lint and formatting checks used in CI
 - [Frontend Guide](/developers/frontend/frontend-guide.md) - UI templates, CSS, JavaScript, and components
 - [Backend Guide](/developers/backend/index.md) - Current backend stack and migration context
-- [Data Importing Guide](/advanced/developers-guide-to-data-importing.md) - Operational import paths and caveats
-- [Lifecycle of a Network Request](/developers/misc/the-lifecycle-of-a-network-request.md) - End-to-end request flow through Open Library
+- [Data Importing Guide](/advanced/data-importing.md) - Operational import paths and caveats
+- [Lifecycle of a Network Request](/developers/misc/request-lifecycle.md) - End-to-end request flow through Open Library
 - [Coding Recipes](/developers/misc/coding-recipes.md) - Common implementation patterns
 
 ### Join the Community

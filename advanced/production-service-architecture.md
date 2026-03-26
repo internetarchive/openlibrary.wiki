@@ -116,7 +116,7 @@ When provisioning a new memcached server, remember to update/edit `/etc/memcache
 
 ## Performing Upgrades
 
-This is in response to <https://github.com/internetarchive/openlibrary/issues/7667>. When performing upgrades on production servers, follow a similar process to [/advanced/disaster-recovery-and-immediate-response.md](/advanced/disaster-recovery-and-immediate-response.md):
+This is in response to <https://github.com/internetarchive/openlibrary/issues/7667>. When performing upgrades on production servers, follow a similar process to [/advanced/disaster-recovery.md](/advanced/disaster-recovery.md):
 
 - [ ] create a new tracking issue on GitHub to keep notes and track progress.
 - [ ] notifying the #openlibrary channel and ensuring other staff are available prior to performing a deploy (try to get a 👍 from other staff to confirm)
