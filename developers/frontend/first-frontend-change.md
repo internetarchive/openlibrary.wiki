@@ -63,11 +63,11 @@ After making your change, verify it works in the local Docker environment.
 
 Some common pages to test:
 
-- **Book page**: `localhost:8080/books/OL1M` (edition) or `localhost:8080/works/OL1W` (work)
-- **Author page**: `localhost:8080/authors/OL1A`
-- **Search results**: `localhost:8080/search?q=test`
-- **Homepage**: `localhost:8080/`
-- **Lists**: `localhost:8080/people/openlibrary/lists`
+- **Book page**: [localhost:8080/books/OL1M](http://localhost:8080/books/OL1M) (edition) or [localhost:8080/works/OL1W](http://localhost:8080/works/OL1W) (work)
+- **Author page**: [localhost:8080/authors/OL1A](http://localhost:8080/authors/OL1A)
+- **Search results**: [localhost:8080/search?q=test](http://localhost:8080/search?q=test)
+- **Homepage**: [localhost:8080/](http://localhost:8080/)
+- **Lists**: [localhost:8080/people/openlibrary/lists](http://localhost:8080/people/openlibrary/lists)
 
 ### Testing components
 

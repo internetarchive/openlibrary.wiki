@@ -18,8 +18,8 @@ Here are a few examples of common templates:
 
 - Homepage: [`home/index.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), which gets rendered in [home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52)
 - Books Page(s): [`type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html) for both editions (e.g. <https://openlibrary.org/books/OL30162974M>) or works (<https://openlibrary.org/works/OL257943W>),
-- Subjects Page(s): [`subjects.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/subjects.html) (e.g. openlibrary.org/subjects/climbing)
-- Search: [`work_search.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/work_search.html) (e.g. openlibrary.org/search)
+- Subjects Page(s): [`subjects.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/subjects.html) (e.g. <https://openlibrary.org/subjects/climbing>)
+- Search: [`work_search.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/work_search.html) (e.g. <https://openlibrary.org/search>)
 - Login & Register: [`login.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/login.html) and [`account/create.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/create.html)
 
 > [!NOTE]  

@@ -4,7 +4,7 @@ This is an outline for [#9625](https://github.com/internetarchive/openlibrary/is
 
 First, read <http://openlibrary.org/trusted-book-providers>.
 
-## Table of Content
+## Table of Contents
 
 - What is (and isn't) a Web Book
 - How to import a single Web Book (as a librarian)
@@ -79,7 +79,7 @@ If one isn't listed, you can use the WayBackMachine to try to find the year when
 
 For example, for the web books <https://selectstarsql.com/> , you can prefix the url with [waybackmachine.org/](http://waybackmachine.org/) to see it at way back machine. So [waybackmachine.org/https://selectstarsql.com/](http://waybackmachine.org/https://selectstarsql.com/) .
 
-#### What do about books in multiple languages?
+#### What should I do about books in multiple languages?
 
 If a web book is available in multiple languages, create a separate edition for each language. Only fully completed languages should be created.
 

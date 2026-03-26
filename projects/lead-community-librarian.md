@@ -2,7 +2,7 @@
 
 Owner: [@seabelis](https://github.com/seabelis)
 
-Repo: <https://github.com/internetarchive/openlibrary-librarians>
+Repo: [openlibrary-librarians](https://github.com/internetarchive/openlibrary-librarians)
 Slack channel: #open-librarians-g
 
 - Welcome new librarians in #open-librarians-g

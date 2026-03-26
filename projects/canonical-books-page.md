@@ -37,6 +37,6 @@ Community, please make suggestions to represent your values so we can design a C
 
 ## Related
 
-<https://internetarchive.slack.com/archives/C0ETZV72L/p1521771852000004>
-<https://github.com/internetarchive/openlibrary/issues/844>
-<https://github.com/internetarchive/openlibrary/issues/684>
+- [Slack discussion](https://internetarchive.slack.com/archives/C0ETZV72L/p1521771852000004)
+- [#844](https://github.com/internetarchive/openlibrary/issues/844)
+- [#684](https://github.com/internetarchive/openlibrary/issues/684)

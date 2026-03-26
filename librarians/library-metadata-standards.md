@@ -8,7 +8,7 @@
 
 ### Location to publish standards
 
-Contribute schemas to <https://github.com/internetarchive/openlibrary-client/tree/master/olclient/schemata>
+Contribute schemas to [openlibrary-client/schemata](https://github.com/internetarchive/openlibrary-client/tree/master/olclient/schemata).
 
 See also:
 

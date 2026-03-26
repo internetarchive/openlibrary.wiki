@@ -64,7 +64,7 @@ The following must be called within a controller that has access to `web.ctx`:
 user = accounts.get_current_user()
 ```
 
-## Fetching books from Open Library with Availability
+## Fetching Books from Open Library with Availability
 
 See: <https://openlibrary.org/dev/docs/api/search>
 
@@ -72,7 +72,7 @@ See: <https://openlibrary.org/dev/docs/api/search>
 
 See: <https://github.com/internetarchive/openlibrary/pull/7928>
 
-## Setting / unsetting a Cookie on login or registration
+## Setting or Unsetting a Cookie on Login or Registration
 
 You might want to set a cookie when a patron logs in or registers to persist information, such as a setting, across page views. For instance, if a patron logs in and they have print disabled access (something we'd need to check on every page view) we can save this using a session cookie:
 

@@ -399,7 +399,7 @@ This will effectively undo your commit (or commits) and return the changes to st
 
 In the VSCode Source Control tab:
 
-- Hover over the changed you file you want to undo changes to
+- Hover over the changed file you want to undo changes to
 - Hit the minus sign to remove it from staging
 - Hit the reverse symbol to undo the changes
 
@@ -565,6 +565,5 @@ Result:
 
 ![Screenshot 2025-05-20 at 7 00 14 AM](https://github.com/user-attachments/assets/099d50f1-d5f8-490c-a496-9a1f21bbf71a)
 
-You can <https://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506>
-
-- Getting Started flow roughly based on <https://gist.github.com/Chaser324/ce0505fbed06b947d962>
+- Getting Started flow roughly based on [this gist by Chaser324](https://gist.github.com/Chaser324/ce0505fbed06b947d962)
+- Example of [code suggestions in a PR](https://github.com/ArchiveLabs/lenny/pull/23/files#r2098066506)

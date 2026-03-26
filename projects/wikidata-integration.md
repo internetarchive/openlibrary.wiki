@@ -51,7 +51,7 @@ It is similar to wikipedia in that it is crowdsourced but it provides structured
 
 **Why do we want to use wikidata?**
 
-It give us access to rich structured data (such as biographical info, awards, and much more) to enhance the patron's experience.
+It gives us access to rich structured data (such as biographical info, awards, and much more) to enhance the patron's experience.
 
 **What about bulk importing data?**
 

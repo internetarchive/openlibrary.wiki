@@ -19,4 +19,5 @@ Here is an example PR of adding [Cita Press](https://github.com/internetarchive/
 
 ## What is a Direct Provider?
 
-TODO
+> [!NOTE]
+> This section is a placeholder and will be updated once the process is standardized.
