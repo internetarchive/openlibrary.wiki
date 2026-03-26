@@ -33,7 +33,7 @@ The main `books.html` base template is used to render the patron's...
   - ![image](https://github.com/internetarchive/openlibrary/assets/978325/88bb8024-226c-4792-a943-d3ed4bb4c98a)
 - Individual List pages
   - <img width="624" alt="Screenshot 2023-10-05 at 9 41 36 PM" src="https://github.com/internetarchive/openlibrary/assets/978325/bc0cc8ba-8839-4eb8-8678-689bf4efd869">
-- Loan History page (in development but will look similar to the Reading Log pages
+- Loan History page (in development but will look similar to the Reading Log pages)
 
 ## Routing
 
@@ -70,7 +70,7 @@ In [#5080](https://github.com/internetarchive/openlibrary/issues/5080), you can 
 This proposal will not work as implemented because book titles, authors, and other searchable data are not stored in the ReadingLog database table—only the Open Library identifiers. This may be achievable with Solr in the future. But assuming we did have the desired info in our database (and as a thought exercise):
 
 1. First, we'd need to update the Reading Log html template (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/account/books.html>) to include a search box (design task). For a first version, we'd probably use an html form which submits a GET search query , similar to what we have on the author's page: <https://openlibrary.org/authors/OL7283091A>
-   ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (1)](https://user-images.githubusercontent.com/978325/115574144-38ef9c80-a276-11eb-9ff9-5c53f78e45cb.png). In the future, we might want to use javascript (similar to how we the real-time Search box works at the top of the website):
+   ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (1)](https://user-images.githubusercontent.com/978325/115574144-38ef9c80-a276-11eb-9ff9-5c53f78e45cb.png). In the future, we might want to use javascript (similar to how the real-time Search box works at the top of the website):
    ![openlibrary org_authors_OL7229114A_Robert_Alan_Hill (2)](https://user-images.githubusercontent.com/978325/115574443-7a804780-a276-11eb-875f-5325f5b61ebc.png)
 2. Next, we'd need to update the `public_my_books` controller method in <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L733-L760> to accept a GET parameter. Already, the function expects a `page` variable to be sent as a GET parameters (<https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L738>) so accomplishing this should be as straightforward as adding another parameters like, `i = web.input(page=1, search=None)`.
 3. When/where we fetch the patron's books here: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/account.py#L754>, we need to alter the logic to check whether a `i.search` query is present (e.g. `if i.search`). If the `i.search` value is present, we'll need change the line `readlog.get_works` call so this optional `search` parameter is passed along with our request for matching books.

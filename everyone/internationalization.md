@@ -107,7 +107,7 @@ cp openlibrary/i18n/messages.pot openlibrary/i18n/te/messages.po
 # edit openlibrary/i18n/te/messages.po and fill the translations
 ```
 
-The `.po` files are compiled to `.mo` files to be able to use them by gettext system. This is done by `make i18n` automatically when the code is deployed, but needs to be done manually by a maintainer when deploying to dev.openlibrary.org .
+The `.po` files are compiled to `.mo` files to be able to use them by gettext system. This is done by `make i18n` automatically when the code is deployed, but needs to be done manually by a maintainer when deploying to the testing environment.
 
 ### Glossary
 

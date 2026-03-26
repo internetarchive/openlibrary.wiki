@@ -420,7 +420,7 @@ We're going to write a `ImportBulkMarcIABot` in `openlibrary-bots`
    e.g. <http://www.archive.org/download/trent_test_marc/180221_ItemID_Test_001.mrc?range=0:5>
 3. We'll use ^ with the correct item + file to get the first MARC and then use the LEADER to process the rest
 4. We'll take the MARC, call the MarcBinary code in `openlibrary/catalog/marc/marc_binary.py`
-5. We'll need to expose a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (w/o IA book item)
+5. We'll need to expose a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (without IA book item)
 6. Add `"local_id": ["urn:trent:12345"]` key to Open Library book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API.
 
 #### Importing Partner MARCs with Local ID Barcodes
