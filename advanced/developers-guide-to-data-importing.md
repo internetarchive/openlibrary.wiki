@@ -39,8 +39,8 @@ Many of the following options may require [applying for a `bot` account](/develo
 
 If you know the ISBN or [ASIN](https://en.wikipedia.org/wiki/Amazon_Standard_Identification_Number) of a book that is missing from Open Library, you may be able to import it "automagically" using the `https://openlibrary.org/isbn/:identifier:` API.
 
-> [!Note]
-> This API only works for ISBN-10 and thus any ISBN-13 provided must be convertible to an ISBN 10.
+> [!NOTE]
+> This API only works for ISBN-10 and thus any ISBN-13 provided must be convertible to an ISBN-10.
 
 ### How ISBN Fetching API Works
 
@@ -106,7 +106,7 @@ import_data = {
     "publish_date": "1954",
     "source_records": ["amazon:B0016VINB0"],
 }
-r = session.post(import_url, data=json.dumps(data))
+r = session.post(import_url, data=json.dumps(import_data))
 r.text  # Verify import
 ```
 
@@ -140,7 +140,7 @@ import_data = {
     "publish_date": "1954",
     "source_records": ["amazon:B0016VINB0"],
 }
-r = ol.session.post(import_url, data=json.dumps(data))
+r = ol.session.post(import_url, data=json.dumps(import_data))
 r.text  # Verify import
 
 # Now we can fetch the book object and make changes!
@@ -293,7 +293,7 @@ For instance, let’s say we want to create a bot which discovers isbns from Ama
 
 ##### Submitting ISBNs in Bulk
 
-Please do not run this list of isbns directly against our <https://openlibrary.org/isbn/:isbn`> API because it is highly rate-limited. Instead, @hornc is writing a [`modern-import-bot`](https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot) designed to take safely lists of isbns (from a specified archive.org item) and queue the isbns up to be safely imported into Open Library.
+Please do not run a list of ISBNs directly against our [ISBN API](https://openlibrary.org/isbn/:isbn) because it is highly rate-limited. Instead, @hornc is writing a [`modern-import-bot`](https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot) designed to take safely lists of isbns (from a specified archive.org item) and queue the isbns up to be safely imported into Open Library.
 
 As a result, once your bot has collected a list of isbns for a certain time period, the first step is to upload the isbns to its Archive.org item (which should have been created in step #1 and named according to the bot which generated the isbns -- e.g. <https://archive.org/details/amazon-new-arrivals-isbns> within the <https://archive.org/details/ol_data> collection) as `<date>_<source>_isbns.csv` -- e.g. `2019-06-25_amazon_isbns.csv`
 
@@ -309,7 +309,7 @@ In order for this entire process to work correctly and not produce bad data, we'
 
 #### Ongoing Automatic Imports
 
-Most qualifying Archive.org books are automatically imported into Open Library through a process calls **ImportBot**. [ImportBot](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py) is a script in the `scripts/` directory which is continuously run via a supervisorctl task on an internal machine called `ol-home`. The script makes a privileged call to [`core/ia.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L358) which queries Archive.org for books which meet import criteria (i.e. have a MARC record, have the right digitization `repub-state`, etc). The call to `core/ia.py`'s `get_candidate_ocaids` returns a list of `ocaids` which are batch-submitted using a queue to <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py> --
+Most qualifying Archive.org books are automatically imported into Open Library through a process called **ImportBot**. [ImportBot](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py) is a script in the `scripts/` directory which is continuously run via a supervisorctl task on an internal machine called `ol-home`. The script makes a privileged call to [`core/ia.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L358) which queries Archive.org for books which meet import criteria (i.e. have a MARC record, have the right digitization `repub-state`, etc). The call to `core/ia.py`'s `get_candidate_ocaids` returns a list of `ocaids` which are batch-submitted using a queue to <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/importapi/code.py> --
 See #3 on [Batch import by JSONL](#batch-importing-jsonl) above.
 
 #### Direct Import by OCAID
@@ -391,7 +391,7 @@ Importing [whitenightsother00dostiala](https://archive.org/details/whitenightsot
 
 #### Bulk Import by OCAID
 
-Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by ocaid.
+Assuming you have API write access, you can use ImportBot's [`import_ocaids`](https://github.com/internetarchive/openlibrary/blob/master/scripts/manage-imports.py#L67) method directly to import a list of Archive.org items into Open Library by OCAID.
 
 **NB** As of 2019-07, the ocaid import process is being revised by @charles to relax some outdated ocaid import constraints which are currently [preventing Open Library from importing tens of thousands of valid book items and their records](/advanced/archive-org-open-library-synchronisation.md). e.g. right now MARC records and `repub-state`s are required, which we may want to relax. Also, we run into problems when Archive.org has multiple books for the same `isbn` (this causes a collision where a valid duplicate editions is rightfully caught by our duplication detector and prevented from being imported as a new edition). Ideally, perhaps, editions on Open Library would have multiple `ocaids`, but we're not there yet in our data model.
 
@@ -420,8 +420,8 @@ We're going to write a `ImportBulkMarcIABot` in `openlibrary-bots`
    e.g. <http://www.archive.org/download/trent_test_marc/180221_ItemID_Test_001.mrc?range=0:5>
 3. We'll use ^ with the correct item + file to get the first MARC and then use the LEADER to process the rest
 4. We'll take the MARC, call the MarcBinary code in `openlibrary/catalog/marc/marc_binary.py`
-5. We'll have to exposed a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (w/o IA book item)
-6. Add `"local_id": ["urn:trent:12345"]`key to openlibrary book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API from
+5. We'll need to expose a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (w/o IA book item)
+6. Add `"local_id": ["urn:trent:12345"]` key to Open Library book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API.
 
 #### Importing Partner MARCs with Local ID Barcodes
 
@@ -490,16 +490,16 @@ In order to measure progress and gaps, we need some metrics...
 ### Sources of import metadata
 
 - Libraries, MARC data
-  - PROs:
+  - Pros:
     - Better metadata
     - More detail
     - Author distinction with dates
-  - CONs:
+  - Cons:
     - Tend to be older books... primarily because we are not actively seeking new dumps? SFPL was the most recently extracted catalog imported (<https://archive.org/details/marc_openlibraries_sanfranciscopubliclibrary>).
 - Booksellers, ISBN lookup
-  - PROs
+  - Pros:
     - Newer books, incentive to keep up, market driven, popular modern books emphasised.
-  - CONs
+  - Cons:
     - Lighter metadata
     - Frequently include notebooks and other products with ISBNs for sale that we might want to exclude
     - Frequently include non-book products with other identifiers (or incorrectly converted data in ISBN field) in their catalogs
@@ -520,10 +520,6 @@ IDEA: Define a bookseller metadata quality threshold. Heuristics to decide wheth
   - Misaligned metadata (good values in incorrect fields, multiple values in one field etc.)
   - Mismatched identifiers contribute to conflation issues
 
-### Current state
-
-_.. notes written, pending .._
-
 ### Other issues related to importing
 
 - Add book UI
@@ -534,15 +530,8 @@ _.. notes written, pending .._
 ### Related resources
 
 - Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
-- [/advanced/developers-guide-to-data-importing.md](/advanced/developers-guide-to-data-importing.md)
 - <https://openlibrary.org/developers/api>
 - <https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot>
-
-#### Historical -- we likely want to resume the intent of these efforts
-
-- <https://openlibrary.org/dev/docs/data>
-- <https://openlibrary.org/about/help>
-- <https://openlibrary.org/about/requirements>
 
 ## Unified Import System
 
@@ -563,15 +552,12 @@ Video walkthrough here: (how OL Imports work) <https://archive.org/details/openl
 See code: <https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/ia.py#L313-L399>
 
 - There is a thing called the ImportBot daemon. It runs 24/7 checking the ImportQueue for new batches of ~1,000 records. These batches can include ia or any number of partner records.
-- There's also a cron job (i.e. a timed linux job) which runs IA Imports once a day. This cron job calls the code above (i.e. get_candidate_ocaids) to fetch archive.org IDs (i.e. ocaids) and submits them to the ImportQueueto be processed by [1]
+- There's also a cron job (i.e. a timed linux job) which runs IA Imports once a day. This cron job calls the code above (i.e. get_candidate_ocaids) to fetch archive.org IDs (i.e. ocaids) and submits them to the ImportQueue to be processed by [1]
 
 ### Overview of Known Data Sources
 
-_Penguin Books_
-<https://developer.penguinrandomhouse.com/docs/read/enhanced_prh_api>
-
-_Google Books_
-<https://developers.google.com/books/docs/v1/getting_started>
+- [Penguin Random House API](https://developer.penguinrandomhouse.com/docs/read/enhanced_prh_api)
+- [Google Books API](https://developers.google.com/books/docs/v1/getting_started)
 
 ## References
 
@@ -579,22 +565,8 @@ _Google Books_
 - [Writing Bots](/developers/backend/writing-bots.md)
 - [Open Library API docs](https://openlibrary.org/developers/api)
 - [openlibrary-client](https://github.com/internetarchive/openlibrary-client)
-
-_OCLC Worldcat Book Lookup_
-<https://platform.worldcat.org/api-explorer/apis/Classify/ClassificationResource/Search>
-
-_Simon and Schuster_
-<http://www.simonandschuster.biz/c/biz-seasonal-catalogs>
-<https://catalog.simonandschuster.com/?cid=16322>
-
-_Library of Congress_
-25M MARCs
-<https://www.loc.gov/cds/products/MDSConnect-books_all.html>
-
-_Hathi Trust_
-16.8M volumes, 8M book titles, 38% public domain
-<https://www.hathitrust.org/bib_api>
-
-_Wikidata_
-lookup any identifier (author, subject, language,...) and find other identifiers for the same entity
-<https://www.wikidata.org/>
+- [OCLC WorldCat Book Lookup](https://platform.worldcat.org/api-explorer/apis/Classify/ClassificationResource/Search)
+- [Simon and Schuster](https://catalog.simonandschuster.com/?cid=16322)
+- [Library of Congress](https://www.loc.gov/cds/products/MDSConnect-books_all.html) (25M MARCs)
+- [Hathi Trust](https://www.hathitrust.org/bib_api) (16.8M volumes, 8M book titles, 38% public domain)
+- [Wikidata](https://www.wikidata.org/) — lookup any identifier (author, subject, language, etc.) and find other identifiers for the same entity
