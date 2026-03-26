@@ -1,4 +1,4 @@
-# How to Import Production Data into Your Local Environment
+# Import Production Data Locally
 
 Your local development environment contains a minimal dataset, which is insufficient for testing features on real-world data or debugging issues with specific records.
 
