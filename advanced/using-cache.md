@@ -34,9 +34,9 @@ In [some cases](https://github.com/internetarchive/openlibrary/issues/10318#issu
 
 ```py
 def my_cachable_function(web_ctx_lang):
-if 'env' not in web.ctx:
-    delegate.fakeload()
-    web.ctx.lang = web_ctx_lang
+    if 'env' not in web.ctx:
+        delegate.fakeload()
+        web.ctx.lang = web_ctx_lang
 ```
 
 ## Walkthrough
@@ -65,7 +65,7 @@ This call to `memcache_memoize` returns a cache-enabled version of `fibonacci` t
 
 ## Reference Code
 
-See [generic_carousel](https://github.com/internetarchive/openlibrary/blob/3bad3325e1392102db485dea34db67a186af2dcf/openlibrary/plugins/openlibrary/home.py#L181-L208)'s use of `cache.memcache_memoize` in `plugins/openlibrary/home.py` to cache the any result computed by `get_ia_carousel_books` function for 2 minutes.
+See [generic_carousel](https://github.com/internetarchive/openlibrary/blob/3bad3325e1392102db485dea34db67a186af2dcf/openlibrary/plugins/openlibrary/home.py#L181-L208)'s use of `cache.memcache_memoize` in `plugins/openlibrary/home.py` to cache any result computed by the `get_ia_carousel_books` function for 2 minutes.
 
 ## How to test cache
 
@@ -78,8 +78,7 @@ import time
 import web
 import infogami
 from openlibrary.config import load_config
-load_config('conf/openlibrary.yml') # for local dev
-# load_config('/olsystem/etc/openlibrary.yml') # for prod
+load_config('conf/openlibrary.yml')
 infogami._setup()
 from infogami import config
 from openlibrary.core import cache
@@ -92,10 +91,10 @@ my_cached_function = cache.memcache_memoize(my_function, key_prefix='myfunc', ti
 
 # An example call:
 # Calling `my_cached_function` will first check cache to see if a pre-computed value already exists.
-# It does so by first computing a key based on the `key_prefix`  a
-
- to the cache that looks something like "myfunc-arg1-arg2-kwarg1-kwarg2"
-# and save its value as well as the timestamp for when it was computed.
+# It does so by first computing a key based on the `key_prefix` and the args/kwargs passed,
+# which looks something like "myfunc-arg1-arg2-kwarg1-kwarg2", and then checking the cache.
+# If no cached value exists, it will compute the result, save it in cache along with a
+# timestamp, and return the result.
 # The next time we call it, the cache system will check the time to see whether to return
 # the cached value or whether to call `my_function` again and update the value in cache.
 my_cached_function('arg1', 'arg2', a=2, b=3)
