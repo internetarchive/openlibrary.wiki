@@ -138,10 +138,9 @@ As seen in component [PageBanner](#pagebanner)
 
 #### modifiers
 
-If this button is not large enough for add the large modifier ('btn--large')
+If this button is not large enough, add the large modifier (`btn--large`).
 
-e.g.
-the read ebook button on [a book page](https://openlibrary.org/books/OL7885696M/Charlotte's_Web)
+For example, the read ebook button on [a book page](https://openlibrary.org/books/OL7885696M/Charlotte's_Web):
 
 ![screen shot 2018-11-02 at 4 20 35 pm](https://user-images.githubusercontent.com/148752/47944809-46084d80-debb-11e8-8605-3701e29136f8.png)
 
@@ -239,11 +238,11 @@ As seen on [stats](https://openlibrary.org/stats)
 ### ColorBoxOverlay
 
 An overlay that expands images. Visible when clicking the image of the author on their page.
-[Author page](https://dev.openlibrary.org/authors/OL21718A/Bill_Bryson)
+See [author page](https://openlibrary.org/authors/OL21718A/Bill_Bryson) for an example.
 
 ![Screen Shot 2019-06-22 at 14 25 17PMPDT](https://user-images.githubusercontent.com/978325/59980045-17072f00-95a5-11e9-994b-e3c4c6941a7b.png)
 
-Also used when clicking the image of a book cover on a [book page](https://dev.openlibrary.org/books/OL3684559M/A_short_history_of_nearly_everything).
+Also used when clicking the image of a book cover on a [book page](https://openlibrary.org/books/OL3684559M/A_short_history_of_nearly_everything).
 
 ![Screen Shot 2019-06-23 at 10 51 30AMPDT](https://user-images.githubusercontent.com/978325/59980043-140c3e80-95a5-11e9-939b-16e3ff992ab8.png)
 
@@ -402,7 +401,7 @@ Can be displayed on **any page** via JS to report feedback to a user after some 
 
 #### Footer
 
-The footer appears at the top of every page.
+The footer appears at the bottom of every page.
 
 ![Footer](https://user-images.githubusercontent.com/978325/45580060-bc84b980-b841-11e8-98e1-8041c4d5be60.png)
 
@@ -611,7 +610,7 @@ Used when loading the carousel for changing covers for a book. Possibly reusable
 
 ### SubNav
 
-A list of navigation links (tabs) that appear under the title e.g. [Recent changes](https://openlibrary.org/recentchanges). When one is selected it should be bolded.
+A list of navigation links (tabs) that appear under the title e.g. [Recent Changes](https://openlibrary.org/recentchanges). When one is selected it should be bolded.
 
 <img width="626" alt="Screen Shot 2020-03-28 at 10 50 05 AM" src="https://user-images.githubusercontent.com/148752/77829855-eaf37e00-70e1-11ea-94b0-f0773830b9b3.png">
 (Note the title "Recent Changes" should not be considered part of the component.

@@ -43,4 +43,4 @@ Is a page taking a long time to load? Add `_profile=true` to the url in order to
 
 ### Website Performance
 
-You can run a webpagetest via <https://www.webpagetest.org/result/180907_EQ_f494162d3f798fbe574d1350cf68de89> in order to obtain a better picture of openlibrary.org's performance on various devices given constraints
+You can run a web page test via <https://www.webpagetest.org/> to obtain a better picture of openlibrary.org's performance on various devices given constraints.

@@ -36,24 +36,17 @@ The jqplay tool mentioned in the guide is particularly useful for learning how j
 
 This page can be expanded with worked examples for tasks useful to the Open Library community. Future topics may include:
 
-<https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options>
-
-case insensitive searches:
+- [ripgrep common options](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options)
+- Case insensitive searches:
 
 ```sh
 rg -z -i 'irvine welsh' a.txt.gz
 ```
 
-Useful regular expressions for matching things that can vary slightly in spelling, and using `-o` to only output the bits that match
+Useful regular expressions for matching things that can vary slightly in spelling, and using `-o` to only output the bits that match.
 
-only outputting the lines that don't match `-v`
+- Only outputting the lines that don't match (`-v`).
+- Using `-w` to only match word boundaries.
+- Searching for weird typographical characters using `-F`.
 
-Using `-w` to only match "word boundaries"
-
-Searching for weird typographical characters using `-F`
-
-<https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#common-options>
-
-Sorting, counting and doing set operations on the output (e.g. how many people have wikidata IDs but no viaf id)
-
-Advanced use of jq query language.
+Sorting, counting and doing set operations on the output (e.g. how many people have Wikidata IDs but no VIAF ID). Advanced use of jq query language.

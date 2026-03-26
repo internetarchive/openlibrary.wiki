@@ -215,7 +215,7 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 | 01                    | Distinctive Title               |
 | 02                    | ISSN Key Title of Serial        |
 | 03                    | Title in Original Language      |
-| 04                    | Title Acronymn                  |
+| 04                    | Title Acronym                   |
 | 05                    | Abbreviated Title               |
 | 06                    | Title in other language         |
 | 07                    | Thematic title of journal issue |
@@ -243,7 +243,7 @@ Cory McCloud from Bibliometa has been collaborating with us to get ONIX records 
 
 - **Full Path:** /Product/CountryOfPublication
 
-### 4. CityOfPublication = city where published (oxford)-
+### 4. CityOfPublication = city where published (Oxford)
 
 - **Full Path:** /Product/CityOfPublication
 
@@ -295,7 +295,5 @@ Some of the fields will need to be discussed:
 
 The import strategy to import these books is to have a bot which parses through the XML in the ONIX Record. The following steps are followed while processing the ONIX Feed:
 
-1. Check if there are any errors in the XML File which contains the ONIX Records.
-2. Parsing through a single ONIX Record which is under which is under the Product Tag. Inside a single Product Tag, we parse through tags like `ProductIdentifier`, `Title`, `Publisher`, `CountryOfPublication`, `CityOfPublication`, `MediaFile`, `Language` to obtain the required results.
-3.
-4.
+1. Check if there are any errors in the XML file which contains the ONIX records.
+2. Parse through a single ONIX record which is under the Product tag. Inside a single Product tag, parse through tags like `ProductIdentifier`, `Title`, `Publisher`, `CountryOfPublication`, `CityOfPublication`, `MediaFile`, `Language` to obtain the required results.
