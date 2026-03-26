@@ -12,7 +12,7 @@ Data dumps should be created on `ol-home0` within the `openlibrary-cron-jobs-1` 
 
 Data dumps (e.g. ol_dump.txt.gz) may be manually regenerated on `ol-home0` within the `openlibrary-cron-jobs-1` Docker container:
 
-## Run an out-of-cycle Open Library Data Dump (Aug. 2022)
+## Run an out-of-cycle Open Library Data Dump
 
 1. Log into the host `ol-home0`
 2. `tmux` # The data dumps are a long-running process and `tmux` enables reconnecting to a host that has been disconnected.
@@ -34,11 +34,6 @@ Data dumps (e.g. ol_dump.txt.gz) may be manually regenerated on `ol-home0` withi
 1. Log into the host `ol-home0`
 2. `docker logs openlibrary-cron-jobs-1 2>&1 | grep openlibrary.dump | less`
    - Or to follow the logs during the process: `docker logs openlibrary-cron-jobs-1 --follow`
-
-## Related Issues
-
-<https://github.com/internetarchive/openlibrary/issues/5402> - cron is presently broken
-<https://github.com/internetarchive/openlibrary/issues/5719> - fix for October 2021-10
 
 ## History
 
@@ -95,8 +90,9 @@ you@ol-home:/1/var/tmp$ source /opt/openlibrary/venv/bin/activate # Activate vir
 
 ### Generating Denormalized Works Dump
 
-XXX: This script returns exceptions!
-Each denormalized Work dump record/row is a JSON document with the following fields:
+> [!WARNING]
+> This script may return exceptions.
+> Each denormalized Work dump record/row is a JSON document with the following fields:
 
 - work – The work documents
 - editions – List of editions that belong to this work

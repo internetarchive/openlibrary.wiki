@@ -20,27 +20,21 @@ To apply for a privileged bot account:
 
 ## Getting Started: Rules
 
-**Question:** I have a bot account. Can I start fixing thousands of problems immediately?
+**Q: I have a bot account. Can I start fixing thousands of problems immediately?**
 
-**Answer:** Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the <https://github.com/internetarchive/openlibrary-bots> repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as a reviewer.
+Do not run a bot script to change metadata in bulk (more than 100 records) until it has been reviewed by Charles (@hornc on GitHub). The correct process is to create a new directory for your bot in the <https://github.com/internetarchive/openlibrary-bots> repository, open a PR, and add Charles (@hornc) or Mek (@mekarpeles) as a reviewer.
 
----
+**Q: I have a metadata question about how my bot should work, a question about using the openlibrary-client, or I need a code review for my bot. Who do I ask?**
 
-**Question** I have a metadata question about how my bot should work, a question about using the openlibrary-client, or I need a code review for my bot. Who do I ask?
+@hornc (Charles on Slack) leads metadata and can answer questions about the `openlibrary-client` and writing/registering bots to fix metadata or add new books to the catalog.
 
-**Answer:** @hornc (Charles on Slack) leads metadata and can answer questions about the `openlibrary-client` and writing/registering `bots` to fix metadata or add new books to the catalog.
+**Q: I have written a bot. Am I ready to run it?**
 
----
+If your bot script is ready, fork the <https://github.com/internetarchive/openlibrary-bots> repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles has reviewed and approved your script, or your bot privileges may be revoked.
 
-**Question:** I have written a bot. Am I ready to run it?
+**Q: My bot reads metadata from a source file and modifies records on Open Library. Should these source data files be saved?**
 
-**Answer:** If your bot script is ready, fork the <https://github.com/internetarchive/openlibrary-bots> repository, create a new branch, add a directory named according to the action your bot will perform, and submit a PR for review. Do not run bulk modifications until @hornc or @mekarpeles has reviewed and approved your script, or your bot privileges may be revoked.
-
----
-
-**Question:** My bot reads metadata from a source file and modifies records on Open Library. Should these source data files be saved?
-
-**Answer:** Yes. If your bot adds new or updated metadata from files, commit those files with your script to <https://github.com/internetarchive/openlibrary-bots>.
+Yes. If your bot adds new or updated metadata from files, commit those files with your script to <https://github.com/internetarchive/openlibrary-bots>.
 
 ### openlibrary-client Library
 

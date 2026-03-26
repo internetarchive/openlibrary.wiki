@@ -15,7 +15,7 @@ The following tables list Author Identifiers and Edition Identifiers, including 
 | ORCID   | Open Researcher and Contributor ID              | 0000-0001-2345-6789                                                                        | [ORCID](https://orcid.org)                                   |
 | WD ID   | Wikidata item identifier                        | Q6290611                                                                                   | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) |
 
-### Edition Identifiers
+## Edition Identifiers
 
 | ID        | Description                                            | Example          | Docs                                                                                                                                   |
 | --------- | ------------------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |

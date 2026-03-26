@@ -62,7 +62,7 @@ With your local development instance running, navigate to [http://localhost:8080
 ### Add a User to a User Group
 
 1. Open the user group page (e.g., [http://localhost:8080/usergroup/librarians](http://localhost:8080/usergroup/librarians))
-2. Click edit access the edit form
+2. Click edit to access the edit form
 3. In the members section, enter `/people/` followed by the username (e.g., `/people/test_username`)
 4. Save your changes
 
