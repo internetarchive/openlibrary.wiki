@@ -117,12 +117,12 @@ ssh ol-web4 sudo supervisorctl restart openlibrary
 Sometimes an error occurs while compiling the homepage and an empty body is cached:
 <https://github.com/internetarchive/openlibrary/issues/6646>
 
-_Solution:_ You can use this the url to hit to clear the homepage memcache entry: <https://openlibrary.org/admin/inspect/memcache?keys=home.homepage.en.pd-&action=delete> . Note the .pd . Remove that if you want to clear the cache for non printdisabled users.
+_Solution:_ You can use the following URL to clear the homepage memcache entry: <https://openlibrary.org/admin/inspect/memcache?keys=home.homepage.en.pd-&action=delete>. Note the `.pd`. Remove that if you want to clear the cache for non-print-disabled users.
 
 ### Notes
 
 - If solr-updater or import-bot or deploy issue, or infobase (API), check `ol-home`
-- If lending information e.g. books appear as available on OL when they are waitlisted on IA, this is a freak incident w/ memcached and we'll need to ssh into each memcached (ol-mem\*) and `sudo service memcached restart`
+- If lending information e.g. books appear as available on OL when they are waitlisted on IA, this is a freak incident with memcached and we'll need to SSH into each memcached (`ol-mem*`) and `sudo service memcached restart`
 - If there's an issue with ssl termination, static assets, connecting to the website, check `ol-www1` (which is where all traffic enters and goes into haproxy -- which also lives on this machine). Another case is abuse, which is documented in the troubleshooting guide (usually haproxy limits or banning via nginx `/opt/openlibrary/olsystem/etc/nginx/deny.conf`
 - If there's a database problem, sorry (`ol-db0` primary, `ol-db1` replication, `ol-backup1`)
 - If we're seeing `ol-web1` and `ol-web2` offline, it may be network, upstream, DNS, or a breaking dependency, CHECK [NAGIOS](https://monitor.archive.org/cgi-bin/nagios3/status.cgi?hostgroup=24.openlibrary&style=detail) + alert #ops + #openlibrary. Check the logs in `/var/log/openlibrary/` (esp. `upstart.log`)

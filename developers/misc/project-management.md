@@ -55,7 +55,7 @@ Note the following:
 
 1. **The label's label (!) matters.** Each label starts with a **prefix** that groups the labels into sorted list. Labels prefixed with "~" are deprecated. Labels prefixed with a developer's initials are managed by that developer (for their own purposes).
 
-2. **Label color matters.** Each prefix has a common hue (developers, pick your hue!). Generally, the prefixes are orthogonal (an issue can only have one _Priority_, only one _Type_, from the managed set). So if you see an issue with more than label of a given hue, something might be awry. Labels get reduced color saturation (greyed out) labels to indicate they are deprecated. Lower color values (whiter) typically suggest reduced urgency. The label text also has these indicators, for accessibility (since not everyone sees all the colors).
+2. **Label color matters.** Each prefix has a common hue (developers, pick your hue!). Generally, the prefixes are orthogonal (an issue can only have one _Priority_, only one _Type_, from the managed set). So if you see an issue with more than one label of a given hue, something might be awry. Labels get reduced color saturation (greyed out) labels to indicate they are deprecated. Lower color values (whiter) typically suggest reduced urgency. The label text also has these indicators, for accessibility (since not everyone sees all the colors).
 
 3. **Be careful** touching labels on issues belonging to others! People are using the labels to actively manage their activity. You can add and remove labels from an issue:
 
@@ -183,7 +183,7 @@ It is considered good form, immediately prior to closing a bug, to add a label i
 | -------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
 | ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Duplicate**        | This issue or pull request already exists (see comments for pointer to it). [managed] |
 | ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Not Reproducible** | Closed because we cannot reproduce the issue. [managed]                               |
-| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Not an Issue**     | Questions and discussions resolved or moved to Gitter or Slack. [managed]             |
+| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Not an Issue**     | Questions and discussions resolved or moved to Slack. [managed]                       |
 | ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Will Not Fix**     | Closed because we have decided not to address this (e.g. out of scope). [managed]     |
 
 Some observations:
@@ -198,23 +198,23 @@ Some observations:
 
 There are some issues that affect multiple modules, or are related to a user story or workflow that touches multiple systems, and we use "theme" labels to identify them. This list is expected to grow.
 
-| Color                                                    | Label                           | Description                                                                              |
-| -------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Accessibility**        | Work related to disability accessibility. [managed]                                      |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Book Sponsorship**     | Issues related to the workflow for book sponsorship. [managed]                           |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Backup/Restore**       | Issues related to disaster recovery, backup/restore, data dumps. [managed]               |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Design**               | Issues related to UI design, branding, etc. [managed]                                    |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Development**          | Issues related to the developer experience and the dev environment. [managed]            |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Identifiers**          | Issues related to ISBN's or other identifiers in metadata. [managed]                     |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Internationalization** | Making OpenLibrary work for both foreign-language users and books. [managed]             |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Performance**          | Issues related to UI or Server performance. [managed]                                    |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Reading Log**          | Related to workflows for creating, modifying, displaying a user's reading log. [managed] |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Search**               | Issues related to search UI and backend. [managed]                                       |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Upgrade to Python 3**  | Issues relating to the systemwide upgrade from Python 2 to Python 3. [managed]           |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Testing**              | Work related to tests that need to be written or fixed. [managed]                        |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Translation**          | Work related to language accessibility. [managed]                                        |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Public-APIs**          | Issues related to APIs accessible to external parties. [managed]                         |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Editing**              | Issues related to APIs accessible to external parties. [managed]                         |
+| Color                                                    | Label                           | Description                                                                                |
+| -------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Accessibility**        | Work related to disability accessibility. [managed]                                        |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Book Sponsorship**     | Issues related to the workflow for book sponsorship. [managed]                             |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Backup/Restore**       | Issues related to disaster recovery, backup/restore, data dumps. [managed]                 |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Design**               | Issues related to UI design, branding, etc. [managed]                                      |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Development**          | Issues related to the developer experience and the dev environment. [managed]              |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Identifiers**          | Issues related to ISBN's or other identifiers in metadata. [managed]                       |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Internationalization** | Making OpenLibrary work for both foreign-language users and books. [managed]               |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Performance**          | Issues related to UI or Server performance. [managed]                                      |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Reading Log**          | Related to workflows for creating, modifying, displaying a user's reading log. [managed]   |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Search**               | Issues related to search UI and backend. [managed]                                         |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Upgrade to Python 3**  | Issues relating to the systemwide upgrade from Python 2 to Python 3 (completed). [managed] |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Testing**              | Work related to tests that need to be written or fixed. [managed]                          |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Translation**          | Work related to language accessibility. [managed]                                          |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Public-APIs**          | Issues related to APIs accessible to external parties. [managed]                           |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Editing**              | Issues related to APIs accessible to external parties. [managed]                           |
 
 The unifying characteristic of Themes is that they involve issues that touch many parts of the repo (UI, Server, Configuration, Documentation, Data).
 
@@ -322,4 +322,4 @@ The assignee of a PR is responsible for:
 - **testing the PR** before merging. Comment about how you tested in the PR. If _any_ changes are made to the PR code, you will have to test it again before merging.
 - **merging (or closing)** the PR.
 
-Each Monday (as of 2022) we triage PRs (excluding drafts) and make sure they have leads assigneed so that nothing gets stuck.
+Each Monday we triage PRs (excluding drafts) and make sure they have leads assigned so that nothing gets stuck.

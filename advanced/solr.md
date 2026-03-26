@@ -157,10 +157,12 @@ Whenever a record is updated on Open Library, the corresponding entry in the sea
 
 #### 1. The Manual Way
 
-The openlibrary/solr module has the [update_work.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/solr/update_work.py) script for updating solr. Even though the script name is indicating only work, it can be used for updating even edition and author documents in solr.
+The openlibrary/solr module has the [update_work.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/solr/update_work.py) script for updating solr. Even though the script name indicates only work, it can be used for updating even edition and author documents in Solr.
 
-To update a one or more entries manually:
-WARNING: be sure to use the right openlibrary.yml file…
+To update one or more entries manually:
+
+> [!WARNING]
+> Be sure to use the right openlibrary.yml file.
 
 ```sh
 python openlibrary/update_work.py --config openlibrary.yml /books/OL123M /works/OL234W /authors/OL45A
@@ -168,7 +170,7 @@ python openlibrary/update_work.py --config openlibrary.yml /books/OL123M /works/
 
 By default, the script performs an commit to the Solr. Doing a commit ensures that the changes are flushed to the disk and available to search requests from now on. However, it is very expensive operation and takes more than 5 minutes (at the time of writing this).
 
-To update the documents without out committing them, add `–nocommit` flag:
+To update the documents without committing them, add `-nocommit` flag:
 
 ```sh
 python openlibrary/update_work.py --config openlibrary.yml --nocommit /books/OL123M /works/OL234W /authors/OL45A

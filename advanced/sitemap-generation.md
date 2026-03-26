@@ -8,8 +8,7 @@ See original documentation at:
 
 Sitemaps are generated on `ol-home` using the latest data dump `ol_dump.txt.gz` as the source file. See [Generating Data Dumps](/advanced/generating-data-dumps.md) for more on generating `ol_dump`
 
-The last dump is available at: <http://openlibrary.org/data/ol_dump_works_latest.txt.gz>
-for more details, you can see <https://openlibrary.org/developers/dumps>.
+The last dump is available at: <http://openlibrary.org/data/ol_dump_works_latest.txt.gz>. For more details, see <https://openlibrary.org/developers/dumps>.
 
 ## Generating Sitemaps
 
@@ -19,12 +18,11 @@ To generate the Sitemap, execute this code on ol-home:
 ssh ol-home
 cd /1/var/tmp  # this way you can rsync it from rsync://ol-home/var_1/tmp/
 python /1/var/lib/openlibrary/deploy/openlibrary/openlibrary/data/sitemap.py ol_dump_works_latest.txt.gz
-# or is this the right script? /opt/openlibrary/openlibrary/scripts/2009/01/sitemaps/sitemap.py
 ```
 
 ## Making Sitemaps Live
 
-After the sitemap is generated you need to place it in /1/var/lib/openlibrary/sitemaps
+After the sitemap is generated you need to place it in `/1/var/lib/openlibrary/sitemaps`
 as defined in /olsystem/etc/nginx/sites-available/openlibrary.conf on ol-www1.
 
 ```nginx
