@@ -4,9 +4,9 @@ order: 1
 
 # Quick Start
 
-**Estimated time:** 45-90 minutes
-**Difficulty:** Beginner-friendly
-**Prerequisites:** Git and Docker installed (see below!)
+- **Estimated time:** 45-90 minutes
+- **Difficulty:** Beginner-friendly
+- **Prerequisites:** Git and Docker installed (see below!)
 
 This guide will take you from zero to making your first contribution to Open Library. It's designed for developers who want to jump in and start contributing quickly, without getting overwhelmed by details.
 
