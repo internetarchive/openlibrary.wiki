@@ -39,9 +39,9 @@ New to Open Library development? Follow this order:
 
 Learn how the Open Library application is structured:
 
+- [Understand Infogami](/developers/backend/infogami.md)
 - [Trace the **step-by-step** Lifecycle of a Network Request](/developers/misc/request-lifecycle.md)
 - [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
-- [Understand Infogami](https://openlibrary.org/dev/docs/infogami)
 - [Review the Tech Stack](https://openlibrary.org/about/tech)
 - [Technical Tour & System Overview (1h video)](https://archive.org/details/openlibrary-tour-2020/technical_overview.mp4)
 
