@@ -4,13 +4,28 @@ This guide covers running and writing tests for the Open Library project.
 
 ## Running Tests
 
+### When to Use What
+
+| Scenario                              | Command        |
+| ------------------------------------- | -------------- |
+| Full test suite (before opening a PR) | `make test`    |
+| Python-only changes                   | `pytest`       |
+| JavaScript-only changes               | `npm run test` |
+| Type checking Python                  | `make mypy`    |
+
+All commands below run inside `docker compose run --rm home`.
+
 ### Run All Tests
+
+Runs the full test suite — Python tests, JavaScript tests, and type checks. Use this before opening a PR or when your changes touch multiple parts of the codebase.
 
 ```bash
 docker compose run --rm home make test
 ```
 
 ### Run Python Tests Only
+
+Use `pytest` when your changes only affect Python files. This is faster than running the full suite.
 
 ```bash
 docker compose run --rm home pytest
@@ -30,11 +45,15 @@ docker compose run --rm home pytest -k "test_name_pattern"
 
 ### Run JavaScript Tests
 
+Use `npm run test` when your changes only affect JavaScript or CSS files.
+
 ```bash
 docker compose run --rm home npm run test
 ```
 
 ### Run Type Checks
+
+Runs mypy type checking on the Python codebase.
 
 ```bash
 docker compose run --rm home make mypy
