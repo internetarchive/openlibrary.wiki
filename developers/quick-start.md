@@ -57,7 +57,7 @@ git pull upstream master
 git switch -c 123/fix/brief-description
 ```
 
-Branch naming: `issue-number/type/brief-description` where type is `fix`, `feature`, `refactor`, `docs`, or `test`.
+Branch naming: `issue-number/type/brief-description` where `123` is the GitHub issue number, type is `fix`, `feature`, `refactor`, `docs`, or `test`, and `brief-description` is a short summary of the change.
 
 For the full Git workflow (remotes, rebasing, updating PRs), see the [Git Workflow Guide](/developers/tools/git.md).
 

@@ -209,7 +209,7 @@ For troubleshooting or to learn more, see [working on your branch](#working-on-y
 git switch -c 1234/fix/fix-the-thing
 ```
 
-Specifying `-c` creates a new branch, and `switch` switches to it. The typical branch name format is `[issue number]/[fix/feature/hotfix]/[short-issue-description]`
+Specifying `-c` creates a new branch, and `switch` switches to it. The typical branch name format is `[issue number]/[fix/feature/refactor/docs/test/hotfix]/[short-issue-description]`
 
 **3. Make changes/commit:**
 
