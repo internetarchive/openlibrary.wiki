@@ -6,7 +6,7 @@ order: 1
 
 - **Estimated time:** 45-90 minutes
 - **Difficulty:** Beginner-friendly
-- **Prerequisites:** [Docker](https://docs.docker.com/get-docker/), [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), and [pre-commit](https://pre-commit.com/#install) installed
+- **Prerequisites:** [Docker](https://docs.docker.com/get-docker/), [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), and [pre-commit](/developers/tools/pre-commit.md) installed
 
 This guide takes you from zero to your first pull request. It's a guided walkthrough — each step links to deeper guides when you need more detail.
 
@@ -94,7 +94,7 @@ docker compose run --rm home make test   # run all tests
 pre-commit run                           # lint and formatting
 ```
 
-For targeted testing and pre-commit usage, see the [Testing Guide](/developers/tools/testing.md) and [Pre-Commit Guide](/developers/tools/pre-commit.md).
+For targeted testing, see the [Testing Guide](/developers/tools/testing.md).
 
 ## Step 6: Commit and Push (~5 minutes)
 
