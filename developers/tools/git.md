@@ -92,11 +92,11 @@ git remote add upstream https://github.com/internetarchive/openlibrary.git
 ### Verify the new remote named 'upstream'
 
 ```sh
-$ git remote -v
-origin  git@github.com:USERNAME/openlibrary.git (fetch)
-origin  git@github.com:USERNAME/openlibrary.git (push)
-upstream        https://github.com/internetarchive/openlibrary.git (fetch)
-upstream        https://github.com/internetarchive/openlibrary.git (push)
+git remote -v
+# origin  git@github.com:USERNAME/openlibrary.git (fetch)
+# origin  git@github.com:USERNAME/openlibrary.git (push)
+# upstream        https://github.com/internetarchive/openlibrary.git (fetch)
+# upstream        https://github.com/internetarchive/openlibrary.git (push)
 ```
 
 Note that `origin` is `git@`. If it is not, see [Forking and Cloning the Open Library Repository](#forking-and-cloning-the-open-library-repository).
