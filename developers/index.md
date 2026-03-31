@@ -17,6 +17,7 @@ Use these as the source of truth for contributor workflows:
 - Git and PR workflow: [Git Workflow](/developers/tools/git.md)
 - Linting and CI checks: [Pre-Commit Guide](/developers/tools/pre-commit.md)
 - Running tests: [Testing Guide](/developers/tools/testing.md)
+- Community norms and contribution standards: [Contributing](/developers/CONTRIBUTING.md)
 
 ## Development Tools
 
@@ -42,6 +43,7 @@ Learn how the Open Library application is structured:
 - [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
 - [Understand Infogami](https://openlibrary.org/dev/docs/infogami)
 - [Review the Tech Stack](https://openlibrary.org/about/tech)
+- [Technical Tour & System Overview (1h video)](https://archive.org/details/openlibrary-tour-2020/technical_overview.mp4)
 
 ## Contributing to the Front-end
 
@@ -76,7 +78,6 @@ Information for server-side development:
 Tips for local development:
 
 - [Import production data into your local environment](/developers/misc/loading-production-book-data.md)
-- [Login as admin in your local environment](/developers/CONTRIBUTING.md#logging-in-as-admin)
 - [Create new users locally](/advanced/local-user-setup.md#creating-and-logging-into-new-users)
 
 ## Common Coding Recipes & Techniques
