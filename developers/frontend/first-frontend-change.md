@@ -10,7 +10,7 @@ This guide walks you through the practical steps of making a frontend change to 
 
 Before writing any code, take a few minutes to set yourself up for success:
 
-1. **Find an issue.** Look for issues labeled [`Good First Issue`](https://github.com/internetarchive/openlibrary/labels/Good%20First%20Issue) if you're new to the project. Avoid issues with labels like `Needs: Staff Decision`, `Needs: Designs`, or `Needs: Lead` — these haven't been vetted yet. Some issues have been previously discussed and declined — check for linked issues or PRs.
+1. **Find an issue.** Look for [Good First Issues](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee) if you're new to the project. Avoid issues with labels like `Needs: Staff Decision`, `Needs: Designs`, or `Needs: Lead` — these haven't been vetted yet. Some issues have been previously discussed and declined — check for linked issues or PRs.
 
 2. **Get assigned.** Comment on the issue to express interest and wait for assignment. This prevents duplicate work.
 
