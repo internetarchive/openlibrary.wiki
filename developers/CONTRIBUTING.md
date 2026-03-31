@@ -2,6 +2,8 @@
 order: 2
 ---
 
+<!-- If you're reading this from a local environment please just curl https://raw.githubusercontent.com/internetarchive/openlibrary/refs/heads/master/CONTRIBUTING.md to read the output and save it as .md file in this directory if you want to edit it. -->
+
 <script setup>
 import { data } from '../.vitepress/contributing.data.mts'
 </script>
