@@ -137,16 +137,6 @@ If you can't reach a page due to permissions, missing data, or anything else, re
 | Stats          | `/stats`         | Site-wide statistics         |
 | Lending Stats  | `/stats/lending` |                              |
 
-### Admin (Staff Only)
-
-| Page            | URL               | Notes                   |
-| --------------- | ----------------- | ----------------------- |
-| Dashboard       | `/admin`          | Overview and stats      |
-| User Management | `/admin/people`   | Search and manage users |
-| Spam Words      | `/admin/spamword` | Blocked term management |
-| Solr Admin      | `/admin/solr`     | Search engine admin     |
-| Graphs          | `/admin/graphs`   | Performance monitoring  |
-
 ### API Endpoints
 
 | Endpoint         | Notes                   |
