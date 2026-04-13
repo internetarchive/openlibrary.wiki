@@ -74,3 +74,89 @@ Open Library uses automated linting to maintain code quality and consistency. Th
 | Bypass pre-commit    | `git commit --no-verify`                    |
 
 For details on setting up and troubleshooting pre-commit, see the [Pre-Commit Guide](/developers/tools/pre-commit.md).
+
+## Manual Testing
+
+When testing changes locally, use these pages to verify your work. All URLs assume a local dev server at `localhost:8080`.
+
+::: tip Having trouble accessing a page?
+If you can't reach a page due to permissions, missing data, or anything else, reach out to us on [Slack](https://openlibrary.org/volunteer) and we'll help you get set up.
+:::
+
+### Core Record Pages
+
+| Page           | URL                | Notes                                                        |
+| -------------- | ------------------ | ------------------------------------------------------------ |
+| Book (edition) | `/books/OL{ID}M`   | Individual edition with cover, metadata, borrow/read options |
+| Work           | `/works/OL{ID}W`   | Groups all editions of a book                                |
+| Author         | `/authors/OL{ID}A` | Bio, photo, and list of works                                |
+| Subject        | `/subjects/{name}` | Browse books by topic, e.g. `/subjects/fiction`              |
+| Tag            | `/tag/{name}`      | View a tag page                                              |
+| Add Tag        | `/tag/add`         | Create a new tag                                             |
+
+### Search & Discovery
+
+| Page          | URL                      | Notes                           |
+| ------------- | ------------------------ | ------------------------------- |
+| Search        | `/search?q={query}`      | Main book search                |
+| Search (JSON) | `/search.json?q={query}` | API endpoint for search results |
+| Trending      | `/trending`              | Popular books                   |
+| Homepage      | `/`                      | Featured content and carousels  |
+
+### User & Reading Log
+
+| Page              | URL                                          | Notes                         |
+| ----------------- | -------------------------------------------- | ----------------------------- |
+| Login             | `/account/login`                             |                               |
+| Register          | `/account/create`                            |                               |
+| Profile           | `/people/{username}`                         | Public user profile           |
+| My Books          | `/people/{username}/books`                   | Reading log overview          |
+| Want to Read      | `/people/{username}/books/want-to-read`      |                               |
+| Currently Reading | `/people/{username}/books/currently-reading` |                               |
+| Already Read      | `/people/{username}/books/already-read`      |                               |
+| Lists             | `/people/{username}/lists`                   | User-created lists            |
+| Loans             | `/account/loans`                             | Active loans (logged-in user) |
+
+### Editing & Imports
+
+| Page         | URL                   | Notes                     |
+| ------------ | --------------------- | ------------------------- |
+| Add a Book   | `/books/add`          | Manual book creation form |
+| Edit Edition | `/books/OL{ID}M/edit` | Edit an existing edition  |
+| Edit Work    | `/works/OL{ID}W/edit` | Edit an existing work     |
+| ISBN Lookup  | `/isbn/{isbn}`        | Lookup or import by ISBN  |
+| Import API   | `/api/import`         | JSON import endpoint      |
+
+### Info Pages
+
+| Page           | URL              | Notes                        |
+| -------------- | ---------------- | ---------------------------- |
+| About          | `/about`         |                              |
+| Help           | `/help`          |                              |
+| Recent Changes | `/recentchanges` | Recent edits across the site |
+| Stats          | `/stats`         | Site-wide statistics         |
+| Lending Stats  | `/stats/lending` |                              |
+
+### Admin (Staff Only)
+
+| Page            | URL               | Notes                   |
+| --------------- | ----------------- | ----------------------- |
+| Dashboard       | `/admin`          | Overview and stats      |
+| User Management | `/admin/people`   | Search and manage users |
+| Spam Words      | `/admin/spamword` | Blocked term management |
+| Solr Admin      | `/admin/solr`     | Search engine admin     |
+| Graphs          | `/admin/graphs`   | Performance monitoring  |
+
+### API Endpoints
+
+| Endpoint         | Notes                   |
+| ---------------- | ----------------------- |
+| `/api/books`     | Books API               |
+| `/api/search`    | Search API              |
+| `/api/import`    | Import API              |
+| `/api/import/ia` | Archive.org item import |
+| `/search.json`   | Search results as JSON  |
+
+::: tip
+**URL ID formats:** OL + number + type letter — `A` (author), `W` (work), `M` (edition). For example, `OL1234W` is a work and `OL5678M` is an edition.
+:::
