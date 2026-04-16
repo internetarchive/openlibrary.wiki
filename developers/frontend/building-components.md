@@ -4,39 +4,57 @@ order: 4
 
 # Building Components
 
-This guide covers when and how to build interactive UI components for Open Library. It replaces the previous "Using Vue" page and reflects the current direction: **Lit web components are the standard for new interactive UI**.
+## Three layers
 
-## When to Build a Component
+Before deciding between Lit, Vue, and vanilla JavaScript, it helps to think about **which layer of the app** you're working in. Open Library's frontend falls into three layers. Each has a default home, but the orchestration layer has room to pick different tools depending on complexity.
 
-Not every interactive element needs to be a web component. Use this decision framework:
+1. **UI layer — the visual building blocks.** Buttons, chips, popovers, composite widgets. Pure presentation: no `fetch`, no app state beyond the component itself, no assumptions about where the data came from. Lit is the tool, and these components live in `openlibrary/components/lit/`. Anything in this folder is expected to work identically across the whole site.
 
-**Build a Lit web component when:**
+2. **Orchestration layer — the page's "app."** Orchestration code is the glue that wires up a specific page or feature: it listens for events from UI components, coordinates page-level state, and calls services to talk to the backend. This is where the frontend's _domain knowledge_ lives — who the current user is, what "add to list" means, which API to hit. The tool depends on complexity:
+   - **Vanilla JavaScript controllers** for most pages — a plain module under `openlibrary/js/<feature>/` that wires up the DOM.
+   - **Lit components with domain logic** when a complex interaction pattern benefits from component encapsulation (its own state, slots, events). These live _outside_ `components/lit/`, typically in `openlibrary/js/<feature>/components/`. They may import services and make network calls — the design-system contract doesn't apply to them.
+   - **Vue** when the feature is genuinely stateful and multi-view — a mini-app.
 
-- The UI is interactive and benefits from encapsulation (its own styles, state, events)
-- The element will be reused across multiple pages or contexts
-- The behavior is complex enough to warrant a clean API (attributes, events, slots)
+3. **Service layer — the domain.** API calls, response shaping, auth helpers, business rules. Plain ES modules, no framework. `ListService.js` is the existing example to follow.
 
-**Use vanilla JavaScript when:**
+The payoff of this split: a design-system Lit component is trivially swappable because nothing downstream depends on its internals, a service is trivially testable because it has no DOM, and the orchestration layer is the only place that's allowed to know about both.
 
-- The interaction is a one-off page enhancement (e.g., toggling a section)
-- The behavior is simple DOM manipulation tied to a specific template
-- There's no need for style encapsulation or reusability
+## Which layer am I in?
 
-**Use a template change when:**
+Ask yourself what you're building, and the layer usually picks itself:
 
-- The change is purely visual or structural
-- No client-side interactivity is needed
-- Server-rendered HTML is sufficient
+| Thing you're building                                                                | Layer         | Default tool                       |
+| ------------------------------------------------------------------------------------ | ------------- | ---------------------------------- |
+| A reusable presentational widget (chip, pagination, button)                          | UI            | Lit, in `components/lit/`          |
+| Wiring a specific page's components to API calls and state                           | Orchestration | Vanilla controller                 |
+| A reusable interaction pattern that needs domain logic (`fetch`, app-specific state) | Orchestration | Lit, in `js/<feature>/components/` |
+| A stateful, multi-view mini-app (barcode scanner, library explorer)                  | Orchestration | Vue                                |
+| Calling the backend, transforming responses, encoding domain rules                   | Service       | ES module                          |
+| A purely visual or structural change, no client-side JS needed                       | —             | Template change                    |
 
 ## Lit Web Components
 
 [Lit](https://lit.dev/) is a lightweight library for building web components with declarative templates and reactive properties. Open Library's Lit components use Shadow DOM for style encapsulation.
 
+This section covers **design-system Lit components** — the pure UI layer that lives in `openlibrary/components/lit/`. Lit can also be used as an orchestration tool when a complex domain-aware interaction pattern benefits from component encapsulation; that's covered in the [Orchestration layer](#orchestration-layer-wiring-the-page) section. The rules below only apply to design-system components.
+
+### The design-system contract
+
+A design-system Lit component's job is to look and behave a certain way — not to know anything about Open Library's backend or data model. In practice:
+
+- **Interaction logic is fine.** Internal state, event handling, keyboard navigation, ARIA, open/closed, debounced input — this is what components are for.
+- **Domain logic is kept out.** No `fetch` calls, no API URLs, no app-specific data shapes. If a component needs the backend to do something, emit an event and let the host decide what to do with it.
+
+The difference in practice: an `<ol-confirm-bar>` that emits `ol-confirm` with the selected IDs can be used in three features. One that calls `fetch('/lists/add')` itself has already made decisions for all of them.
+
+If the component you need genuinely can't do its job without knowing about lists, books, users, or the API, it's not a design-system component. Build it as an orchestration Lit component in the feature folder instead — same framework, different rules.
+
 ### Where components live
 
-- Component files: `openlibrary/components/lit/`
-- Registry: `openlibrary/components/lit/index.js` — every component must be registered here
+- Design-system components: `openlibrary/components/lit/`
+- Registry: `openlibrary/components/lit/index.js` — every design-system component must be registered here
 - Reference implementation: `OlPagination.js` — a complete example showing properties, events, keyboard navigation, ARIA, and scoped styles
+- Orchestration Lit components (with domain logic) live in `openlibrary/js/<feature>/components/` — see the Orchestration layer section
 
 ### Naming conventions
 
@@ -344,20 +362,168 @@ render() {
 </ol-card>
 ```
 
+### Consuming Lit components
+
+Lit components are standard custom elements, so anything that can render HTML can use them.
+
+**From server-rendered HTML (Templetor):**
+
+```html
+<ol-button variant="primary">Borrow</ol-button>
+```
+
+**From a vanilla controller:**
+
+```js
+const btn = root.querySelector("ol-button");
+btn.disabled = true;
+btn.addEventListener("ol-button-click", (e) => {
+  /* ... */
+});
+```
+
+**From Vue:**
+
+```vue
+<ol-button :disabled="isLoading" @ol-button-click="handleClick">
+  Save
+</ol-button>
+```
+
+Vue is encouraged to consume Lit primitives rather than re-implement them — a bespoke Vue button drifting visually from `ol-button` is exactly the kind of fragmentation the design system is meant to prevent.
+
 > [!TIP]
 > For the full component specification — including performance guidelines and additional patterns — see `docs/ai/web-components.md` in the codebase.
 
-## Vue Components
+## Orchestration layer: wiring the page
 
-Vue is used for a few specialized, JavaScript-heavy tools:
+Once you have UI components, something has to wire them up to the rest of the app. That's the orchestration layer. It listens for events from components, holds any page-level state that doesn't belong inside a component, and calls service modules when the backend needs to be touched.
 
-- **Librarian merge UI** — complex form interactions for merging book records
-- **Reading stats** — rich data visualization of reading activity
-- **Library Explorer** — self-contained browsing experience
+The orchestration layer is where the frontend's domain knowledge lives. You have three tools to choose from, picked by complexity.
 
-Vue is **not** the default for new UI. If you're considering Vue for a new feature, discuss it in the issue first. In most cases, a Lit web component is the better choice — it's lighter, uses platform standards, and doesn't require a framework runtime.
+### Vanilla JavaScript controllers
 
-For existing Vue components, files live in `openlibrary/components/` as `.vue` files.
+Most Open Library pages are server-rendered HTML lightly enhanced with behavior — wire up a button, toggle a panel, fetch an update. A plain controller in `openlibrary/js/<feature>/index.js` exporting an `init(rootEl)` function is the right shape. Keep fetches inside service modules; let the controller be glue.
+
+### Lit components with domain logic
+
+When an interaction pattern is complex enough that it benefits from component encapsulation _and_ it needs to know about the domain, write it as a Lit component — but put it outside `components/lit/`. Typical home: `openlibrary/js/<feature>/components/`. These components may import services, make network calls, and carry app-specific state. The design-system contract doesn't apply to them; they're orchestration dressed as components.
+
+A common pattern is a domain-aware wrapper around a design-system primitive. The component below is illustrative, not a real component in the codebase:
+
+```js
+// openlibrary/js/my-books/components/MyBooksDeleteButton.js
+import { LitElement, html } from "lit";
+import { ListService } from "../../services/ListService.js";
+
+/**
+ * Delete button scoped to the My Books feature. Wraps `ol-button` and
+ * calls `ListService.remove` internally.
+ *
+ * @element my-books-delete-button
+ * @fires my-books-delete-button-delete - Fired after the book is deleted. detail: { bookId: string }
+ */
+class MyBooksDeleteButton extends LitElement {
+  static properties = {
+    /** ID of the book this button will remove */
+    bookId: { type: String, attribute: "book-id" },
+  };
+
+  render() {
+    return html`<ol-button @ol-button-click=${this._delete}>Delete</ol-button>`;
+  }
+
+  async _delete() {
+    await ListService.remove([this.bookId]);
+    this.dispatchEvent(
+      new CustomEvent("my-books-delete-button-delete", {
+        detail: { bookId: this.bookId },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+}
+customElements.define("my-books-delete-button", MyBooksDeleteButton);
+```
+
+The design-system `ol-button` stays pure. The domain-aware `my-books-delete-button` composes it and adds the service call — living in the feature folder, never promoted to the design system. It still follows the same naming, event, and documentation conventions as design-system components; only the purity rule is relaxed.
+
+### Vue components
+
+Reach for Vue when the screen is a mini-app: stateful, multi-view, or with complex data flow between parts of the page. Existing examples: librarian merge UI, reading stats dashboard, Library Explorer, barcode scanner. A rough test — if you'd find yourself hand-rolling reactive state to coordinate the parts, Vue probably pays for itself. If not, vanilla or a domain-aware Lit component is lighter.
+
+Two guidelines when Vue is the right fit:
+
+- **Consume Lit primitives inside Vue.** Treat `ol-button`, `ol-chip`, etc. as custom elements. Avoid re-implementing design-system widgets as Vue components.
+- **Delegate domain work to services.** Inline `fetch('/api/...')` inside a Vue component carries the same smell it would inside any other orchestration code. Route it through a service module.
+
+Existing Vue components live in `openlibrary/components/` as `.vue` files.
+
+### Where things live
+
+Keep the `js/<feature>/` convention rather than co-locating JavaScript with Templetor templates.
+
+- Pure UI → `openlibrary/components/lit/`
+- Domain-aware Lit components → `openlibrary/js/<feature>/components/`
+- Page-level glue → `openlibrary/js/<feature>/index.js`
+- Reusable domain logic → a named service module
+
+Resist promoting a page-only helper to "shared" until it has a second caller.
+
+## Examples: putting the layers together
+
+> [!NOTE]
+> The components in the examples below (`ol-list-picker`, `ol-selectable-table`) are illustrative, not real components in the codebase.
+
+### Example 1: add-to-list flow
+
+A small page-level interaction. `ol-list-picker` is a Lit component that lets the user choose from their lists and emits `ol-list-picker-select` with the chosen list. The controller owns the API call.
+
+```js
+// openlibrary/js/book-actions/index.js
+import { ListService } from "../services/ListService.js";
+
+export function init(root) {
+  const picker = root.querySelector("ol-list-picker");
+
+  picker.addEventListener("ol-list-picker-select", async (e) => {
+    await ListService.add(e.detail.listId, e.detail.bookId);
+    picker.close();
+  });
+}
+```
+
+The component knows nothing about what "adding" means. The controller knows nothing about how the picker is rendered. The service knows nothing about either.
+
+### Example 2: selectable table with a confirm bar
+
+A richer component. `ol-selectable-table` manages selection state and shows a confirm bar when one or more rows are selected. It emits `ol-selectable-table-confirm` with the selected IDs. The page controller handles the domain side.
+
+```html
+<ol-selectable-table .items="${rows}">
+  <ol-button slot="confirm-action">Delete</ol-button>
+</ol-selectable-table>
+```
+
+```js
+// openlibrary/js/my-books/index.js
+import { ListService } from "../services/ListService.js";
+
+export function init(root) {
+  const table = root.querySelector("ol-selectable-table");
+  table.addEventListener("ol-selectable-table-confirm", async (e) => {
+    await ListService.remove(e.detail.ids);
+    table.clearSelection();
+  });
+}
+```
+
+`ol-selectable-table` contains real interaction logic — selection state, ARIA, keyboard handling, showing and hiding the confirm bar — but no knowledge of lists or deletion. That's how components stay reusable across features.
+
+## Service layer
+
+The service layer is a set of plain ES modules that own the domain side: API calls, response shaping, rules that aren't about UI. `ListService.js` is the shape to follow. Any new fetch or mutation added from an orchestration-layer controller — vanilla or Vue — should go through a service module rather than being inlined. A deeper guide to the service layer will live elsewhere; for now, if you're about to write `fetch(` in a controller or Vue component, treat that as your cue to add or extend a service.
 
 ## Proposing a New Component
 
