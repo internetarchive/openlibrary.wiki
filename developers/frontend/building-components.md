@@ -11,8 +11,8 @@ Before deciding between Lit, Vue, and vanilla JavaScript, it helps to think abou
 1. **UI layer — the visual building blocks.** Buttons, chips, popovers, composite widgets. Pure presentation: no `fetch`, no app state beyond the component itself, no assumptions about where the data came from. Lit is the tool, and these components live in `openlibrary/components/lit/`. Anything in this folder is expected to work identically across the whole site.
 
 2. **Orchestration layer — the page's "app."** Orchestration code is the glue that wires up a specific page or feature: it listens for events from UI components, coordinates page-level state, and calls services to talk to the backend. This is where the frontend's _domain knowledge_ lives — who the current user is, what "add to list" means, which API to hit. The tool depends on complexity:
-   - **Vanilla JavaScript controllers** for most pages — a plain module under `openlibrary/js/<feature>/` that wires up the DOM.
-   - **Lit components with domain logic** when a complex interaction pattern benefits from component encapsulation (its own state, slots, events). These live _outside_ `components/lit/`, typically in `openlibrary/js/<feature>/components/`. They may import services and make network calls — the design-system contract doesn't apply to them.
+   - **Vanilla JavaScript controllers** for most pages — a plain module under `openlibrary/plugins/openlibrary/js/<feature>/` that wires up the DOM.
+   - **Lit components with domain logic** when a complex interaction pattern benefits from component encapsulation (its own state, slots, events). These live _outside_ `components/lit/`, typically in `openlibrary/plugins/openlibrary/js/<feature>/components/`. They may import services and make network calls — the design-system contract doesn't apply to them.
    - **Vue** when the feature is genuinely stateful and multi-view — a mini-app.
 
 3. **Service layer — the domain.** API calls, response shaping, auth helpers, business rules. Plain ES modules, no framework. `ListService.js` is the existing example to follow.
@@ -23,14 +23,21 @@ The payoff of this split: a design-system Lit component is trivially swappable b
 
 Ask yourself what you're building, and the layer usually picks itself:
 
-| Thing you're building                                                                | Layer         | Default tool                       |
-| ------------------------------------------------------------------------------------ | ------------- | ---------------------------------- |
-| A reusable presentational widget (chip, pagination, button)                          | UI            | Lit, in `components/lit/`          |
-| Wiring a specific page's components to API calls and state                           | Orchestration | Vanilla controller                 |
-| A reusable interaction pattern that needs domain logic (`fetch`, app-specific state) | Orchestration | Lit, in `js/<feature>/components/` |
-| A stateful, multi-view mini-app (barcode scanner, library explorer)                  | Orchestration | Vue                                |
-| Calling the backend, transforming responses, encoding domain rules                   | Service       | ES module                          |
-| A purely visual or structural change, no client-side JS needed                       | —             | Template change                    |
+| Thing you're building                                                                | Layer         | Default tool                                           |
+| ------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------ |
+| A reusable presentational widget (chip, pagination, button)                          | UI            | Lit, in `components/lit/`                              |
+| Wiring a specific page's components to API calls and state                           | Orchestration | Vanilla controller                                     |
+| A reusable interaction pattern that needs domain logic (`fetch`, app-specific state) | Orchestration | Lit, in `plugins/openlibrary/js/<feature>/components/` |
+| A stateful, multi-view mini-app (barcode scanner, library explorer)                  | Orchestration | Vue                                                    |
+| Calling the backend, transforming responses, encoding domain rules                   | Service       | ES module                                              |
+| A purely visual or structural change, no client-side JS needed                       | —             | Template change                                        |
+
+> [!NOTE]
+> Parts of this guide describe **where we're heading**, not just where the codebase is today.
+>
+> - The design-system Lit folder (`openlibrary/components/lit/`) is real, with components like `OlPagination` and `OlPopover` already in use.
+> - The orchestration-layer Lit pattern (Lit components with domain logic outside `components/lit/`) is **new** — no examples exist in the codebase yet.
+> - The service layer is **nascent** — `ListService.js` is the only example today, and it lives in the `lists/` feature folder rather than a dedicated services folder. Treat new fetch/mutation helpers as the start of a service-layer convention.
 
 ## Lit Web Components
 
@@ -54,7 +61,7 @@ If the component you need genuinely can't do its job without knowing about lists
 - Design-system components: `openlibrary/components/lit/`
 - Registry: `openlibrary/components/lit/index.js` — every design-system component must be registered here
 - Reference implementation: `OlPagination.js` — a complete example showing properties, events, keyboard navigation, ARIA, and scoped styles
-- Orchestration Lit components (with domain logic) live in `openlibrary/js/<feature>/components/` — see the Orchestration layer section
+- Orchestration Lit components (with domain logic) live in `openlibrary/plugins/openlibrary/js/<feature>/components/` — see the Orchestration layer section
 
 ### Naming conventions
 
@@ -369,15 +376,14 @@ Lit components are standard custom elements, so anything that can render HTML ca
 **From server-rendered HTML (Templetor):**
 
 ```html
-<ol-button variant="primary">Borrow</ol-button>
+<ol-pagination total="100" page="1"></ol-pagination>
 ```
 
 **From a vanilla controller:**
 
 ```js
-const btn = root.querySelector("ol-button");
-btn.disabled = true;
-btn.addEventListener("ol-button-click", (e) => {
+const pagination = root.querySelector("ol-pagination");
+pagination.addEventListener("ol-pagination-change", (e) => {
   /* ... */
 });
 ```
@@ -385,12 +391,10 @@ btn.addEventListener("ol-button-click", (e) => {
 **From Vue:**
 
 ```vue
-<ol-button :disabled="isLoading" @ol-button-click="handleClick">
-  Save
-</ol-button>
+<ol-pagination :total="100" :page="page" @ol-pagination-change="handleChange" />
 ```
 
-Vue is encouraged to consume Lit primitives rather than re-implement them — a bespoke Vue button drifting visually from `ol-button` is exactly the kind of fragmentation the design system is meant to prevent.
+Vue is encouraged to consume Lit primitives rather than re-implement them — a bespoke Vue chip or pagination control drifting visually from the design-system version is exactly the kind of fragmentation the design system is meant to prevent.
 
 > [!TIP]
 > For the full component specification — including performance guidelines and additional patterns — see `docs/ai/web-components.md` in the codebase.
@@ -403,22 +407,22 @@ The orchestration layer is where the frontend's domain knowledge lives. You have
 
 ### Vanilla JavaScript controllers
 
-Most Open Library pages are server-rendered HTML lightly enhanced with behavior — wire up a button, toggle a panel, fetch an update. A plain controller in `openlibrary/js/<feature>/index.js` exporting an `init(rootEl)` function is the right shape. Keep fetches inside service modules; let the controller be glue.
+Most Open Library pages are server-rendered HTML lightly enhanced with behavior — wire up a button, toggle a panel, fetch an update. A plain controller in `openlibrary/plugins/openlibrary/js/<feature>/index.js` exporting an `init(rootEl)` function is the right shape. Keep fetches inside service modules; let the controller be glue.
 
 ### Lit components with domain logic
 
-When an interaction pattern is complex enough that it benefits from component encapsulation _and_ it needs to know about the domain, write it as a Lit component — but put it outside `components/lit/`. Typical home: `openlibrary/js/<feature>/components/`. These components may import services, make network calls, and carry app-specific state. The design-system contract doesn't apply to them; they're orchestration dressed as components.
+When an interaction pattern is complex enough that it benefits from component encapsulation _and_ it needs to know about the domain, write it as a Lit component — but put it outside `components/lit/`. Typical home: `openlibrary/plugins/openlibrary/js/<feature>/components/`. These components may import services, make network calls, and carry app-specific state. The design-system contract doesn't apply to them; they're orchestration dressed as components.
 
 A common pattern is a domain-aware wrapper around a design-system primitive. The component below is illustrative, not a real component in the codebase:
 
 ```js
-// openlibrary/js/my-books/components/MyBooksDeleteButton.js
+// openlibrary/plugins/openlibrary/js/my-books/components/MyBooksDeleteButton.js
 import { LitElement, html } from "lit";
-import { ListService } from "../../services/ListService.js";
+import { removeItem } from "../../lists/ListService";
 
 /**
  * Delete button scoped to the My Books feature. Wraps `ol-button` and
- * calls `ListService.remove` internally.
+ * calls `removeItem` from the List service internally.
  *
  * @element my-books-delete-button
  * @fires my-books-delete-button-delete - Fired after the book is deleted. detail: { bookId: string }
@@ -434,7 +438,7 @@ class MyBooksDeleteButton extends LitElement {
   }
 
   async _delete() {
-    await ListService.remove([this.bookId]);
+    await removeItem(this.bookId);
     this.dispatchEvent(
       new CustomEvent("my-books-delete-button-delete", {
         detail: { bookId: this.bookId },
@@ -462,11 +466,11 @@ Existing Vue components live in `openlibrary/components/` as `.vue` files.
 
 ### Where things live
 
-Keep the `js/<feature>/` convention rather than co-locating JavaScript with Templetor templates.
+Keep the `plugins/openlibrary/js/<feature>/` convention rather than co-locating JavaScript with Templetor templates.
 
 - Pure UI → `openlibrary/components/lit/`
-- Domain-aware Lit components → `openlibrary/js/<feature>/components/`
-- Page-level glue → `openlibrary/js/<feature>/index.js`
+- Domain-aware Lit components → `openlibrary/plugins/openlibrary/js/<feature>/components/`
+- Page-level glue → `openlibrary/plugins/openlibrary/js/<feature>/index.js`
 - Reusable domain logic → a named service module
 
 Resist promoting a page-only helper to "shared" until it has a second caller.
@@ -474,21 +478,21 @@ Resist promoting a page-only helper to "shared" until it has a second caller.
 ## Examples: putting the layers together
 
 > [!NOTE]
-> The components in the examples below (`ol-list-picker`, `ol-selectable-table`) are illustrative, not real components in the codebase.
+> Several components used below (`ol-list-picker`, `ol-selectable-table`, `ol-button`) are illustrative — they're not in the design system today. Real design-system components include `ol-pagination`, `ol-popover`, `ol-chip`, `ol-chip-group`, and `ol-read-more`.
 
 ### Example 1: add-to-list flow
 
 A small page-level interaction. `ol-list-picker` is a Lit component that lets the user choose from their lists and emits `ol-list-picker-select` with the chosen list. The controller owns the API call.
 
 ```js
-// openlibrary/js/book-actions/index.js
-import { ListService } from "../services/ListService.js";
+// openlibrary/plugins/openlibrary/js/book-actions/index.js
+import { addItem } from "../lists/ListService";
 
 export function init(root) {
   const picker = root.querySelector("ol-list-picker");
 
   picker.addEventListener("ol-list-picker-select", async (e) => {
-    await ListService.add(e.detail.listId, e.detail.bookId);
+    await addItem(e.detail.listId, e.detail.bookId);
     picker.close();
   });
 }
@@ -507,13 +511,13 @@ A richer component. `ol-selectable-table` manages selection state and shows a co
 ```
 
 ```js
-// openlibrary/js/my-books/index.js
-import { ListService } from "../services/ListService.js";
+// openlibrary/plugins/openlibrary/js/my-books/index.js
+import { removeItem } from "../lists/ListService";
 
 export function init(root) {
   const table = root.querySelector("ol-selectable-table");
   table.addEventListener("ol-selectable-table-confirm", async (e) => {
-    await ListService.remove(e.detail.ids);
+    for (const id of e.detail.ids) await removeItem(id);
     table.clearSelection();
   });
 }
