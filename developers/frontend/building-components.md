@@ -12,7 +12,7 @@ Before deciding between Lit, Vue, and vanilla JavaScript, it helps to think abou
 
 2. **Orchestration layer — the page's "app."** Orchestration code is the glue that wires up a specific page or feature: it listens for events from UI components, coordinates page-level state, and calls services to talk to the backend. This is where the frontend's _domain knowledge_ lives — who the current user is, what "add to list" means, which API to hit. The tool depends on complexity:
    - **Vanilla JavaScript controllers** for most pages — a plain module under `openlibrary/plugins/openlibrary/js/<feature>/` that wires up the DOM.
-   - **Lit components with domain logic** when a complex interaction pattern benefits from component encapsulation (its own state, slots, events). These live _outside_ `components/lit/`, typically in `openlibrary/plugins/openlibrary/js/<feature>/components/`. They may import services and make network calls — the design-system contract doesn't apply to them.
+   - **Lit components with domain logic** when a complex interaction pattern benefits from component encapsulation (its own state, slots, events). These live _outside_ `components/lit/` — likely in a feature folder under `plugins/openlibrary/js/`, though the exact location and build path are still being figured out (see the callout below). They may import services and make network calls — the design-system contract doesn't apply to them.
    - **Vue** when the feature is genuinely stateful and multi-view — a mini-app.
 
 3. **Service layer — the domain.** API calls, response shaping, auth helpers, business rules. Plain ES modules, no framework. `ListService.js` is the existing example to follow.
@@ -23,20 +23,20 @@ The payoff of this split: a design-system Lit component is trivially swappable b
 
 Ask yourself what you're building, and the layer usually picks itself:
 
-| Thing you're building                                                                | Layer         | Default tool                                           |
-| ------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------ |
-| A reusable presentational widget (chip, pagination, button)                          | UI            | Lit, in `components/lit/`                              |
-| Wiring a specific page's components to API calls and state                           | Orchestration | Vanilla controller                                     |
-| A reusable interaction pattern that needs domain logic (`fetch`, app-specific state) | Orchestration | Lit, in `plugins/openlibrary/js/<feature>/components/` |
-| A stateful, multi-view mini-app (barcode scanner, library explorer)                  | Orchestration | Vue                                                    |
-| Calling the backend, transforming responses, encoding domain rules                   | Service       | ES module                                              |
-| A purely visual or structural change, no client-side JS needed                       | —             | Template change                                        |
+| Thing you're building                                                                | Layer         | Default tool                            |
+| ------------------------------------------------------------------------------------ | ------------- | --------------------------------------- |
+| A reusable presentational widget (chip, pagination, button)                          | UI            | Lit, in `components/lit/`               |
+| Wiring a specific page's components to API calls and state                           | Orchestration | Vanilla controller                      |
+| A reusable interaction pattern that needs domain logic (`fetch`, app-specific state) | Orchestration | Lit, in a feature folder (location TBD) |
+| A stateful, multi-view mini-app (barcode scanner, library explorer)                  | Orchestration | Vue                                     |
+| Calling the backend, transforming responses, encoding domain rules                   | Service       | ES module                               |
+| A purely visual or structural change, no client-side JS needed                       | —             | Template change                         |
 
 > [!NOTE]
 > Parts of this guide describe **where we're heading**, not just where the codebase is today.
 >
-> - The design-system Lit folder (`openlibrary/components/lit/`) is real, with components like `OlPagination` and `OlPopover` already in use.
-> - The orchestration-layer Lit pattern (Lit components with domain logic outside `components/lit/`) is **new** — no examples exist in the codebase yet.
+> - The design-system Lit folder (`openlibrary/components/lit/`) is real, with components like `OlPagination` and `OlPopover` already in use. Bundled by Vite into `ol-components.js`.
+> - The orchestration-layer Lit pattern (Lit components with domain logic outside `components/lit/`) is **new** — no examples exist in the codebase yet. The build pipeline hasn't been exercised on this either: design-system Lit goes through Vite (`vite-lit.config.mjs`, input hardcoded to `components/lit/index.js`), while page JS goes through webpack (`plugins/openlibrary/js/index.js` → `all.js`). The two pipelines don't currently share a path for orchestration-Lit. The first contributor to need one should propose a location and build approach in an issue before implementing — likely either compiling through webpack alongside the rest of the page JS, or adding a second Vite entry.
 > - The service layer is **nascent** — `ListService.js` is the only example today, and it lives in the `lists/` feature folder rather than a dedicated services folder. Treat new fetch/mutation helpers as the start of a service-layer convention.
 
 ## Lit Web Components
@@ -61,7 +61,7 @@ If the component you need genuinely can't do its job without knowing about lists
 - Design-system components: `openlibrary/components/lit/`
 - Registry: `openlibrary/components/lit/index.js` — every design-system component must be registered here
 - Reference implementation: `OlPagination.js` — a complete example showing properties, events, keyboard navigation, ARIA, and scoped styles
-- Orchestration Lit components (with domain logic) live in `openlibrary/plugins/openlibrary/js/<feature>/components/` — see the Orchestration layer section
+- Orchestration Lit components (with domain logic) live in a feature folder — likely under `plugins/openlibrary/js/`, but the location isn't finalized. See the Orchestration layer section.
 
 ### Naming conventions
 
@@ -411,9 +411,9 @@ Most Open Library pages are server-rendered HTML lightly enhanced with behavior 
 
 ### Lit components with domain logic
 
-When an interaction pattern is complex enough that it benefits from component encapsulation _and_ it needs to know about the domain, write it as a Lit component — but put it outside `components/lit/`. Typical home: `openlibrary/plugins/openlibrary/js/<feature>/components/`. These components may import services, make network calls, and carry app-specific state. The design-system contract doesn't apply to them; they're orchestration dressed as components.
+When an interaction pattern is complex enough that it benefits from component encapsulation _and_ it needs to know about the domain, write it as a Lit component — but put it outside `components/lit/`. The most natural home is a feature folder under `openlibrary/plugins/openlibrary/js/<feature>/components/`, though no one has shipped this pattern yet and the build path needs sorting first (see the "Where we're heading" callout above). These components may import services, make network calls, and carry app-specific state. The design-system contract doesn't apply to them; they're orchestration dressed as components.
 
-A common pattern is a domain-aware wrapper around a design-system primitive. The component below is illustrative, not a real component in the codebase:
+A common pattern is a domain-aware wrapper around a design-system primitive. The component below is illustrative — neither it nor its location are real in the codebase yet:
 
 ```js
 // openlibrary/plugins/openlibrary/js/my-books/components/MyBooksDeleteButton.js
@@ -469,7 +469,7 @@ Existing Vue components live in `openlibrary/components/` as `.vue` files.
 Keep the `plugins/openlibrary/js/<feature>/` convention rather than co-locating JavaScript with Templetor templates.
 
 - Pure UI → `openlibrary/components/lit/`
-- Domain-aware Lit components → `openlibrary/plugins/openlibrary/js/<feature>/components/`
+- Domain-aware Lit components → likely `openlibrary/plugins/openlibrary/js/<feature>/components/` (location not yet finalized — see callout near the top)
 - Page-level glue → `openlibrary/plugins/openlibrary/js/<feature>/index.js`
 - Reusable domain logic → a named service module
 
