@@ -4,6 +4,9 @@ order: 4
 
 # Building Components
 
+> [!WARNING]
+> This page is a work in progress and actively evolving. It's a draft proposal that still needs review and approval from other core team members — treat the specifics here as tentative rather than settled guidance.
+
 ## Three layers
 
 Before deciding between Lit, Vue, and vanilla JavaScript, it helps to think about **which layer of the app** you're working in. Open Library's frontend falls into three layers. Each has a default home, but the orchestration layer has room to pick different tools depending on complexity.
