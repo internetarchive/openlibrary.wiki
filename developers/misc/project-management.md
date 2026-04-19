@@ -264,15 +264,7 @@ A few remaining labels that are not in any group, because of github conventions,
 
 A `good first issue` should be clear, should not require a lot of context, should be low risk and easy to review. Issues that involve high priority or global changes to the production system code are not good candidates.
 
-#### Personal Labels and Deprecated Labels
-
-If you have a large number of issues assigned to you, there may be times when you want to divide them into groups by your own criteria. You can do this by creating your own labels. They all go into the repository label set, so we ask that you:
-
-- Pick your own unique (!) color that you apply to all your personal labels, and
-
-- Prefix the label name with your initials.
-
-For example, Charles Horn creates his own labels with prefix `CH:` and color #1d76db.
+#### Deprecated Labels
 
 Labels that are grey and/or start with a tilde `~` are _deprecated_. They typically are not used much, and shouldn't be added to issues going forward.
 
