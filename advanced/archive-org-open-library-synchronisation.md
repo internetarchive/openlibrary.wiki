@@ -55,8 +55,7 @@ See [Open Library Client JSON schemata](https://github.com/internetarchive/openl
     - no-marc-record: 6728
     - item-is-serial: 4480
     - item-not-book: 1776
-    - no-imagecount: 25
-    - noindex-true: 0
+    - no-imagecount: 25n
     - not-texts-item: 0
     - Of the 42016 matched ids, 39776 had OLIDs written back, completing the synchronisation.
     - Of those, 11695 Open Library items were updated to reference the _lendable_ copy of that item where previously a printdisabled only copy was linked.
@@ -138,9 +137,7 @@ the remaining 17301 were not resolved due to the following issues:
   - 754 ; includes scores: <https://archive.org/details/xiisolosforgerma00rani> pamphlets: whatbritainhasdo00slsnuoft ?? Monographic component part?: <https://archive.org/details/washingtonsfirst00wornrich> Perhaps we should relax the import criteria to allow these as they are very 'book like' in order to repair existing records, but not actively seek out to import more at the moment? If a user chose to add these, I think we'd let them stand.
 - no-imagecount: -- delete
   - 41 ; Examples: <https://archive.org/details/OSIEontarioreadersfourth00miniuoft> <https://archive.org/details/ioannisvaluerdi01hamugoog>
-- noindex-true: -- delete
-  - 470 Example: <https://archive.org/details/miscelaneajurid00unkngoog> <https://archive.org/details/whatcountssocial00mook> incorrect metadata example: <https://archive.org/details/pamelaorvirtuer00popegoog>
 - not-texts-item: -- a BWB protodonation item to be fixed manually
   - 1 FIXED!
 
-**Proposal:** the `no-imagecount` and `noindex-true` OL orphans should simply be deleted. They tend to have been created from problematic archive.org records that we would not currently import, and the main reason for the no-index flag appears to be mismatched metadata, or otherwise bad scans. The records I have checked all seem to have better non-broken scanned items elsewhere, and have been imported properly via those.
+**Proposal:** the `no-imagecount` OL orphans should simply be deleted. They tend to have been created from problematic archive.org records that we would not currently import. The records I have checked all seem to have better non-broken scanned items elsewhere, and have been imported properly via those.
