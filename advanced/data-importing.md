@@ -264,43 +264,6 @@ Once this is done, call `curl` with `-b cookies.txt` to use the cookie.
 
 ## Import APIs and Workflow References
 
-### Submitting ISBNs in Bulk (not currently an option)
-
-Ultimately, we'd like to create an ongoing ISBN import pipeline which discovers book isbns as they are published and imports their metadata into openlibrary.org. This requires 3 steps:
-
-1. **Discovery** - writing bots to find isbns in web content such as catalogs and APIs
-2. **Submission** - uploading these isbns to <https://archive.org/details/ol_data> and processing them with @hornc's [`modern-import-bot`](https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot)
-3. **Importing** - updating isbn import endpoints to prevent duplicating existing authors and importing undesirable content (like CDs)
-
-improve a general purpose openlibrary.org endpoint which takes `isbn` (10, 13) and imports an item onto Open Library using our Amazon Affiliate API -- this includes logic to make sure only books (i.e. non-book items on amazon, like CDs) get imported and we avoid duplicating existing authors, works, and editions.
-
-#### Discovering ISBNS
-
-We'll want to write bots to discover isbns in web content, such as catalogs and APIs. These bots will live in a dedicated repo called `openlibrary-bots` (<https://github.com/internetarchive/openlibrary-bots>). Each bot will have its own directory in the project with a README.md explaining how to run the bot to harvest isbns. I imagine the community will work on several bots (Amazon bots, Goodreads bots, Google Books bots, Better World Books bots, etc) which continuously look at sources at some regular interval to discover new isbns.
-
-If we plan on creating a new bot, it's probably best practice to first _open an issue_ on the `openlibrary-bots` repo explaining:
-
-- what data source we plan on using
-- what technology we’d like to use
-
-For instance, let’s say we want to create a bot which discovers isbns from Amazon’s new arrivals:
-
-1. You’d create an issue on <https://github.com/internetarchive/openlibrary-bots/issues> describing how it will work, what tech we will use, what the directory will be called
-2. Once we get feedback, we’d create a directory in the project (e.g. amazon-new-arrivals-bot)
-3. We’d add a README.md and a code a bot which discovers isbns
-4. Create a new Archive.org item within the <https://archive.org/details/ol_data> collection named after your bot or data source, where your isbns will live (e.g. for our example `amazon-new-arrivals-bot` consider making a new item on Archive.org called `amazon-new-arrivals-isbns` within the `ol_data` collection). Add the url of this bot's archive.org item (where isbns will get uploaded/submitted) to the bot README.
-5. Add a few basic unit tests to ensure the software is working correctly (e.g. it works correctly against a static amazon page)
-
-##### Submitting ISBNs in Bulk
-
-Please do not run a list of ISBNs directly against our [ISBN API](https://openlibrary.org/isbn/:isbn) because it is highly rate-limited. Instead, @hornc is writing a [`modern-import-bot`](https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot) designed to take safely lists of isbns (from a specified archive.org item) and queue the isbns up to be safely imported into Open Library.
-
-As a result, once your bot has collected a list of isbns for a certain time period, the first step is to upload the isbns to its Archive.org item (which should have been created in step #1 and named according to the bot which generated the isbns -- e.g. <https://archive.org/details/amazon-new-arrivals-isbns> within the <https://archive.org/details/ol_data> collection) as `<date>_<source>_isbns.csv` -- e.g. `2019-06-25_amazon_isbns.csv`
-
-##### Updating ISBN Import
-
-In order for this entire process to work correctly and not produce bad data, we'll need to first make change to the isbn import endpoint to prevent duplication. For instance, to make sure only books (i.e. non-book items on amazon, like CDs) get imported and we avoid duplicating existing authors, works, and editions.
-
 ### Import by OCAID
 
 #### Background
@@ -410,22 +373,16 @@ Such imports will be pre-validated so one can see in advance which records may b
 
 #### Bulk MARC Import
 
-We are in the process of expanding the `api/import/ia` endpoint functionality.
-
-**From a conversation with @mek + @hornc**
-We're going to write a `ImportBulkMarcIABot` in `openlibrary-bots`
+Current `api/import/ia` endpoint functionality:
 
 1. For a given bulk archive.org item within ol_data collection, iterate over all its .mrc files.
 2. For each .mrc file, retrieve the length of the first binary marc using the length (i.e. 1st) component of the LEADER field so we know when the first MARC records stops
    e.g. <http://www.archive.org/download/trent_test_marc/180221_ItemID_Test_001.mrc?range=0:5>
-3. We'll use ^ with the correct item + file to get the first MARC and then use the LEADER to process the rest
-4. We'll take the MARC, call the MarcBinary code in `openlibrary/catalog/marc/marc_binary.py`
-5. We'll need to expose a new endpoint within `openlibrary/plugins/importapi/code.py` for MARC import (without IA book item)
-6. Add `"local_id": ["urn:trent:12345"]` key to Open Library book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API.
+3. Uses ^ with the correct item + file to get the first MARC and then use the LEADER to process the rest
+4. Takes the MARC, call the MarcBinary code in `openlibrary/catalog/marc/marc_binary.py`
+5. Adds `"local_id": ["urn:trent:12345"]` key to Open Library book metadata in addition to correctly formatted `source_record` so archive.org can search for the records using the OL books API.
 
 #### Importing Partner MARCs with Local ID Barcodes
-
-**Cold Start:** If we’re creating an instance of Open Library service from scratch, before the following instructions, we’ll first need to create a new infogami `thing` called `local_ids` which is of type `page`. Next:
 
 - A new partner named `foo` appears and their local_id barcode is in field `999$a` within their MARCs
 - As an admin, navigate to <https://openlibrary.org/local_ids/foo.yml?m=edit> and set the following metadata. The following example presumes that `foo-archive-item` is the name of an archive.org item (preferably within the `archive.org/details/ol_data` collection) which contains one or more `.mrc` file(s). You can refer to <https://openlibrary.org/local_ids/trent.yml> for a live example.
@@ -527,11 +484,6 @@ IDEA: Define a bookseller metadata quality threshold. Heuristics to decide wheth
   - UI add book should use and leverage the import API checks and available fields for consistency and code maintainability
   - <https://github.com/internetarchive/openlibrary/issues/1163>
 
-### Related resources
-
-- Current [project board for import pipeline efforts](https://github.com/internetarchive/openlibrary/projects/16)
-- <https://openlibrary.org/developers/api>
-- <https://github.com/internetarchive/openlibrary-bots/tree/master/modern-import-bot>
 
 ## Unified Import System
 
