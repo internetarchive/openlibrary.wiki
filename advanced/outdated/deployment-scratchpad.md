@@ -301,7 +301,7 @@ oldev 7dbe17f2a809697acf53766bd89d60443653260d 9c8a9bb06afc 37 seconds ago 2.87G
 Need to time docker load
 
 ## 2021-02-02 -- Process to update the infogami submodule
-
+```
 pwd # openlibrary/vendor/infogami
 git pull upstream master # Ensure we have the latest infogami
 git status
@@ -313,6 +313,7 @@ git add vendor/infogami
 git status
 git commit -m"update infogami"
 git push --set-upstream origin update-infogami # Create a PR and merge it
+```
 
 ## 2021-01-25
 
