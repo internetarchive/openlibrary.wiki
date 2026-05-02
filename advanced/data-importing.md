@@ -482,7 +482,6 @@ IDEA: Define a bookseller metadata quality threshold. Heuristics to decide wheth
   - UI add book should use and leverage the import API checks and available fields for consistency and code maintainability
   - <https://github.com/internetarchive/openlibrary/issues/1163>
 
-
 ## Unified Import System
 
 How we'd like an unified import system to behave:

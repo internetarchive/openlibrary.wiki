@@ -2,6 +2,22 @@
 
 **Goal:** Migrate to FastAPI for better performance, strong typing, data validation, and improved developer ergonomics. We prioritized high-traffic endpoints first and are now migrating the remainder (as of Feb 2026). Later we will migrate html pages.
 
+## Local Development Ports
+
+When developing and testing locally, be aware of which port serves which version:
+
+| Port              | Serves          | Notes                            |
+| ----------------- | --------------- | -------------------------------- |
+| `localhost:8080`  | web.py (legacy) | Will eventually proxy to FastAPI |
+| `localhost:18080` | FastAPI         | Use for testing new endpoints    |
+
+To test your new FastAPI endpoint:
+
+- **Swagger UI:** Visit [http://localhost:18080/docs](http://localhost:18080/docs) to interact with and test your endpoint payloads.
+- **Direct testing:** Hit `http://localhost:18080/<your-endpoint>` directly with curl or your API client.
+
+Once we fully delete the old web.py endpoints, port `8080` will proxy to `18080` — but this only happens once `DEPRECATED_PATHS` in [`deprecated_handler.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/deprecated_handler.py) is updated to include the deprecated path.
+
 ## Workflow
 
 1. **Create:** Build the new FastAPI endpoint, ensuring it matches existing functionality.
@@ -38,8 +54,8 @@ This is a short guide for migrating a remaining web.py endpoint to FastAPI.
 Create a **temporary bash script** (e.g., `test_<endpoint>_compare.sh`) to verify the old and new endpoints behave identically:
 
 - Call the same request against both:
-  - **web.py** → `localhost:8080`
-  - **FastAPI** → `localhost:18080`
+  - **web.py (legacy)** → `localhost:8080`
+  - **FastAPI (new)** → `localhost:18080`
 - Compare **response bodies** — they should be identical for success cases.
 - Minor differences in **status codes** or **validation error messages** are acceptable.
 - Cover the happy path and important edge cases.
@@ -65,6 +81,8 @@ fi
 ### 4. Deprecate the Old Endpoint
 
 Once the FastAPI endpoint is working, mark the old web.py endpoint as deprecated using the existing pattern:
+
+> **Why separate PRs?** We generally keep the old endpoint alive until the new one is verified in production. This way, if something breaks, we can quickly revert the routing to point back at the old web.py version without needing another PR. Only after the new endpoint has been stable in production do we delete the old one.
 
 ```python
 @deprecated("migrated to fastapi")
