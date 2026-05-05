@@ -1,9 +1,9 @@
 {
   "devDependencies": {
     "@vite-pwa/vitepress": "^1.1.0",
-    "pagefind": "^1.4.0",
+    "pagefind": "^1.5.2",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-pagefind": "^0.4.18",
+    "vitepress-plugin-pagefind": "^0.4.20",
     "vitepress-sidebar": "^1.33.1"
   },
   "scripts": {
@@ -12,6 +12,6 @@
     "docs:preview": "vitepress preview"
   },
   "dependencies": {
-    "sitemap": "^9.0.0"
+    "sitemap": "^9.0.1"
   }
 }
