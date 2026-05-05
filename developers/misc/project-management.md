@@ -48,7 +48,6 @@ The sections below contain:
   - [Affects](#affects)
   - [Module](#module)
   - [Additional Labels](#additional-labels)
-- [Personal Labels, Deprecated Labels](#personal-labels-and-deprecated-labels)
 - [Finding Issues by Label](#finding-issues-by-label)
 
 Note the following:

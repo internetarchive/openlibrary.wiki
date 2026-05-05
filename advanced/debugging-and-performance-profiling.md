@@ -27,9 +27,9 @@ Using a debugger is one of the best ways to understand how code works and to fin
 To use:
 
 1. `docker compose up -d` as usual and login as admin.
-   - *Note*: This has to be done before changing the compose file; see <https://github.com/internetarchive/openlibrary/issues/2122>.
+   - _Note_: This has to be done before changing the compose file; see <https://github.com/internetarchive/openlibrary/issues/2122>.
 2. Edit around line 6 of `compose.yaml` to say `workers 1` instead of `4` and `timeout` to be `180000000` instead of `180`
-   - *Note*: By default, a worker only lives for 500 seconds -- this will interrupt the debugger; this setting should be increased (by e.g. 10x) or removed.
+   - _Note_: By default, a worker only lives for 500 seconds -- this will interrupt the debugger; this setting should be increased (by e.g. 10x) or removed.
 3. `docker compose up -d`
 4. Go to <http://localhost:8080/admin/attach_debugger> and click "Start"
 5. Go to the debug panel (Ctrl+Shift+D) in VS Code, and click "Python: Attach"
