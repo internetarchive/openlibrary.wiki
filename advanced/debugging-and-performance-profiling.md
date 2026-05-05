@@ -20,22 +20,22 @@ If the request is a POST, use the browser to inspect the HTML form element and a
 
 ## Using a Debugger
 
-BETA: See <https://github.com/internetarchive/openlibrary/pull/2097>
-
 Using a debugger is one of the best ways to understand how code works and to find bug fixes. We use [VS Code](https://code.visualstudio.com/) (along with its [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python)) to remote debug into the docker container; we can't use regular debugging because the docker container behaves like a virtual machine.
 
 ![Debugger in action](https://user-images.githubusercontent.com/6251786/56706388-bd889e00-66e2-11e9-9d9b-449f0458305a.gif)
 
 To use:
 
-1. `docker compose up -d` as usual and login as admin. (Note this has to be done before changing the compose file; see <https://github.com/internetarchive/openlibrary/issues/2122> )
-2. Open the repo in VS Code -- `code .`
-3. Edit around line 6 of `compose.yaml` to say `workers 1` instead of `4` and `timeout` to be `180000000` instead of `180`
-4. By default, a worker only lives for 500 seconds -- this will interrupt the debugger; this setting should be increased (by e.g. 10x) or removed.
-5. `docker compose up -d`
-6. Go to <http://localhost:8080/admin/attach_debugger> and click "Start"
-7. Go to the debug panel (Ctrl+Shift+D) in VS Code, and click "Python: Attach"
-8. Debug!
+1. `docker compose up -d` as usual and login as admin.
+   - *Note*: This has to be done before changing the compose file; see <https://github.com/internetarchive/openlibrary/issues/2122>.
+2. Edit around line 6 of `compose.yaml` to say `workers 1` instead of `4` and `timeout` to be `180000000` instead of `180`
+   - *Note*: By default, a worker only lives for 500 seconds -- this will interrupt the debugger; this setting should be increased (by e.g. 10x) or removed.
+3. `docker compose up -d`
+4. Go to <http://localhost:8080/admin/attach_debugger> and click "Start"
+5. Go to the debug panel (Ctrl+Shift+D) in VS Code, and click "Python: Attach"
+6. Debug!
+
+The above instructions are for `web.py`. There's an issue for `fastapi` here: <https://github.com/internetarchive/openlibrary/issues/11829>
 
 ### Performance Profiling
 
