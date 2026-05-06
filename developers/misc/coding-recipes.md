@@ -12,16 +12,25 @@ docker compose exec -it web python
 
 Next, use the following code to load Open Library and launch a minimal headless app:
 
+For production:
+
 ```py
 import web
-import infogami
 import os
-from openlibrary.config import load_config
-path = '/olsystem/etc/openlibrary.yml'  # prod
-if not os.path.exists('/olsystem/etc/openlibrary.yml'):
-  path = 'config/openlibrary.yml'  # fallback to dev
-load_config(path)
-infogami._setup()
+
+from openlibrary.setup import setup_for_script
+setup_for_script('/olsystem/etc/openlibrary.yml')
+from infogami import config
+```
+
+For the local dev environment:
+
+```py
+import web
+import os
+
+from openlibrary.setup import setup_for_script
+setup_for_script('config/etc/openlibrary.yml')
 from infogami import config
 ```
 
