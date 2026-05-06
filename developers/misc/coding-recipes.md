@@ -16,8 +16,6 @@ For production:
 
 ```py
 import web
-import os
-
 from openlibrary.setup import setup_for_script
 setup_for_script('/olsystem/etc/openlibrary.yml')
 from infogami import config
@@ -27,8 +25,6 @@ For the local dev environment:
 
 ```py
 import web
-import os
-
 from openlibrary.setup import setup_for_script
 setup_for_script('config/etc/openlibrary.yml')
 from infogami import config
