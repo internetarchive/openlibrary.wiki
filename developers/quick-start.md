@@ -32,6 +32,9 @@ git submodule init && git submodule sync && git submodule update
 > [!IMPORTANT]
 > Use `git@` (SSH), not `https://`. If you cloned with HTTPS, [fix it here](/developers/tools/git.md#modifying-a-repository-that-was-incorrectly-cloned-using-https-or-is-missing-the-infogami-module).
 
+> [!TIP]
+> **Windows users:** If you're not using a Linux VM, see [Fix line endings, symlinks and git submodules](/developers/tools/git.md#fix-line-endings-symlinks-and-git-submodules-only-for-windows-users-not-using-a-linux-vm) **before** building. Skipping these steps will likely prevent containers from starting.
+
 ### Build and run
 
 ```sh
