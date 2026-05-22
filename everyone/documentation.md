@@ -13,7 +13,10 @@ Welcome to the Open Library documentation guide. This document explains where to
 
 Use local editing when you need advanced features (such as embedded videos) or prefer not to edit in the web interface.
 
-1. Clone the Open Library wiki repository:
+1. The Open Library wiki repository is automatically cloned to `docs/wiki` when you run
+   `docker compose up` for the
+   [main Open Library repository](https://github.com/internetarchive/openlibrary).
+   If you prefer to clone it separately, you can run:
    `git clone https://github.com/internetarchive/openlibrary.wiki.git`
 2. Install pre-commit hooks:
    `pre-commit install` (see [Pre-Commit Guide](/developers/tools/pre-commit.md) for details)
@@ -24,6 +27,12 @@ Use local editing when you need advanced features (such as embedded videos) or p
    [http://localhost:5173](http://localhost:5173)
 5. Commit your changes:
    `git commit -m "<your commit message>"`
+
+> **Note:** Currently only people with commit access to the repository can make changes directly.
+> This is a limitation of GitHub Wiki — there is no formal pull request flow. If you would like to
+> propose changes to the documentation, the easiest way is to make your changes locally and then
+> [create a GitHub issue](https://github.com/internetarchive/openlibrary/issues/new) with the proposed
+> changes and tag @RayBB.
 
 ## Search for Documentation
 
@@ -49,5 +58,5 @@ Here are examples for searching "solr":
 | ---------------------------------------------------------------------------- | ---------------------------------- |
 | Content closely related to code or technical operations                      | Within the Open Library repository |
 | Content focused on readers of Open Library (e.g. editions vs works)          | openlibrary.org                    |
-| Content related to onboarding and contributor workflows for this docs portal | openlibrary-docs repository        |
+| Content related to onboarding and contributor workflows for this docs portal | Open Library wiki repository       |
 | Content that requires collaboration between multiple stakeholders            | Google Docs                        |
