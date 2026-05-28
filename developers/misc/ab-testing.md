@@ -9,7 +9,6 @@ Active experiments are defined in `openlibrary/core/experiments.py` under the `A
 Every active experiment must declare its variants nested under a `"variants"` key, along with a targeting rule under the `"audience"` key:
 
 ```python
-from openlibrary.core.experiments import Audience
 
 ACTIVE_EXPERIMENTS = {
     "AB_Testing": {
@@ -37,11 +36,6 @@ The framework supports three audience categories imported from `openlibrary.core
 - `Audience.ALL`: All requests are split according to the variant weights.
 - `Audience.LOGGED_IN`: Only logged-in users are distributed into the variants; guest users automatically fall back to the `control` variant.
 - `Audience.LOGGED_OUT`: Only guest (anonymous) users are distributed into the variants; logged-in users automatically fall back to the `control` variant.
-
-> [!NOTE]
-> The legacy flat configuration format (defining weights directly under the experiment name key without a nested `"variants"` key) is **no longer supported**. The engine requires `"variants"` to resolve targeting weights.
-
----
 
 ## 2. Usage Examples
 
@@ -128,8 +122,6 @@ if (variant === "a") {
 import { getExperiment } from "./experiments";
 const variant = getExperiment("AB_Testing");
 ```
-
----
 
 ## 3. Testing & URL Overrides
 
