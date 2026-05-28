@@ -18,6 +18,7 @@
   1. 🎯 Focusing on the _essential use cases_ of _underserved audiences_ whose circumstances, needs, and essential use-cases align with our strengths and mission.
   2. 🍋→🥤 Expanding with new sources of relevant books and squeezing as much value out of the books we have, to make them more findable, assessable, accessible, and useful.
   3. 👥 _Growing capacity_ by enabling autonomous contributions and streamlining operations.
+- In [**2026**](https://docs.google.com/document/d/1g1r3MPkSglFdQtIURiQnfQfZSmPAcNhoHoPEyXEddKo/edit?tab=t.qdeebt8v65cn#heading=h.9yl2h1qsmyvu) Open Library is focusing on operationalizing its [core vitals](https://docs.google.com/document/d/1QBKvbCXEWrBgsGT_bQdrCOmQGM9JEvypRbiDUOS8yHQ/edit?tab=t.sauoq2b3kt0j#heading=h.obrmtit244no) (content -> retention -> participation) into a basic value loop that can help us recalibrate and evaluate our offerings and generate lasting value for our patrons.
 
 ## Themes & Opportunities
 
