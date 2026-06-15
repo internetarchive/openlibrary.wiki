@@ -1,6 +1,6 @@
 # Design Pattern Library
 
-The Design Pattern Library audits all the different types of components that exist in the Open Library codebase. We are currently in the process of migrating this to a Storybook instance (see #4179).
+The Design Pattern Library audits the legacy CSS components that exist in the Open Library codebase. Newer Lit web components are documented on the live [`/developers/design`](https://openlibrary.org/developers/design) page, which renders demos and auto-generated API tables in the real app.
 
 ## Inspiration
 
@@ -8,10 +8,8 @@ Inspired by [Wikimedia's style guide](https://design.wikimedia.org/style-guide/v
 
 ## How to Contribute
 
-- Help us get the storybook added in #4179 publishing to github pages.
-- Link the storybook from this page
-- If a component is documented here, add it to the storybook and remove it from this wiki page.
-- When this page is fully migrated to storybook, please make this page redirect to the new storybook instance
+- Help document the remaining undocumented components below (screenshot + usage notes).
+- For new Lit web components, document them on the [`/developers/design`](https://openlibrary.org/developers/design) page instead of here — see the "New Component Checklist" in `docs/ai/web-components.md`.
 
 ### Adding a Component
 
@@ -75,8 +73,6 @@ Consists of the page title, an inline "count" and a set of tools.
 Other elements can be rendered under the tools but are not part of the component.
 
 ### CtaBtn
-
-See [Storybook instance](http://internetarchive.github.io/openlibrary/?path=/story/legacy-button--cta-btn).
 
 ```html
 <div class="cta-btn">CTABtn</div>
