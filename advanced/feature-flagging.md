@@ -34,7 +34,6 @@ In Open Library, the feature flags are specified in the openlibrary.yml file as 
 
 ```yml
 features:
-  merge-authors: enabled
   lists: admin
   lending_v2:
     filter: usergroup

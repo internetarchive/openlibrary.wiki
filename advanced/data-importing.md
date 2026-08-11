@@ -190,6 +190,11 @@ The manner of your app's authentication depends:
 
 The API examples below assume you have followed the directions in this section to do whatever steps are necessary for authentication.
 
+> [!NOTE]
+> Against the **local dev server**, `POST /account/login` (form-encoded)
+> returns HTTP 200 but does **not** set a session cookie. Use the JSON
+> endpoint `/account/login.json` shown in the examples below.
+
 ## Troubleshooting / Caveats
 
 ### Legacy Notes (Needs Cleanup)
@@ -205,15 +210,13 @@ Note: this example uses the default credentials for the local development enviro
 ```python
 # Get a logged in session
 import requests
-from urllib import parse
-login_url = "http://localhost:8080/account/login"
-login_headers = {'Content-Type': 'application/x-www-form-urlencoded'}
-login_data = parse.urlencode({
-    "username": "openlibrary@example.com",  # Do not store your real credentials in code you may commit.
-    "password": "admin123",
-})
+login_url = "http://localhost:8080/account/login.json"
+login_data = {
+    "username": "openlibrary",  # Do not store your real credentials in code you may commit.
+    "password": "openlibrary",
+}
 session = requests.Session()
-session.post(login_url, data=login_data, headers=login_headers)
+session.post(login_url, json=login_data)
 ```
 
 At this point, you should be able to see your cookie in `session.cookies`:
@@ -245,7 +248,9 @@ Although `curl` lacks the concept of a session, it can store a cookie for later 
 This example is for the local development and uses the default credentials. You do not want to store your credentials in your shell history. [oh-my-zsh](https://ohmyz.sh/) users may wish to use the [dotenv](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/dotenv) plugin.
 
 ```sh
-curl -c cookies.txt -X POST "http://localhost:8080/account/login" -d "username=openlibrary@example.com&password=admin123"
+curl -c cookies.txt -X POST "http://localhost:8080/account/login.json" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"openlibrary","password":"openlibrary"}'
 ```
 
 `cookies.txt` should now have your session cookie within it:
