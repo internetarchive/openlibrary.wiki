@@ -29,7 +29,7 @@ Common commands for frontend development. All commands run inside Docker.
 
 ### CSS Build Process
 
-Stylesheets are compiled via webpack to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
+Stylesheets are compiled via Vite (`vite-css.config.mjs`) to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
 
 Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on render-blocking vs JS-loaded CSS files.
 
