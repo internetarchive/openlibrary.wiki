@@ -64,6 +64,8 @@ Guidance for working on the user interface:
 
 Information for server-side development:
 
+- **Local Environment:**
+  - [See How the Local Docker Services Fit Together](/developers/backend/local-architecture.md)
 - **Data & Search:**
   - [Understand our Database Model (DDL)](/developers/backend/understanding-the-data-model.md)
   - [Work with the Solr search engine](/advanced/solr.md)

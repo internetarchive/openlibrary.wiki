@@ -137,4 +137,5 @@ For PR best practices, see [Submitting Pull Requests](https://github.com/interne
 - [Testing Guide](/developers/tools/testing.md) — run targeted tests before you push
 - [Frontend Guide](/developers/frontend/frontend-guide.md) — UI templates, CSS, JS, and components
 - [Backend Guide](/developers/backend/index.md) — server-side development
+- [Local Development Architecture](/developers/backend/local-architecture.md) — which services run locally and how they connect
 - [Developers Handbook](/developers/index.md) — full index of all developer guides

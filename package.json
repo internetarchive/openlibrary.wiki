@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@vite-pwa/vitepress": "^1.1.0",
+    "mermaid": "^11.17.2",
     "pagefind": "^1.5.2",
     "vitepress": "^1.6.4",
     "vitepress-plugin-pagefind": "^0.4.20",
