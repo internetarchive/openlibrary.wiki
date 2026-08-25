@@ -1,15 +1,15 @@
 # FastAPI Migration
 
-**Goal:** Migrate to FastAPI for better performance, strong typing, data validation, and improved developer ergonomics. We prioritized high-traffic endpoints first and are now migrating the remainder (as of Feb 2026). Later we will migrate html pages.
+**Goal:** Migrate to FastAPI for better performance, strong typing, data validation, and improved developer ergonomics. **Status (Aug 2026):** Most high-traffic endpoints migrated.
 
 ## Local Development Ports
 
 When developing and testing locally, be aware of which port serves which version:
 
-| Port              | Serves          | Notes                            |
-| ----------------- | --------------- | -------------------------------- |
-| `localhost:8080`  | web.py (legacy) | Will eventually proxy to FastAPI |
-| `localhost:18080` | FastAPI         | Use for testing new endpoints    |
+| Port              | Serves          | Notes                                                     |
+| ----------------- | --------------- | --------------------------------------------------------- |
+| `localhost:8080`  | web.py (legacy) | Now includes FastAPI fallback proxy for local dev testing |
+| `localhost:18080` | FastAPI         | Primary for testing new endpoints                         |
 
 To test your new FastAPI endpoint:
 
