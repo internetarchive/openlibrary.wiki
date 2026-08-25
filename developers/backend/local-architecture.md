@@ -34,11 +34,11 @@ flowchart LR
     apps -->|"search"| solr[("solr :8983")]
     apps -->|"cache"| mc
     apps -->|"IA API stubs"| mock
-    apps <-->|"reads / writes"| pg
-    apps <-->|"reads / writes"| ib
-    ib <-->|"reads / writes"| pg
+    apps -->|"reads / writes"| pg
+    apps -->|"reads / writes"| ib
+    ib -->|"reads / writes"| pg
     upd -->|"sends index updates"| solr
-    ib -->|"write log"| upd
+    upd -->|"polls the write log"| ib
 ```
 
 The two application containers sit side by side on purpose. `web` is the legacy web.py application that serves most pages today. `fast_web` is the newer FastAPI application. New endpoints should be built in `fast_web`, and over time more traffic moves from `web` to `fast_web`.
@@ -47,11 +47,13 @@ Both applications connect to the data stores in the same way, so the diagram dra
 
 ### Where each connection is defined
 
+All arrows follow caller → callee direction: the initiator points at the service it talks to.
+
 - **Apps → memcached**: `memcache_servers: [memcached:11211]` in [`conf/openlibrary.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/openlibrary.yml) installs a cache middleware around the infobase connection.
 - **Apps → mockservices**: the `ia_*_api_url` and `recaptcha_url` settings in [`conf/openlibrary.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/openlibrary.yml) point at `mockservices:8090`; `smtp_server: mockservices` routes email to Mailpit.
 - **Apps → db (reads and writes)**: catalog reads go through `HybridConnection`'s local postgres reader, and app-specific tables (bookshelves, ratings, booknotes, waitinglist, and friends) are read and written directly via `db.get_db()` in `openlibrary/core/`.
 - **Apps → infobase (reads and writes)**: catalog writes are routed to the remote infobase server by `HybridConnection`, and infobase also serves reads that bypass the local reader, such as the write log (`/log`, `/_recentchanges`) and account requests.
-- **Infobase ↔ db (reads and writes)**: `db_parameters` in [`conf/infobase.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/infobase.yml) point infobase's local connection at the `db` host; it reads catalog data to serve requests and writes (persists) every change back to postgres.
+- **Infobase → db (reads and writes)**: `db_parameters` in [`conf/infobase.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/infobase.yml) point infobase's local connection at the `db` host; it reads catalog data to serve requests and writes (persists) every change back to postgres.
 - **Apps → solr**: `plugin_worksearch.solr_base_url` in [`conf/openlibrary.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/openlibrary.yml) points at `http://solr:8983/solr/openlibrary`.
 - **solr-updater → infobase**: the updater polls `/openlibrary.org/log` on the `infobase` host directly (the same write log that records recent changes), not the applications.
 - **solr-updater → solr**: index updates are posted to the solr base URL above.
