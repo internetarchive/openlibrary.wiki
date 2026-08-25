@@ -5,7 +5,13 @@ This page shows which services run when you start Open Library with Docker, and 
 ## How the Services Connect
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 45, "rankSpacing": 70}} }%%
+---
+config:
+  flowchart:
+    curve: basis
+    nodeSpacing: 45
+    rankSpacing: 70
+---
 flowchart LR
     mc[("memcached")]
     mock["mockservices<br>fake archive.org APIs"]
