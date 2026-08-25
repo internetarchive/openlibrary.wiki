@@ -52,6 +52,7 @@ Guidance for working on the user interface:
 - **HTML Templates:**
   - [Work with HTML Templates (Frontend Guide)](/developers/frontend/frontend-guide.md#working-with-html)
   - [Template Rendering Guide (deep dive)](/developers/frontend/template-rendering.md)
+  - [Jinja Templates Guide](/developers/frontend/jinja.md)
   - [Asynchronously load Template Partials](/developers/frontend/frontend-guide.md#partials)
   - [Internationalize (i18n) Templates](/everyone/internationalization.md)
 - **CSS & JavaScript:**

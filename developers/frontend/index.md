@@ -10,7 +10,7 @@ Open Library's frontend has evolved over many years. Today the codebase is a mix
 
 Open Library's frontend has three layers:
 
-**Templates** — Server-rendered HTML using Python and the Templetor template engine.
+**Templates** — Server-rendered HTML using Python with two template engines: Templetor (legacy, most current pages) and Jinja (preferred for new work).
 
 **Components** — Interactive UI built as Lit web components, with vanilla JavaScript for wiring up components and page-level controller logic. The codebase also has existing interactive UI in jQuery and Vue, and we're actively moving toward Lit web components as the standard.
 
@@ -23,6 +23,10 @@ Each technology in the stack exists for a specific reason:
 ### Templetor (server-side templates)
 
 Open Library uses [Templetor](http://webpy.org/docs/0.3/templetor), the templating engine from the web.py framework. Templates live in `openlibrary/templates/` and render HTML on the server with Python data. See the [Template Rendering Guide](/developers/frontend/template-rendering.md) for a deep dive.
+
+### Jinja (server-side templates)
+
+[Jinja](https://jinja.palletsprojects.com/) is our standard for new server-side templates, and we move old Templetor templates to it over time as we change them. It is an industry standard that many tools support. See the [Jinja Templates Guide](/developers/frontend/jinja.md).
 
 ### Lit (web components)
 
@@ -54,6 +58,7 @@ Whether you're making your first open source contribution or proposing a new com
 
 - [Frontend Reference](/developers/frontend/frontend-guide.md) — Commands, CSS conventions, JavaScript patterns, routing, and partials
 - [Template Rendering Guide](/developers/frontend/template-rendering.md) — Server-side rendering, the site wrapper, and Templetor syntax
+- [Jinja Templates Guide](/developers/frontend/jinja.md) — What Jinja is, why we move to it, and how to convert a Templetor template
 - [Building Components](/developers/frontend/building-components.md) — When and how to build Lit web components and work with Vue
 - [Design Token Guide](/developers/frontend/design-tokens.md) — The two-tier token system for colors, spacing, radii, and fonts
 

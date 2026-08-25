@@ -6,6 +6,9 @@ order: 5
 
 A deep dive into **server-side template rendering** — how Open Library transforms Python data into the HTML pages visitors see. This is the foundation layer of the frontend architecture described in the [Frontend overview](/developers/frontend/index.md).
 
+> [!NOTE]
+> This guide covers Templetor, our legacy engine. New server-side templates use [Jinja](https://jinja.palletsprojects.com/) instead, and we convert old templates over time. See the [Jinja Templates Guide](/developers/frontend/jinja.md).
+
 ## The Anatomy of the Site
 
 ### HTML Templates
