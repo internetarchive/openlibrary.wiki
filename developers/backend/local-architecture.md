@@ -13,6 +13,8 @@ config:
     rankSpacing: 70
 ---
 flowchart LR
+    accTitle: Open Library local development architecture
+    accDescr: Browser requests reach the web and FastAPI applications, which connect to PostgreSQL, infobase, Solr, memcached, and local mock services. The Solr updater polls infobase and sends index updates to Solr.
     mc[("memcached")]
     mock["mockservices<br>fake archive.org APIs"]
     pg[("db<br>PostgreSQL")]
@@ -29,7 +31,7 @@ flowchart LR
     browser(["Your browser"])
 
     browser -->|"web pages and API requests"| apps
-    browser -.->|"localhost:7075"| covers
+    browser -->|"localhost:7075"| covers
 
     apps -->|"search"| solr[("solr :8983")]
     apps -->|"cache"| mc
