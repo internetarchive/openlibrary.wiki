@@ -18,19 +18,19 @@ flowchart LR
     browser -->|"web pages and API requests"| apps
 
     mc[("memcached")]
+    mock["mockservices<br>fake archive.org APIs"]
     pg[("postgres")]
     ib["infobase :7000"]
     solr[("solr :8983")]
-    mock["mockservices<br>fake archive.org APIs"]
     upd["solr-updater"]
     covers["covers :7075<br>book cover images"]
 
     apps -->|"cache"| mc
+    apps -->|"IA API stubs"| mock
     apps -->|"reads"| pg
     apps -->|"writes"| ib
     ib -->|"persists"| pg
     apps -->|"search"| solr
-    apps -->|"IA API stubs"| mock
     upd -->|"polls recent changes"| apps
     upd -->|"sends index updates"| solr
     browser -.->|"localhost:7075"| covers
