@@ -6,14 +6,15 @@ This guide covers running and writing tests for the Open Library project.
 
 ### When to Use What
 
-| Scenario                              | Command        |
-| ------------------------------------- | -------------- |
-| Full test suite (before opening a PR) | `make test`    |
-| Python-only changes                   | `pytest`       |
-| JavaScript-only changes               | `npm run test` |
-| Type checking Python                  | `make mypy`    |
+| Scenario                                | Command           |
+| --------------------------------------- | ----------------- |
+| Full test suite (before opening a PR)   | `make test`       |
+| Python-only changes                     | `pytest`          |
+| Python-only changes (faster, no Docker) | `make test-py-uv` |
+| JavaScript-only changes                 | `npm run test:js` |
+| Type checking Python                    | `make mypy`       |
 
-All commands below run inside `docker compose run --rm home`.
+All commands below run inside `docker compose run --rm home`. The exception is `make test-py-uv`, which runs on your computer with [uv](https://docs.astral.sh/uv/) and does not need Docker.
 
 ### Run All Tests
 
@@ -43,13 +44,27 @@ Run tests matching a pattern:
 docker compose run --rm home pytest -k "test_name_pattern"
 ```
 
-### Run JavaScript Tests
-
-Use `npm run test` when your changes only affect JavaScript or CSS files.
+You can also run the Python tests on your computer, without Docker. This uses [uv](https://docs.astral.sh/uv/) and is faster than Docker:
 
 ```bash
-docker compose run --rm home npm run test
+make test-py-uv
 ```
+
+To run one file or a subset, pass `PYTEST_ARGS`:
+
+```bash
+make test-py-uv PYTEST_ARGS="openlibrary/plugins/importapi/tests/test_import_validator.py"
+```
+
+### Run JavaScript Tests
+
+Use `npm run test:js` when your changes only affect JavaScript or CSS files.
+
+```bash
+docker compose run --rm home npm run test:js
+```
+
+Use `npm run test` to also check bundle size. This runs the JS tests and then `bundlesize`.
 
 ### Run Type Checks
 

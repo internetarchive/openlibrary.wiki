@@ -12,7 +12,6 @@
 
 Open Library is built on the [Infogami](https://openlibrary.org/dev/docs/infogami) wiki system, which is itself built on the [web.py](https://webpy.org/) Python web framework and the Infobase database framework.
 
-- [Overview of Backend Web Technologies](https://openlibrary.org/about/tech)
 - [Infogami Developer Tutorial](https://openlibrary.org/dev/docs/infogami)
 - [Infogami source code](https://github.com/internetarchive/infogami)
 

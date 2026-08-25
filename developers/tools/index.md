@@ -10,6 +10,7 @@ This section covers the tools we use to build and develop Open Library. Unlike t
 
 - [Docker](/developers/tools/docker.md) - Containerized development environment setup
 - [Git Workflow](/developers/tools/git.md) - Version control, branching, and pull request process
+- [Git Troubleshooting](/developers/tools/git-troubleshooting.md) - Fixes for rebase conflicts, unrelated commits, and other git problems
 - [Pre-Commit](/developers/tools/pre-commit.md) - Local linting and code quality hooks
 - [Testing](/developers/tools/testing.md) - Running and writing tests
 
