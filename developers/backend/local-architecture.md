@@ -14,7 +14,7 @@ config:
 ---
 flowchart LR
     accTitle: Open Library local development architecture
-    accDescr: Browser requests reach the web and FastAPI applications, which connect to PostgreSQL, infobase, Solr, memcached, and local mock services. The Solr updater polls infobase and sends index updates to Solr.
+    accDescr: Browser requests reach the FastAPI application, which proxies unmatched requests to the web.py application; both connect to PostgreSQL, infobase, Solr, memcached, and local mock services. The Solr updater polls infobase and sends index updates to Solr.
     mc[("memcached")]
     mock["mockservices<br>fake archive.org APIs"]
     pg[("db<br>PostgreSQL")]
@@ -23,8 +23,9 @@ flowchart LR
 
     subgraph apps["Applications"]
         direction TB
-        web["web :8080<br>legacy web.py application"]
-        fast["fast_web :18080<br>FastAPI application"]
+        fast["fast_web :8080<br>FastAPI application<br>primary entry point"]
+        web["web<br>legacy web.py application"]
+        fast -->|"fallback proxy (proxy.py)<br>for unmatched routes"| web
     end
 
     upd["solr-updater"]
@@ -43,7 +44,7 @@ flowchart LR
     upd -->|"polls the write log"| ib
 ```
 
-The two application containers sit side by side on purpose. `web` is the legacy web.py application that serves most pages today. `fast_web` is the newer FastAPI application. New endpoints should be built in `fast_web`, and over time more traffic moves from `web` to `fast_web`.
+`fast_web` is the primary entry point in local dev: it is published on `localhost:8080` and serves every route FastAPI has. Any request without a matching FastAPI route is forwarded to `web` (the legacy web.py application) by the fallback proxy in `openlibrary/fastapi/proxy.py`. New endpoints should be built in `fast_web`, and over time more traffic moves from `web` to `fast_web`. (In production/staging the layout is the reverse: `web` is published on port 8080 and FastAPI runs on 18080 behind the site's proxy.)
 
 Both applications connect to the data stores in the same way, so the diagram draws their connections as one group. They cache in memcached, read and write postgres and infobase, query solr, and call the fake archive.org APIs in local development. The catalog data itself flows through the `hybrid` connection type (see `connection_type` in [`conf/openlibrary.yml`](https://github.com/internetarchive/openlibrary/blob/master/conf/openlibrary.yml)): catalog reads go directly to postgres, and catalog writes go through infobase, which reads from and writes to postgres and records every change in its write log. On top of that, the applications read and write app-specific postgres tables directly (beyond the infogami connection), and they also read from infobase over HTTP for requests the local postgres reader does not serve, such as the write log and account operations. Every arrow above is verified against the code and config files; the sections below cite where each one is defined.
 
@@ -67,8 +68,8 @@ The `home` container also runs on both networks; it executes one-off setup and m
 
 | Service        | Purpose                                                              | Local address                     |
 | -------------- | -------------------------------------------------------------------- | --------------------------------- |
-| `web`          | Legacy web.py application. Serves most openlibrary.org pages today   | <http://localhost:8080>           |
-| `fast_web`     | New FastAPI application. New endpoints go here                       | <http://localhost:18080>          |
+| `web`          | Legacy web.py application. Serves most pages today; reached via the FastAPI fallback proxy in local dev | internal (no host port)           |
+| `fast_web`     | FastAPI application. Primary entry point in local dev; new endpoints go here | <http://localhost:8080>           |
 | `db`           | PostgreSQL database. Stores all catalog and account data             | internal to Docker only           |
 | `infobase`     | Infogami data server. Handles wiki-style edits and revisions         | internal, port 7000               |
 | `memcached`    | Cache for frequent database queries                                  | internal                          |
@@ -78,7 +79,7 @@ The `home` container also runs on both networks; it executes one-off setup and m
 | `mockservices` | Stands in for archive.org APIs. Captures email with Mailpit          | <http://localhost:8025> (Mailpit) |
 | `home`         | Utility container for setup scripts and maintenance                  | none                              |
 
-Services without a local address listen only inside the Docker network. You reach them through the `web` or `fast_web` applications. `solr` is exposed on the host for local debugging only; the applications always reach it as `solr:8983` inside the network.
+Services without a local address listen only inside the Docker network. You reach them through the `fast_web` application, which proxies anything it doesn't handle to `web`. `solr` is exposed on the host for local debugging only; the applications always reach it as `solr:8983` inside the network.
 
 ## Related Guides
 

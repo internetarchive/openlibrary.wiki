@@ -6,17 +6,17 @@
 
 When developing and testing locally, be aware of which port serves which version:
 
-| Port              | Serves          | Notes                                                     |
-| ----------------- | --------------- | --------------------------------------------------------- |
-| `localhost:8080`  | web.py (legacy) | Now includes FastAPI fallback proxy for local dev testing |
-| `localhost:18080` | FastAPI         | Primary for testing new endpoints                         |
+| Port              | Serves  | Notes                                                                                          |
+| ----------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `localhost:8080`  | FastAPI | Primary entry point in local dev. Serves all FastAPI endpoints; unmatched requests are proxied to web.py via `openlibrary/fastapi/proxy.py` (added in [#13423](https://github.com/internetarchive/openlibrary/pull/13423)) |
+| `localhost:18080` | —       | No longer used in local dev. FastAPI still runs on 18080 in production/staging, behind the site's proxy |
 
 To test your new FastAPI endpoint:
 
-- **Swagger UI:** Visit [http://localhost:18080/docs](http://localhost:18080/docs) to interact with and test your endpoint payloads.
-- **Direct testing:** Hit `http://localhost:18080/<your-endpoint>` directly with curl or your API client.
+- **Swagger UI:** Visit [http://localhost:8080/docs](http://localhost:8080/docs) to interact with and test your endpoint payloads.
+- **Direct testing:** Hit `http://localhost:8080/<your-endpoint>` directly with curl or your API client.
 
-Once we fully delete the old web.py endpoints, port `8080` will proxy to `18080` — but this only happens once `DEPRECATED_PATHS` in [`deprecated_handler.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/deprecated_handler.py) is updated to include the deprecated path.
+There is no `DEPRECATED_PATHS` list to maintain anymore — the old [`deprecated_handler.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/deprecated_handler.py) was deleted in [#13423](https://github.com/internetarchive/openlibrary/pull/13423). The fallback proxy forwards *any* request FastAPI has no route for to web.py automatically.
 
 ## Workflow
 
@@ -54,8 +54,8 @@ This is a short guide for migrating a remaining web.py endpoint to FastAPI.
 Create a **temporary bash script** (e.g., `test_<endpoint>_compare.sh`) to verify the old and new endpoints behave identically:
 
 - Call the same request against both:
-  - **web.py (legacy)** → `localhost:8080`
-  - **FastAPI (new)** → `localhost:18080`
+  - **FastAPI (new)** → `localhost:8080` (FastAPI is now the local dev entry point)
+  - **web.py (legacy)** → not exposed on a host port by default anymore; temporarily map it in `compose.override.yaml` (e.g. add `ports: [ "8081:8080" ]` to the `web` service) and use `localhost:8081`
 - Compare **response bodies** — they should be identical for success cases.
 - Minor differences in **status codes** or **validation error messages** are acceptable.
 - Cover the happy path and important edge cases.
@@ -65,8 +65,8 @@ Create a **temporary bash script** (e.g., `test_<endpoint>_compare.sh`) to verif
 # Temporary comparison script — delete before merging.
 ENDPOINT="/api/example.json?param=value"
 
-OLD=$(curl -s "http://localhost:8080${ENDPOINT}")
-NEW=$(curl -s "http://localhost:18080${ENDPOINT}")
+NEW=$(curl -s "http://localhost:8080${ENDPOINT}")
+OLD=$(curl -s "http://localhost:8081${ENDPOINT}")
 
 if [ "$OLD" = "$NEW" ]; then
   echo "✅ Outputs match"
