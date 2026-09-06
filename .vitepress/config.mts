@@ -1,6 +1,7 @@
 import { defineConfig } from "vitepress";
 import { withSidebar } from "vitepress-sidebar";
 import { pagefindPlugin } from 'vitepress-plugin-pagefind'
+import llmstxt from 'vitepress-plugin-llms'
 
 // https://vitepress.dev/reference/site-config
 const vitePressConfigs = {
@@ -16,7 +17,14 @@ const vitePressConfigs = {
   },
   vite: {
     build: { chunkSizeWarningLimit: 2000 }, // To avoid warnings in development
-    plugins: [pagefindPlugin()]
+    plugins: [
+      pagefindPlugin(),
+      llmstxt({
+        // Serves the raw markdown for each page (e.g. /developers/quick-start.md)
+        // and generates llms.txt + llms-full.txt for bot consumption.
+        ignoreFiles: ["_Sidebar-@aom01.md", "**/Home.md", "AGENTS.md"], // Same exclusions as the site itself; these are only used by the GitHub Wiki
+      }),
+    ]
     // Right now we are using the pagefindPlugin for search because the default search
     // won't index pages that are loaded at build time from external sources (e.g. GitHub)
     // This is a problem for our docker docs and contributing guide.
