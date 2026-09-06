@@ -1,6 +1,5 @@
 {
   "devDependencies": {
-    "@vite-pwa/vitepress": "^1.1.0",
     "mermaid": "^11.17.2",
     "pagefind": "^1.5.2",
     "typescript": "^5.9.3",
@@ -13,8 +12,5 @@
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"
-  },
-  "dependencies": {
-    "sitemap": "^9.0.1"
   }
 }
