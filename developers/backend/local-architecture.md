@@ -66,18 +66,18 @@ The `home` container also runs on both networks; it executes one-off setup and m
 
 ## The Services
 
-| Service        | Purpose                                                              | Local address                     |
-| -------------- | -------------------------------------------------------------------- | --------------------------------- |
+| Service        | Purpose                                                                                                 | Local address                     |
+| -------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | `web`          | Legacy web.py application. Serves most pages today; reached via the FastAPI fallback proxy in local dev | internal (no host port)           |
-| `fast_web`     | FastAPI application. Primary entry point in local dev; new endpoints go here | <http://localhost:8080>           |
-| `db`           | PostgreSQL database. Stores all catalog and account data             | internal to Docker only           |
-| `infobase`     | Infogami data server. Handles wiki-style edits and revisions         | internal, port 7000               |
-| `memcached`    | Cache for frequent database queries                                  | internal                          |
-| `solr`         | Search engine. Powers search results and autocomplete                | <http://localhost:8983>           |
-| `solr-updater` | Polls infobase's recent-changes log and keeps the solr index current | none                              |
-| `covers`       | Coverstore. Serves book cover images to your browser directly        | <http://localhost:7075>           |
-| `mockservices` | Stands in for archive.org APIs. Captures email with Mailpit          | <http://localhost:8025> (Mailpit) |
-| `home`         | Utility container for setup scripts and maintenance                  | none                              |
+| `fast_web`     | FastAPI application. Primary entry point in local dev; new endpoints go here                            | <http://localhost:8080>           |
+| `db`           | PostgreSQL database. Stores all catalog and account data                                                | internal to Docker only           |
+| `infobase`     | Infogami data server. Handles wiki-style edits and revisions                                            | internal, port 7000               |
+| `memcached`    | Cache for frequent database queries                                                                     | internal                          |
+| `solr`         | Search engine. Powers search results and autocomplete                                                   | <http://localhost:8983>           |
+| `solr-updater` | Polls infobase's recent-changes log and keeps the solr index current                                    | none                              |
+| `covers`       | Coverstore. Serves book cover images to your browser directly                                           | <http://localhost:7075>           |
+| `mockservices` | Stands in for archive.org APIs. Captures email with Mailpit                                             | <http://localhost:8025> (Mailpit) |
+| `home`         | Utility container for setup scripts and maintenance                                                     | none                              |
 
 Services without a local address listen only inside the Docker network. You reach them through the `fast_web` application, which proxies anything it doesn't handle to `web`. `solr` is exposed on the host for local debugging only; the applications always reach it as `solr:8983` inside the network.
 

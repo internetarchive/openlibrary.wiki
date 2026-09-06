@@ -6,17 +6,17 @@
 
 When developing and testing locally, be aware of which port serves which version:
 
-| Port              | Serves  | Notes                                                                                          |
-| ----------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| Port              | Serves  | Notes                                                                                                                                                                                                                      |
+| ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `localhost:8080`  | FastAPI | Primary entry point in local dev. Serves all FastAPI endpoints; unmatched requests are proxied to web.py via `openlibrary/fastapi/proxy.py` (added in [#13423](https://github.com/internetarchive/openlibrary/pull/13423)) |
-| `localhost:18080` | —       | No longer used in local dev. FastAPI still runs on 18080 in production/staging, behind the site's proxy |
+| `localhost:18080` | —       | No longer used in local dev. FastAPI still runs on 18080 in production/staging, behind the site's proxy                                                                                                                    |
 
 To test your new FastAPI endpoint:
 
 - **Swagger UI:** Visit [http://localhost:8080/docs](http://localhost:8080/docs) to interact with and test your endpoint payloads.
 - **Direct testing:** Hit `http://localhost:8080/<your-endpoint>` directly with curl or your API client.
 
-There is no `DEPRECATED_PATHS` list to maintain anymore — the old [`deprecated_handler.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/deprecated_handler.py) was deleted in [#13423](https://github.com/internetarchive/openlibrary/pull/13423). The fallback proxy forwards *any* request FastAPI has no route for to web.py automatically.
+There is no `DEPRECATED_PATHS` list to maintain anymore — the old [`deprecated_handler.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/deprecated_handler.py) was deleted in [#13423](https://github.com/internetarchive/openlibrary/pull/13423). The fallback proxy forwards _any_ request FastAPI has no route for to web.py automatically.
 
 ## Workflow
 
