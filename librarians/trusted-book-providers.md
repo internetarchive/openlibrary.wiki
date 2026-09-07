@@ -1,3 +1,5 @@
+# Trusted Book Providers
+
 The [Trusted Book Providers Program](https://openlibrary.org/trusted-book-providers) is a way for the Open Library to import and link to the book records of other open access platforms, such as Standard Ebooks, Project Gutenberg, Librivox, OpenStax, and the EbookFoundation.
 
 ## How do I propose a Trusted Book Provider?

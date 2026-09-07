@@ -2,7 +2,7 @@
 order: 99999
 ---
 
-# Oudated
+# Outdated
 
 ## What is this folder?
 
