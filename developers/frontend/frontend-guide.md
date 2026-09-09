@@ -101,7 +101,7 @@ This means your changes exceeded the CSS payload limit. This is especially impor
 
 ## Working with JavaScript
 
-JavaScript files live in `openlibrary/plugins/openlibrary/js`. Custom files are combined into `build/js/all.js`. Third-party libraries go in `vendor/js` and are combined into `build/vendor.js` (specified in `static/js/vendor.jsh`).
+JavaScript source lives in `openlibrary/plugins/openlibrary/js`. It is bundled by Vite (`vite-js.config.mjs` for the `all` ESM entry plus `vite-js-iife.config.mjs` for the `sw`/`partnerLib` classic scripts) to `static/build/js/`. The app entry is `main.js` (reached via the thin `main-entry.js` facade as `build/js/all.js`, a `<script type="module">` with code-split hashed chunks).
 
 ### Linking JavaScript to Templates
 
@@ -109,7 +109,7 @@ This tutorial walks through connecting a new JS file to an HTML template, using 
 
 **Step 1:** Create a JS file in `openlibrary/plugins/openlibrary/js/` with a meaningful name (e.g., `team.js`).
 
-**Step 2:** In `index.js`, add a DOM-based loader. The pattern: query for an element that only exists on your target page, then dynamically import your JS when it's found.
+**Step 2:** In `main.js`, add a DOM-based loader. The pattern: query for an element that only exists on your target page, then dynamically import your JS when it's found.
 
 ```js
 // Add functionality to the team page for filtering members:
@@ -154,15 +154,15 @@ A Partial is a targeted endpoint returning minimal HTML for a specific widget (e
 1. **Template** — the page where the partial renders (`openlibrary/templates/`)
 2. **Partial template** — a macro in `openlibrary/macros/`
 3. **Partial JS** — fetches data and inserts the rendered partial (`openlibrary/plugins/openlibrary/js/`)
-4. **index.js** — connects the DOM element to the partial's JS
+4. **main.js** — connects the DOM element to the partial's JS
 5. **partials.py** — the endpoint that renders the macro with data ([`openlibrary/plugins/openlibrary/partials.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/partials.py))
 
 **Connection pattern:**
 
 1. In the template, create a placeholder element with an id, or call the partial macro directly
-2. In `index.js`, select the placeholder and import the partial's JS when it exists
+2. In `main.js`, select the placeholder and import the partial's JS when it exists
 3. The partial's JS calls the partials endpoint, which returns the data-infused macro HTML
 
 ## Browser Support
 
-We support Firefox and Chromium-based browsers on desktop and mobile (iOS and Android).
+We follow MediaWiki Grade A ("modern") for browser support. The `browserslist` field in `package.json` is the source of truth — consult it before using newer JS or CSS features. Page JS is bundled by Vite with syntax lowered to that floor; CSS is not transpiled, so a CSS feature must be natively supported across the whole floor before you use it.

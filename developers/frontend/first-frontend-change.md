@@ -51,7 +51,7 @@ Lit web components live in `openlibrary/components/lit/`. Each component is a si
 
 ### "I want to add JavaScript to an existing page"
 
-JavaScript files live in `openlibrary/plugins/openlibrary/js/`. New JS is connected to templates through DOM-based loading in `index.js` — look for an element on the page, then dynamically import the JS file when that element exists. The [Frontend Reference's JS tutorial](/developers/frontend/frontend-guide.md#linking-javascript-to-templates) walks through this pattern step by step.
+JavaScript files live in `openlibrary/plugins/openlibrary/js/`. New JS is connected to templates through DOM-based loading in `main.js` — look for an element on the page, then dynamically import the JS file when that element exists. The [Frontend Reference's JS tutorial](/developers/frontend/frontend-guide.md#linking-javascript-to-templates) walks through this pattern step by step.
 
 For interactive UI that needs encapsulation, consider a [Lit web component](/developers/frontend/building-components.md) instead.
 
