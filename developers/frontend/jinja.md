@@ -207,17 +207,27 @@ docker compose run --rm home python ./scripts/i18n-messages extract
 
 Recent conversions (`/openlibrary/templates/search/work_search_facets.html.jinja`, `/openlibrary/templates/reading_goals/reading_goal_progress.html.jinja`) showed these pitfalls. They do not overlap with the patterns above — they are about how to structure the new Jinja code, not what Jinja can express.
 
-* **Use a macro for a reusable piece.** If the HTML needs inputs like `goal` and `year`, define `{% macro goal_form(goal, year) %}` in `/openlibrary/templates/reading_goals/reading_goal_form.html.jinja` and call it with `{{ goal_form(entry.goal, entry.year) }}`. Do not use `{% set %}` plus `{% include %}` to pass the inputs — it hides the interface.
+<div v-pre>
 
-* **Do not pollute the outer scope.** `{% set goal = entry.goal %}` before an `{% include %}` stays for the next loop iteration. Use `{% with goal=entry.goal %}{% include %}{% endwith %}` or a macro call. The macro form is preferred.
+- **Use a macro for a reusable piece.** If the HTML needs inputs like `goal` and `year`, define `{% macro goal_form(goal, year) %}` in `/openlibrary/templates/reading_goals/reading_goal_form.html.jinja` and call it with `{{ goal_form(entry.goal, entry.year) }}`. Do not use `{% set %}` plus `{% include %}` to pass the inputs — it hides the interface.
 
-* **Do not put code at the top of a macro file.** The environment in `/openlibrary/core/jinja.py` uses `StrictUndefined`. Top-level code like `{{ goal_form(goal, year) }}` runs when another template does `{% from "/openlibrary/templates/reading_goals/reading_goal_form.html.jinja" import goal_form %}` and fails with `year is undefined`. Keep macro files to definitions only.
+- **Do not pollute the outer scope.** `{% set goal = entry.goal %}` before an `{% include %}` stays for the next loop iteration. Use `{% with goal=entry.goal %}{% include %}{% endwith %}` or a macro call. The macro form is preferred.
 
-* **Do not make a thin Python wrapper.** If the helper only does `return render_jinja_template("/openlibrary/templates/reading_goals/yearly_goal_dialog.html.jinja", year=year)`, delete it and call `render_jinja_template` directly in the Templetor file that needs it, for example `/openlibrary/templates/account/view.html`.
+- **Do not put code at the top of a macro file.** The environment in `/openlibrary/core/jinja.py` uses `StrictUndefined`. Top-level code like `{{ goal_form(goal, year) }}` runs when another template does `{% from "/openlibrary/templates/reading_goals/reading_goal_form.html.jinja" import goal_form %}` and fails with `year is undefined`. Keep macro files to definitions only.
 
-* **Make the unused-template check pass.** New `*.html.jinja` files must be `git add`ed and referenced by a quoted literal `render_jinja_template("/openlibrary/templates/reading_goals/yearly_goal_dialog.html.jinja", ...)` or `{% from "/openlibrary/templates/reading_goals/reading_goal_form.html.jinja" import goal_form %}`. Otherwise `scripts/check_unused_templates.py` reports them as unused.
+- **Do not make a thin Python wrapper.** If the helper only does `return render_jinja_template("/openlibrary/templates/reading_goals/yearly_goal_dialog.html.jinja", year=year)`, delete it and call `render_jinja_template` directly in the Templetor file that needs it, for example `/openlibrary/templates/account/view.html`.
 
-* **Update the translation template when you move strings.** When you move `_()` from a template to Python, run `docker compose run --rm home python ./scripts/i18n-messages extract` and verify `/openlibrary/i18n/messages.pot` has no extra leading or trailing whitespace.
+- **Make the unused-template check pass.** New `*.html.jinja` files must be `git add`ed and referenced by a quoted literal `render_jinja_template("/openlibrary/templates/reading_goals/yearly_goal_dialog.html.jinja", ...)` or `{% from "/openlibrary/templates/reading_goals/reading_goal_form.html.jinja" import goal_form %}`. Otherwise `scripts/check_unused_templates.py` reports them as unused.
+
+- **Update the translation template when you move strings.** When you move `_()` from a template to Python, run `docker compose run --rm home python ./scripts/i18n-messages extract` and verify `/openlibrary/i18n/messages.pot` has no extra leading or trailing whitespace.
+
+- **Use a data helper, not a render helper.** For a list, make one helper that collects data. `ReadingGoalProgressPartial` in `/openlibrary/plugins/openlibrary/partials.py` collects `YearlyGoal` and calls `render_jinja_template("reading_goals/reading_goal_progress.html.jinja", entries=entries)`. For the carousel, `get_carousel_card_data()` returns a `dict`. Then `CarouselCardPartial.generate_async()` and `/openlibrary/templates/books/custom_carousel.html` call `render_jinja_template(..., **data)`. Do not make `@public def render_carousel_card()` that calls `get_jinja_env().get_template().render()`.
+
+- **Do not split a tag across `if`/`else`.** Write `<img {% if lazy %} data-lazy="..." src="placeholder" {% else %} src="..." {% endif %} />` inside one tag. Do not close the tag in each branch. This keeps `test_all_jinja_templates_render_valid_html` in `/openlibrary/tests/core/test_jinja.py` valid.
+
+- **Keep macro files short.** Use one or two lines for the header comment, for example `{# Renders loan expiry if present. #}`. Do not copy the old Templetor source into the header. Keep macros to one line where possible; see `/openlibrary/macros/TruncateString.html.jinja` for an example. `/openlibrary/core/jinja.py` already sets `trim_blocks` and `lstrip_blocks`, so `{{-`/`{%-` on each line is not necessary.
+
+</div>
 
 ## Examples
 
