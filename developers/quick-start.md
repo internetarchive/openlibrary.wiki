@@ -55,7 +55,7 @@ For full Docker setup details, troubleshooting, and OS-specific instructions, se
 
 ## Step 2: Find a Good First Issue (~10 minutes)
 
-[Browse Good First Issues](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
+[Browse Good First Issues](/developers/good-first-issues.md). The list is fetched live from GitHub.
 
 Comment on the issue to request assignment. Write:
 

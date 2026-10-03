@@ -33,7 +33,7 @@ New to Open Library development? Follow this order:
 2. [Git Workflow](/developers/tools/git.md)
 3. [Testing Guide](/developers/tools/testing.md)
 4. [Pre-Commit Guide](/developers/tools/pre-commit.md)
-5. [Find a Good First Issue on GitHub](https://github.com/internetarchive/openlibrary/issues?q=is%3Aissue+is%3Aopen+-linked%3Apr+label%3A%22Good+First+Issue%22+no%3Aassignee)
+5. [Browse Good First Issues](/developers/good-first-issues.md), a live in-docs list of open issues tagged for newcomers
 
 ## Understanding the Codebase
 

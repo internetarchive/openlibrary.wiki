@@ -2,12 +2,18 @@ import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { nextTick, onMounted, watch } from "vue";
 import { useData, useRoute } from "vitepress";
+import GoodFirstIssues from "./components/GoodFirstIssues.vue";
 import "./style.css";
 
 let counter = 0;
 
 export default {
   extends: DefaultTheme,
+  enhanceApp({ app }) {
+    // Globally register the Good First Issues browser so any markdown page
+    // can drop in <GoodFirstIssues /> without a per-page import.
+    app.component("GoodFirstIssues", GoodFirstIssues);
+  },
   setup() {
     const { isDark } = useData();
     const route = useRoute();
