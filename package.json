@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "mermaid": "^11.17.2",
+    "mermaid": "^12.1.0",
     "pagefind": "^1.5.2",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",

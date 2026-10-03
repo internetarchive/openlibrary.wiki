@@ -5,13 +5,6 @@ This page shows which services run when you start Open Library with Docker, and 
 ## How the Services Connect
 
 ```mermaid
----
-config:
-  flowchart:
-    curve: basis
-    nodeSpacing: 45
-    rankSpacing: 70
----
 flowchart LR
     accTitle: Open Library local development architecture
     accDescr: Browser requests reach the FastAPI application, which proxies unmatched requests to the web.py application; both connect to PostgreSQL, infobase, Solr, memcached, and local mock services. The Solr updater polls infobase and sends index updates to Solr.

@@ -3,7 +3,7 @@ import { withSidebar } from "vitepress-sidebar";
 import { pagefindPlugin } from 'vitepress-plugin-pagefind'
 import llmstxt from 'vitepress-plugin-llms'
 
-// Files the llms.txt plugin ignores; these get no .md twin, so no alternate link either
+// Files the llms.txt plugin ignores; these get no .md twin in llms.txt/llms-full.txt
 const llmsIgnoreFiles = ["_Sidebar-@aom01.md", "**/Home.md", "AGENTS.md"]
 
 // https://vitepress.dev/reference/site-config
@@ -11,20 +11,8 @@ const vitePressConfigs = {
   title: "Open Library Docs", // Used in page title (like the tab) and metadata
   description: "Documentation for openlibrary.org featuring guides and resources for developers, designers, librarians, and contributors",
   lang: 'en-US',
-  head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }], ['link', { rel: 'describedby', href: '/llms.txt' }]],
+  head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }]],
   ignoreDeadLinks: [/^https?:\/\/localhost/], // set to true if you want to ignore all dead links
-  // Tell LLM agents where the llms.txt index and raw-markdown page versions live
-  // (https://llmstxt.org/ discovery mechanism; GitHub Pages can't set HTTP Link: headers).
-  // Mirrors the plugin's URL rules: foo/index.md -> /foo.md, root index.md -> none.
-  transformHead: ({ pageData }) => {
-    const relPath = pageData.relativePath
-    if (!relPath || relPath === "index.md" || relPath === "404.md") return []
-    if (llmsIgnoreFiles.some((pattern) => pattern === relPath || (pattern.startsWith("**/") && pattern.slice(3) === relPath.split("/").pop()))) return []
-    const mdHref = relPath.endsWith("/index.md")
-      ? `/${relPath.slice(0, -"/index.md".length)}.md`
-      : `/${relPath}`
-    return mdHref ? [["link", { rel: "alternate", type: "text/markdown", href: mdHref }]] : []
-  },
   srcExclude: ["_Sidebar-@aom01.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
   sitemap: {
