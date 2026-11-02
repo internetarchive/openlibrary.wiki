@@ -64,4 +64,5 @@ Whether you're making your first open source contribution or proposing a new com
 
 ### Related
 
-- [Design Pattern Library](/designers/design-pattern-library.md)
+- [Design System](https://openlibrary.org/developers/design)
+- [Design Pattern Library (Historical)](/designers/design-pattern-library.md)

@@ -1,52 +1,31 @@
-# Design Pattern Library
+# Design Pattern Library (Historical)
 
-The Design Pattern Library audits the legacy CSS components that exist in the Open Library codebase. Newer Lit web components are documented on the live [`/developers/design`](https://openlibrary.org/developers/design) page, which renders demos and auto-generated API tables in the real app.
+::: warning This page is no longer maintained
+For current components, foundations, and icons, use the [Open Library Design System](https://openlibrary.org/developers/design).
 
-## Inspiration
+This page is kept as a historical record of the legacy CSS components audited around 2018–2020. Its screenshots, class names, and notes may be out of date.
+:::
 
-Inspired by [Wikimedia's style guide](https://design.wikimedia.org/style-guide/visual-style.html).
+## Removed Components
 
-## How to Contribute
+These entries were removed because the Design System now covers them:
 
-- Help document the remaining undocumented components below (screenshot + usage notes).
-- For new Lit web components, document them on the [`/developers/design`](https://openlibrary.org/developers/design) page instead of here — see the "New Component Checklist" in `docs/ai/web-components.md`.
-
-### Adding a Component
-
-The documentation for a UI component includes:
-
-- a `name` — in this case it’s called `Decorated-Carousel` (required)
-- a `location` (required) which is an example URL or page where the component may be found on the website
-- a `short description` (optional) of what the component is
-- a `screenshot` of the UI component (required)
-
-### Example
-
-This is an example of a UI component on openlibrary.org (one of our other projects).
-![Screen Shot 2019-03-25 at 10 27 28AMPDT](https://user-images.githubusercontent.com/978325/54941943-4e553980-4eeb-11e9-8d04-6d1c5ad9a64f.png)
-
-## Frequently Asked Questions
-
-### _How do I choose a name?_
-
-If you look through the website’s css/html, you may see a class name which describes the component. This is probably the right name to include in the docs for the component, even if it’s not the best name — if you have a suggestion for a better name, _please include both_! It’s important to include the CSS name(s) (even if it’s not the best name) because this is what will help us find the component in our code.
-
-### _How do I know what’s a component?_
-
-Generally, a component will be a visual element which occurs repeatedly on the website (like a special button, a dropdown menu, a box containing download options, etc)
-
-### _How do I add a screenshot!?_
-
-This is actually kind of a hack, sorry! You can't drag screenshots directly into this document. Here's what I do:
-
-1. Open a new window to <http://github.com/internetarchive/iaux/issues/new>
-2. The Issues UI **does** allow you to drag an image into the comment section of the issue!
-3. When you drag and drop your screenshot into the issue, it should appear as something like `![Screen Shot 2019-03-25 at 10 50 00AMPDT](https://user-images.githubusercontent.com/978325/54942862-3aaad280-4eed-11e9-8f53-04e734db45ce.png)`
-4. Copy this snippet and paste it into this Design Pattern Library in the appropriate section for the component you are documenting.
+| Legacy component                                                                           | Design System replacement                                              |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| CtaBtn, ButtonBtn, ButtonGeneric, ButtonGhost, ButtonBrowserDefault, ButtonCta, ButtonLink | Button (`ol-button`)                                                   |
+| Carousel                                                                                   | Carousel (`ol-carousel`)                                               |
+| ColorBoxOverlay, UI-Dialog                                                                 | Dialog (`ol-dialog`)                                                   |
+| Cover                                                                                      | Book Cover (`ol-book-cover`)                                           |
+| Dropper, ReadStatuses                                                                      | Shelf Button and Shelf Actions (`ol-shelf-button`, `ol-shelf-actions`) |
+| FlashMessage                                                                               | Toast (`ol-toast`) and Message                                         |
+| Mode-options                                                                               | Segmented Control (`ol-segmented-control`)                             |
+| PageAlert                                                                                  | Banner (`ol-banner`)                                                   |
+| UI-Tabs                                                                                    | Tabs (`ol-tabs`)                                                       |
+| WmdButtonBar, WmdPromptDialog                                                              | Markdown Editor (`ol-markdown-editor`)                                 |
 
 ## Components
 
-These are components on Open Library to be made modular and documented:
+These legacy components are kept for reference:
 
 ### Admin table
 
@@ -59,7 +38,7 @@ Seen on
 
 ![screen shot 2018-09-21 at 4 25 39 pm](https://user-images.githubusercontent.com/148752/45910063-1134b100-bdbb-11e8-9b1e-aaf2982c483f.png)
 
-Is used in the [Carousel component](#carousel) to display books.
+Is used in the Carousel component to display books.
 Note, the button inside this component is bespoke (a book-cta) - see #1158.
 
 ### ContentHead
@@ -71,109 +50,6 @@ Can appear once at the top of any page.
 Consists of the page title, an inline "count" and a set of tools.
 
 Other elements can be rendered under the tools but are not part of the component.
-
-### CtaBtn
-
-```html
-<div class="cta-btn">CTABtn</div>
-```
-
-![screen shot 2019-01-15 at 10 25 48 pm](https://user-images.githubusercontent.com/148752/51230361-8b61e600-1914-11e9-864c-319f056e0d78.png)
-
-![openlibrary org_search_q=cracking+code mode=everything](https://user-images.githubusercontent.com/978325/71931917-bd86dc00-3153-11ea-9540-dabe0f33288f.png)
-
-#### cta-btn--unavailable
-
-![screen shot 2019-01-15 at 10 14 54 pm](https://user-images.githubusercontent.com/148752/51229922-075b2e80-1913-11e9-9d89-f695cc1071e5.png)
-
-#### cta-btn--available
-
-```html
-<div class="cta-btn cta-btn--available">CTABtn</div>
-```
-
-![screen shot 2019-01-15 at 10 15 53 pm](https://user-images.githubusercontent.com/148752/51229966-37a2cd00-1913-11e9-962f-ad67a187de50.png)
-![openlibrary org_books_OL1395236M_Influence (1)](https://user-images.githubusercontent.com/978325/71932013-ea3af380-3153-11ea-8077-43a5e1ce0494.png)
-
-#### cta-btn--shell cta-btn--preview
-
-```html
-<div class="cta-btn cta-btn--shell cta-btn--preview">Preview</div>
-```
-
-![openlibrary org_books_OL18628948M_Cracking_the_communication_code](https://user-images.githubusercontent.com/978325/71932174-338b4300-3154-11ea-8c78-c7f1561316c4.png)
-
-#### with badge
-
-```html
-<div class="cta-btn">
-  Join waiting list
-  <div class="cta-btn__badge">4</div>
-</div>
-```
-
-![screen shot 2019-01-16 at 8 11 39 am](https://user-images.githubusercontent.com/148752/51262084-7ada5b80-1966-11e9-8345-b9c93ce4a92a.png)
-
-[Example](https://openlibrary.org/search?q=Amy+Tan)
-[Example 2](https://openlibrary.org/works/OL1843755W/The_bonesetter's_daughter)
-
-### Cover
-
-![screen shot 2018-09-28 at 2 48 08 pm](https://user-images.githubusercontent.com/148752/46235083-8826f800-c32d-11e8-90e8-3bba12ed484d.png)
-
-Extremely similar to the [Book](#book) component.
-Seen on <https://openlibrary.org/subjects/science>
-
-Makes use of [buttonCta](#buttoncta)
-
-### ButtonBtn
-
-![screen shot 2018-09-21 at 5 12 42 pm](https://user-images.githubusercontent.com/148752/45910857-9753f600-bdc1-11e8-9dd5-365237185e62.png)
-
-As seen in component [PageBanner](#pagebanner)
-
-#### modifiers
-
-If this button is not large enough, add the large modifier (`btn--large`).
-
-For example, the read ebook button on [a book page](https://openlibrary.org/books/OL7885696M/Charlotte's_Web):
-
-![screen shot 2018-11-02 at 4 20 35 pm](https://user-images.githubusercontent.com/148752/47944809-46084d80-debb-11e8-8605-3701e29136f8.png)
-
-#### notes
-
-See #1158
-
-### ButtonGeneric
-
-![screen shot 2018-09-21 at 5 14 15 pm](https://user-images.githubusercontent.com/148752/45910888-c9655800-bdc1-11e8-997c-3bb87da9616b.png)
-
-As seen in the sign up button!
-See #1158
-
-### ButtonGhost
-
-Appears in the [iaBar](#iabar)
-
-![screen shot 2018-09-24 at 5 44 40 pm](https://user-images.githubusercontent.com/148752/45986619-8bff0580-c021-11e8-8e77-5b3932a2e067.png)
-
-### ButtonBrowserDefault (was ButtonSearch) -
-
-It is used to submit the search query. Uses slightly modified default browser styles.
-
-Seen - <https://openlibrary.org/search?q=harry+potter> , <https://openlibrary.org/search>
-
-![search-button](https://user-images.githubusercontent.com/31198893/46106369-1bf5a880-c1f6-11e8-8662-d3cf18fe6e1b.png)
-
-### ButtonCta
-
-Styled with .cta-btn, this button is a little Dr Jekyll and Hyde in how it is defined, but it always looks similar, only varying by color.
-
-### ButtonLink
-
-Currently used in the [EditToolbar](#edit-toolbar) component.
-
-![screen shot 2018-10-11 at 9 40 32 am](https://user-images.githubusercontent.com/148752/46819895-ba772300-cd39-11e8-87bc-2eb9bff4b841.png)
 
 ### BorrowBookForm
 
@@ -190,28 +66,6 @@ the table appears differently if loans are activated:
 Used on the following pages:
 
 - <https://openlibrary.org/account/loans>
-
-### Carousel
-
-Arrows are fonts rendered via the slick library. This carousel contains several [CategoryItems](#categoryitem)
-
-![Carousel](https://user-images.githubusercontent.com/148752/45588422-678c8600-b8c9-11e8-9aaf-daeb1fa1774a.png)
-
-#### Decorated-Carousel
-
-A decorated carousel has background:
-
-![Carousel-decorated](https://user-images.githubusercontent.com/978325/45579855-f81e8400-b83f-11e8-967c-1dd8c07ef575.png)
-
-This is used on [the works page]:
-
-(<https://openlibrary.org/works/OL69395W/Historie_of_the_raigne_of_King_Henry_the_Seventh>).
-
-#### Carousel-section
-
-A carousel section wraps a carousel and a heading.
-
-![Carousel-section](https://user-images.githubusercontent.com/148752/45588442-9efb3280-b8c9-11e8-8b37-7dacb990cdce.png)
 
 ### CategoryItem
 
@@ -230,25 +84,6 @@ As on [subject page](https://openlibrary.org/subjects/fantasy)
 As seen on [stats](https://openlibrary.org/stats)
 
 ![screen shot 2018-11-20 at 5 38 47 pm](https://user-images.githubusercontent.com/148752/48813323-31192000-eceb-11e8-9c3f-9a5525a189bf.png)
-
-### ColorBoxOverlay
-
-An overlay that expands images. Visible when clicking the image of the author on their page.
-See [author page](https://openlibrary.org/authors/OL21718A/Bill_Bryson) for an example.
-
-![Screen Shot 2019-06-22 at 14 25 17PMPDT](https://user-images.githubusercontent.com/978325/59980045-17072f00-95a5-11e9-994b-e3c4c6941a7b.png)
-
-Also used when clicking the image of a book cover on a [book page](https://openlibrary.org/books/OL3684559M/A_short_history_of_nearly_everything).
-
-![Screen Shot 2019-06-23 at 10 51 30AMPDT](https://user-images.githubusercontent.com/978325/59980043-140c3e80-95a5-11e9-939b-16e3ff992ab8.png)
-
-![Screen Shot 2019-06-22 at 14 25 43PMPDT](https://user-images.githubusercontent.com/978325/59980047-20909700-95a5-11e9-9708-f94f74338a85.png)
-
-Also used when adding an item to a reading list via a Dropper component:
-
-![screen shot 2018-09-19 at 5 32 12 pm](https://user-images.githubusercontent.com/148752/45788898-04d11c80-bc32-11e8-9ca5-864bb08704f6.png)
-
-(Uses rules #colorbox, #cboxOverlay, #cboxWrapper)
 
 ### dataTables
 
@@ -307,7 +142,7 @@ Confusingly, a similar table renders on [the revision history page](https://open
 
 ### iaBar
 
-Internet Archive Bar: A bar that appears at the top of all pages. Makes use of a [ButtonGhost](#buttonghost).
+Internet Archive Bar: A bar that appears at the top of all pages. Makes use of a ButtonGhost.
 
 ![screen shot 2018-09-24 at 5 43 24 pm](https://user-images.githubusercontent.com/148752/45986591-5e19c100-c021-11e8-9993-49d8a71b2621.png)
 
@@ -381,21 +216,7 @@ The header bar appears at the top of every page.
 
 ![HeaderBar](https://user-images.githubusercontent.com/148752/45579420-50538700-b83c-11e8-81c8-02fe4f4bbd09.png)
 
-### FlashMessage
-
-Can be displayed on **any page** via JS to report feedback to a user after some form has been posted.
-
-![screen shot 2018-12-13 at 6 13 32 pm](https://user-images.githubusercontent.com/148752/49979199-dac28a00-ff02-11e8-897a-bdca47ec8fe5.png)
-
-#### FlashMessageBookAdded
-
-![screen shot 2018-12-13 at 6 13 07 pm](https://user-images.githubusercontent.com/148752/49979201-dc8c4d80-ff02-11e8-8d3b-8a8c3741f107.png)
-
-#### FlashMessageError
-
-![screen shot 2018-12-13 at 6 12 42 pm](https://user-images.githubusercontent.com/148752/49979204-ddbd7a80-ff02-11e8-914b-ee9bc540d27d.png)
-
-#### Footer
+### Footer
 
 The footer appears at the bottom of every page.
 
@@ -431,13 +252,7 @@ Shows up when you search from the header
 
 ![screen shot 2018-09-15 at 9 45 05 am](https://user-images.githubusercontent.com/148752/45588607-25b10f00-b8cc-11e8-9745-4341af79bb94.png)
 
-### UI-Tabs / TabsPanel
-
-A tab component. See [author page](https://openlibrary.org/authors/OL27173A/Avi/edit) for an example.
-
-![screen shot 2018-11-21 at 8 28 22 am](https://user-images.githubusercontent.com/148752/48854732-73804280-ed67-11e8-8548-a11257fc1327.png)
-
-#### StatsChart
+### StatsChart
 
 Can be found on the home page. Graph rendered via an HTML canvas.
 
@@ -481,40 +296,6 @@ On [works page](https://openlibrary.org/works/OL100238W/The_Titan) and books pag
 
 Appears on [book page](https://openlibrary.org/books/OL23053293M/Ranma_1_2.). I don't believe it appears anywhere else (??)
 
-### Dropper
-
-The dropper is an enhanced substitution `select` element. At time of writing it does not work without JavaScript (see #1147).
-
-![screen shot 2018-09-19 at 5 10 04 pm](https://user-images.githubusercontent.com/148752/45788340-e3bafc80-bc2e-11e8-9ab7-cf1fdef06d19.png)
-
-#### Dropper-list
-
-![screen shot 2018-11-27 at 8 09 30 am](https://user-images.githubusercontent.com/148752/49094756-d49e8f00-f21b-11e8-9322-1473de1ce6fb.png)
-
-A variant of the dropper exists for things that are not books. Can be seen on subjects and authors pages.
-
-Dropper with dropdown
-
-(See also [ReadStatuses](#readstatuses) component, shown in image)
-
-![screen shot 2018-09-19 at 5 11 16 pm](https://user-images.githubusercontent.com/148752/45788362-0fd67d80-bc2f-11e8-8981-833512692122.png)
-
-with activated-check
-
-![screen shot 2018-09-19 at 5 11 57 pm](https://user-images.githubusercontent.com/148752/45788381-2f6da600-bc2f-11e8-9ff0-eef3ba1f96fa.png)
-
-When referring to "Drop click" we are referring to this part of the element:
-
-![screen shot 2018-09-19 at 5 16 48 pm](https://user-images.githubusercontent.com/148752/45788524-f1bd4d00-bc2f-11e8-9045-96320b08964d.png)
-
-### Mode-options
-
-Radio buttons to toggle between different 3 different options
-
-Seen - <https://openlibrary.org/search> , <https://openlibrary.org/search?q=harry+potter>
-
-![mode-options](https://user-images.githubusercontent.com/31198893/46106538-99211d80-c1f6-11e8-818a-0ffed5e76aa8.png)
-
 ### Books Page
 
 ### Read Panel
@@ -530,12 +311,6 @@ See <https://www.w3.org/MarkUp/html3/deflists.html>
 
 ![screen shot 2018-10-11 at 5 23 36 pm](https://user-images.githubusercontent.com/148752/46841001-70626180-cd7a-11e8-886c-713ff38b6bfb.png)
 
-### ReadStatuses
-
-Shown when you click the [Dropper](#dropper)component.
-
-![screen shot 2018-10-11 at 5 33 55 pm](https://user-images.githubusercontent.com/148752/46841305-e0251c00-cd7b-11e8-85f7-1f71a7344585.png)
-
 ### WidgetBox
 
 Widget boxes are used for layout.
@@ -549,28 +324,6 @@ The screenshot shows a WidgetBox with an unordered list and a WidgetBox containi
 Appears at the top of book pages. Will probably be merged in future with another component once identified.
 
 ![screen shot 2018-10-23 at 6 03 09 pm](https://user-images.githubusercontent.com/148752/47399581-fcb34380-d6ed-11e8-9c2b-7babc86fac17.png)
-
-### PageAlert
-
-![screen shot 2019-02-08 at 5 41 26 pm](https://user-images.githubusercontent.com/148752/52514686-de078880-2bc8-11e9-9287-0758ae459889.png)
-
-Visit <http://openlibrary.org/books/add> incognito.
-Styled using #noLogin
-Similar styles exist (with different iconography) for #preMerge, #postMerge, #errorMerge
-
-See also [FlashMessage](#flashmessage)
-
-### WmdButtonBar
-
-![screen shot 2018-11-09 at 3 40 53 pm](https://user-images.githubusercontent.com/148752/48293867-e4edf600-e435-11e8-8d56-11b3e0164722.png)
-
-Seen on <http://localhost:8080/people/openlibrary7774?m=edit>
-
-### WmdPromptDialog
-
-![screen shot 2018-11-09 at 4 30 43 pm](https://user-images.githubusercontent.com/148752/48294976-d6570d00-e43c-11e8-9653-18575fd04aab.png)
-
-When editing a profile page, and clicking the link button in the wmd button bar this overlay shows. JavaScript is required.
 
 ### PageHeadingSearchBox
 
@@ -591,12 +344,6 @@ A PageHeadingSearchBox must contain a searchInsideForm
 Other examples:
 
 - <http://openlibrary.org/lists>
-
-### UI-Dialog
-
-Deprecated, but in use when removing lists on books pages. See also [colorbox](#colorboxoverlay)
-
-![screen shot 2019-01-11 at 1 41 48 pm](https://user-images.githubusercontent.com/148752/51061094-db544c00-15a6-11e9-8bed-12b2aabbd679.png)
 
 ### Throbber
 

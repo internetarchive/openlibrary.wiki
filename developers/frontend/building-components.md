@@ -536,7 +536,7 @@ The service layer is a set of plain ES modules that own the domain side: API cal
 
 If you think a new component is needed:
 
-1. **Check what exists.** Look in `openlibrary/components/lit/` and the [Design Pattern Library](/designers/design-pattern-library.md). The component might already exist or a similar one could be extended.
+1. **Check what exists.** Look in `openlibrary/components/lit/` and the [Design System](https://openlibrary.org/developers/design). The component might already exist or a similar one could be extended.
 
 2. **Open an issue.** Describe:
    - The use case — where will this component be used and why?
