@@ -31,6 +31,10 @@ There is no `DEPRECATED_PATHS` list to maintain anymore — the old [`deprecated
 
 This is a short guide for migrating a remaining web.py endpoint to FastAPI.
 
+> **Moving an HTML page?** Follow [Serving HTML pages from FastAPI](https://github.com/internetarchive/openlibrary/blob/master/docs/core/fastapi-pages.md) instead. It covers the Jinja template, the site shell, the tests, and what to do with the web.py handler. The steps below are for JSON endpoints.
+>
+> Either way, the new endpoint must be semantically identical to the old one. If you also fix something, put the fix in its own commit, and explain in the pull request what changed, why, and what it gains.
+
 ### 1. Understand the Existing Endpoint
 
 - Find the endpoint in the codebase and read it carefully.
@@ -78,6 +82,8 @@ fi
 
 > **Note:** This script is for local comparison only. **We will delete it before merging.**
 
+For an HTML page, a plain `diff` shows noise, because Jinja encodes some characters differently (`&#34;` where Templetor wrote `&quot;`) and indents differently. Save the HTML that each server returns for your main inputs, and ask an AI to check that each pair is semantically identical.
+
 ### 4. Deprecate the Old Endpoint
 
 Once the FastAPI endpoint is working, mark the old web.py endpoint as deprecated using the existing pattern:
@@ -89,3 +95,5 @@ Once the FastAPI endpoint is working, mark the old web.py endpoint as deprecated
 ```
 
 Do **not** delete the old endpoint yet. Removal will happen in a separate PR once we are confident the new endpoint is stable in production.
+
+For an HTML page, don't add `@deprecated`. Change the web.py handler to render the new Jinja template, and delete the Templetor template. Then both servers serve the same page until production routes the path to FastAPI. See step 8 of [Serving HTML pages from FastAPI](https://github.com/internetarchive/openlibrary/blob/master/docs/core/fastapi-pages.md).
