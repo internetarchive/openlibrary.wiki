@@ -12,4 +12,4 @@ Open issues tagged **Good First Issue** are where new contributors should start.
 
 ## Claiming an issue
 
-See the [Contributing guide](/developers/CONTRIBUTING.md) and [Quick Start](/developers/quick-start.md) for how to claim an issue and open a pull request.
+See the [Contributing guide](/developers/CONTRIBUTING.md#good-first-issues) and [Quick Start](/developers/quick-start.md) for how to claim an issue and open a pull request.

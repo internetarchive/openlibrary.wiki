@@ -12,7 +12,7 @@ Before writing any code, take a few minutes to set yourself up for success:
 
 1. **Find an issue.** Look at our [Good First Issues](/developers/good-first-issues.md) if you're new to the project. Avoid issues with labels like `Needs: Staff Decision`, `Needs: Designs`, or `Needs: Lead` — these haven't been vetted yet. Some issues have been previously discussed and declined — check for linked issues or PRs.
 
-2. **Get assigned.** Comment on the issue to express interest and wait for assignment. This prevents duplicate work.
+2. **Claim it.** Follow the [Contributing guide](/developers/CONTRIBUTING.md#good-first-issues) for claiming an issue. This prevents duplicate work.
 
 3. **Understand the scope.** Keep your change focused on what the issue asks for. If you notice other things to fix along the way, file separate issues for those. PRs that mix unrelated changes are harder to review and more likely to be sent back.
 

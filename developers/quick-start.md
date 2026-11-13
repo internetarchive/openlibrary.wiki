@@ -57,16 +57,7 @@ For full Docker setup details, troubleshooting, and OS-specific instructions, se
 
 [Browse Good First Issues](/developers/good-first-issues.md). The list is fetched live from GitHub.
 
-Comment on the issue to request assignment. Write:
-
-- Your understanding of the problem
-- Your proposed solution
-- The files you plan to change
-- Your questions, if any
-
-Wait for assignment before you start. Assignment prevents two people from doing the same work.
-
-See [Contributor Etiquette](/developers/CONTRIBUTING.md) for more guidelines.
+Before you start, read [how to pick up a Good First Issue](/developers/CONTRIBUTING.md#good-first-issues) in the Contributing guide. Good First Issues don't need assignment, but you must comment on the issue before opening your PR.
 
 ## Step 3: Create a Branch (~5 minutes)
 
