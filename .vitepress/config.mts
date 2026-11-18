@@ -11,7 +11,15 @@ const vitePressConfigs = {
   title: "Open Library Docs", // Used in page title (like the tab) and metadata
   description: "Documentation for openlibrary.org featuring guides and resources for developers, designers, librarians, and contributors",
   lang: 'en-US',
-  head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }]],
+  head: [['link', { rel: 'icon', href: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nO2WMQrAIBAEp/JPyQeTPFTzjE1jmyKncGB2wPJwYPVYMOadAlxAAzThfOacdHFYoPbBjTHCAooOLi2gQOZrCUSwgBwBfoT4G+JFpJEVemcVEmU3ImU3otoH9yyBIzuC0iVqloD5Bw8YAtGJMA0ovwAAAABJRU5ErkJggg==' }],
+    // Matomo Tag Manager (stats for docs.openlibrary.org)
+    ['script', {}, `var _mtm = window._mtm = window._mtm || [];
+_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+(function() {
+  var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+  g.async=true; g.src='https://apollo.archive.org/js/container_zYNtaBxW.js'; s.parentNode.insertBefore(g,s);
+})();`],
+  ],
   ignoreDeadLinks: [/^https?:\/\/localhost/], // set to true if you want to ignore all dead links
   srcExclude: ["_Sidebar-@aom01.md"], // Ignore the sidebar so we don't get dead link reports
   lastUpdated: true, // Show last updated date in footer
