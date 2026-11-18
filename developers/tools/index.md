@@ -13,6 +13,7 @@ This section covers the tools we use to build and develop Open Library. Unlike t
 - [Git Troubleshooting](/developers/tools/git-troubleshooting.md) - Fixes for rebase conflicts, unrelated commits, and other git problems
 - [Pre-Commit](/developers/tools/pre-commit.md) - Local linting and code quality hooks
 - [Testing](/developers/tools/testing.md) - Running and writing tests
+- [Code Review Bot](/developers/tools/code-review-bot.md) - How `@openlibrary-bot` reviews pull requests and how to respond to it
 
 ## Local Development Setup
 
