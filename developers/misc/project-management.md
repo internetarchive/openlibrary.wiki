@@ -118,7 +118,7 @@ The labels are grouped into different axes for slicing and dicing issues:
 
 What kind of issue this is. Is it something that is broken that should (perhaps) be fixed, or is it a request for a new feature or enhancement, or is it a reminder to reorganize or clean up some aspect of the code base?
 
-Bugs and features use GitHub's **issue type** field, not labels: set the type to **Bug** for something that isn't as intended, or **Feature** for new functionality we'd like to implement. The bug and feature issue templates set it for you when you file through the web form. Issues filed with `gh issue create` or the API need `--type Bug` or `--type Feature`. To find them, search with `type:Bug` or `type:Feature`. The old `~Type: Bug` and `~Type: Feature Request` labels are deprecated and remain only on older issues.
+Bugs and features use GitHub's **issue type** field, not labels: set the type to **Bug** for something that isn't as intended, or **Feature** for new functionality we'd like to implement. The bug and feature issue templates set it for you when you file through the web form. Issues filed with `gh issue create` or the API need `--type Bug` or `--type Feature`. To find them, search with `type:Bug` or `type:Feature`. The old `Type: Bug` and `Type: Feature Request` labels have been removed; every issue that had one now has the matching type.
 
 The other kinds of issue still use labels:
 
