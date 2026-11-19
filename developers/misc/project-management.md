@@ -16,7 +16,7 @@ Milestones are closed when their deadline arrives. Issues associated with that m
 
 The assignee of an issue is the person responsible for its completion.
 
-An example of a common [search](#finding-issues-by-label) might be [`assignee:cdrini label:"state: work in progress"`](https://github.com/internetarchive/openlibrary/issues?utf8=%E2%9C%93&q=assignee%3Acdrini+label%3A%22state%3A+work+in+progress%22) to see what Drini is working on.
+An example of a common [search](#finding-issues-by-label) might be [`assignee:cdrini is:open linked:pr`](https://github.com/internetarchive/openlibrary/issues?q=assignee%3Acdrini+is%3Aopen+linked%3Apr) to see what Drini is working on: open issues assigned to Drini that have a linked pull request.
 
 Singular ownership is important to make sure things don't fall on the floor. We therefore avoid multiple assignees. Most issues have multiple individuals involved in various aspects of assessing and resolving it - those people are "mentioned" (e.g. "@hornc") in the issue comments.
 
@@ -137,20 +137,19 @@ Note that `Bug`, `Feature`, `Question`, `Refactor`, `Subtask` are mutually exclu
 
 Use these labels to distinguish between issues that we're actively working on, those that we plan to work on, and those that seem to be good ideas that we'll consider when we have the additional time and resources required.
 
-| Color                                                    | Label                       | Description                                                                                     |
-| -------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Backlogged**       | No one working on it, not in any milestone, but want to leave open to consider later. [managed] |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Blocked**          | Progress has stopped, we are waiting for something. [managed]                                   |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Scheduled**        | A decision has been made that this issue should be addressed. [managed]                         |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Work In Progress** | This issue is being actively worked on. [managed]                                               |
+| Color                                                    | Label                 | Description                                                                                     |
+| -------------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
+| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Backlogged** | No one working on it, not in any milestone, but want to leave open to consider later. [managed] |
+| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Blocked**    | Progress has stopped, we are waiting for something. [managed]                                   |
+| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Scheduled**  | A decision has been made that this issue should be addressed. [managed]                         |
 
-If no state label is present, the issue needs assessment.
+If no state label is present, the issue needs assessment. There is no label for work in progress: an issue is being worked on when it has an assignee and a linked pull request.
 
 If someone was working on an issue but had to set it aside, the state label might be changed to "Backlogged," or the current owner might find someone to hand it off to, or it might even be closed (if we decide it didn't need to be addressed after all).
 
 If an issue is "State: Scheduled", it must have a milestone that indicates by when it is scheduled to be completed. We plan by quarters, so "2019 Q1" means it is an issue we expect to resolve on or before March 31, 2019.
 
-If an issue is `Priority 0` or `Priority 1`, and the state is not `Work In Progress`, something is wrong, and alarms should sound.
+If an issue is `Priority 0` or `Priority 1` and has no assignee, something is wrong, and alarms should sound.
 
 #### Needs
 
@@ -253,7 +252,7 @@ These labels identify the specific module or service that the issue relates to. 
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Solr**       | Issues related to the configuration or use of the Solr subsystem. [managed]     |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: CSS**        | Issues related to CSS stylesheets. [managed]                                    |
 
-A common search might be something like `label:"Affects: Server" label:"Module: Solr" label:"State: Work In Progress"` to see who is actively working on calls to solr in the server. If you wanted to pick up issues in that area, you could see who else is doing so.
+A common search might be something like `label:"Affects: Server" label:"Module: Solr" is:open linked:pr` to see who is actively working on calls to solr in the server. If you wanted to pick up issues in that area, you could see who else is doing so.
 
 #### Additional labels
 
