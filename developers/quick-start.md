@@ -35,7 +35,7 @@ make git
 > Use `git@` (SSH), not `https://`. If you cloned with HTTPS, [fix it here](/developers/tools/git.md#modifying-a-repository-that-was-incorrectly-cloned-using-https-or-is-missing-the-infogami-module).
 
 > [!TIP]
-> **Windows users:** If you do not use a Linux VM, see [Fix line endings, symlinks and git submodules](/developers/tools/git.md#fix-line-endings-symlinks-and-git-submodules-only-for-windows-users-not-using-a-linux-vm) **before** you build. If you skip these steps, the containers may not start.
+> **Windows users:** Clone and run Open Library [inside WSL2](/developers/tools/git.md#windows-clone-inside-wsl2-recommended), not from a Windows folder. If you already cloned with Git for Windows, see [Fix line endings, symlinks and git submodules](/developers/tools/git.md#fix-line-endings-symlinks-and-git-submodules-only-for-windows-users-not-using-a-linux-vm) **before** you build, or the containers may not start.
 
 ### Build and run
 

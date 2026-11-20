@@ -52,19 +52,50 @@ git remote add origin git@github.com:USERNAME/openlibrary.git
 git submodule init; git submodule sync; git submodule update
 ```
 
+### Windows: clone inside WSL2 (recommended)
+
+Open Library runs in Linux Docker containers. On Windows, clone and run it from [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install), not from a normal Windows folder. Git in WSL2 checks out LF line endings and real symlinks, which the containers need, with no extra setup. Docker Desktop also mounts files much faster from the WSL2 filesystem.
+
+1. Install WSL2 with Ubuntu: `wsl --install` in PowerShell, then restart.
+2. In Docker Desktop, turn on **Settings → Resources → WSL integration** for your Ubuntu distribution.
+3. Open the **Ubuntu** terminal (not PowerShell or Git Bash) and clone into your Linux home directory:
+
+   ```sh
+   cd ~
+   git clone --recurse-submodules git@github.com:USERNAME/openlibrary.git
+   cd openlibrary
+   ```
+
+4. Open the project in VS Code with `code .` from that terminal. This uses the [WSL extension](https://code.visualstudio.com/docs/remote/wsl), so files you save keep LF endings.
+
+Run every `git`, `make` and `docker compose` command in the Ubuntu terminal.
+
+> [!WARNING]
+> Do not clone under `/mnt/c/...` from WSL2, and do not clone with Git for Windows, GitHub Desktop or VS Code's clone button into a Windows folder. Those checkouts break symlinks and are slow. If you already have one, follow the next section or clone again inside WSL2.
+
 ### Fix line endings, symlinks and git submodules (only for Windows users not using a Linux VM)
 
-The project files need LF line endings because they are used in a Linux Docker container, even if run from Windows. Additionally, symlinks don't clone properly, and this creates issues for the git submodules.
+Use this section only if you cloned with Git for Windows instead of [inside WSL2](#windows-clone-inside-wsl2-recommended).
 
-For more on git and line endings, see [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings).
+The repository has symlinks, such as `infogami` and `config`. Without `core.symlinks=true`, Git for Windows writes each one as a small text file that holds the target path. The app then can't load infogami: every page returns 404, or Infobase can't connect. To check, open `infogami` in the project root. If it is a text file that contains `vendor/infogami/infogami`, your symlinks are broken.
 
-**Note: if you get permission issues while executing these commands please run git the bash shell as an Administrator.**
+Text files must also have LF line endings, because they run in Linux containers. The repository's `.gitattributes` enforces LF on checkout. A clone made before that rule was added may still have CRLF, which shows up as errors like `required file not found` or `env: 'python\r': No such file or directory`.
+
+First, turn on [Windows Developer Mode](https://learn.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development). It lets Git create symlinks without running as Administrator.
+
+For a new clone, run this in Git Bash:
+
+```sh
+git clone -c core.symlinks=true --recurse-submodules git@github.com:USERNAME/openlibrary.git
+```
+
+To fix an existing clone:
 
 ```sh
 # Get in the project root directory
 cd openlibrary
 
-# Configure Git to keep LF line endings on checkout even on Windows.
+# Keep LF line endings on checkout
 git config core.autocrlf input
 
 # Enable symlinks
@@ -76,9 +107,11 @@ git submodule init; git submodule sync; git submodule update
 # Stage indexed files for removal so git reset updates them
 git rm --cached -r .  # Don't forget the "."
 
-# Reset the repo (removes any changes you've made to files and is likely to give an error if not administrator)
-git reset --hard      # You will almost certainly need to use git-bash as administrator for this.
+# Reset the repo (removes any uncommitted changes you've made to files)
+git reset --hard
 ```
+
+For more on git and line endings, see [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings).
 
 ### Add 'upstream' repo to list of remotes
 
