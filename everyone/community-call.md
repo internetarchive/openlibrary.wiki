@@ -11,10 +11,10 @@ Welcome to the Open Library Community Call! We're thrilled to have you join our 
 | ------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Community Call      | Every Tuesday at [9 AM Pacific](https://time.is/compare/0900_in_San_Francisco)       | All community members are welcome to participate. Join: [Zoom](https://zoom.us/j/369477551) • [Meeting Notes](https://docs.google.com/document/d/1fP6FMw8onNMhLqJJgxJDtf-4jKaRSM0-jfGFA9NwQu8/) |
 | Communications Call | Monthly, Thursdays at [10 AM Pacific](https://time.is/compare/1000_in_San_Francisco) | Geared towards the communications team. Contact team for link and notes.                                                                                                                        |
-| Design Call         | As needed                                                                            | For those interested in design-related discussions. Contact team for link.                                                                                                                      |
+| Design Call         | Every Friday at [9 AM Pacific](https://time.is/compare/0900_in_San_Francisco)        | For people actively working on design projects. Post in [#openlibrary-g](https://internetarchive.slack.com/archives/C0ETZV72L) for the link.                                                    |
 
 > [!NOTE]
-> Design and Communications calls usually have different Zoom links. Design meetings are scheduled when the need arises.
+> Design and Communications calls usually have different Zoom links.
 
 ## Agenda
 

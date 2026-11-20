@@ -324,7 +324,7 @@ Charles, Drini, Mek
   -- reactifying the open library experience on the refactor/beta branch
   -- exploring carousel designs
   -- confused widget (the call to action widget on editions and works pages)
-  -- You can find design resources [here](/designers/design-pattern-library.md)!
+  -- You can find design resources [here](https://openlibrary.org/developers/design)!
 - Charles Horn @charles
   -- Unorphaned 10,000 OL editions (attaching them to existing works). Work + Edition IDs still need to be imported into Archive.org. Maybe we can create an approved admin endpoint w/ baked-in s3 keys to update an edition's work/edition olid on Archive.org?
 - Mek @mek

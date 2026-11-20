@@ -18,7 +18,7 @@ features:
     link: "developers/"
   - title: Designers 🎨
     details: Make things beautiful
-    link: "https://openlibrary.org/developers/design"
+    link: "designers/"
   - title: Translators 🌍
     details: Add your language
     link: "everyone/internationalization.md"
