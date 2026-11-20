@@ -102,7 +102,7 @@ nealk
 - Drini: Goodreads, Shelfari books, Goodreads Work Edition modelling and diagram -- pros and cons of approaches.
 
 - Tabish, planning to work on social share of reading, looking for small issues to pick up
-  Salman metions Recaptca issue as a possibility to work on.
+  Salman mentions Recaptca issue as a possibility to work on.
 
 - Mek: Creating steps required to (a) create canonical books pages (b) breaking down `wishlist` import
 

@@ -230,11 +230,13 @@ html`
 ```js
 html`
   <div aria-busy=${this.loading}>
-    ${this.loading
-      ? html`<span>Loading...</span>`
-      : html`<ul>
-          ${this.items.map((item) => html`<li>${item}</li>`)}
-        </ul>`}
+    ${
+      this.loading
+        ? html`<span>Loading...</span>`
+        : html`<ul>
+            ${this.items.map((item) => html`<li>${item}</li>`)}
+          </ul>`
+    }
   </div>
 `;
 ```
