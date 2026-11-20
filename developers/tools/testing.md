@@ -6,19 +6,19 @@ This guide covers running and writing tests for the Open Library project.
 
 ### When to Use What
 
-| Scenario                                | Command           |
-| --------------------------------------- | ----------------- |
-| Full test suite (before opening a PR)   | `make test`       |
-| Python-only changes                     | `pytest`          |
-| Python-only changes (faster, no Docker) | `make test-py-uv` |
-| JavaScript-only changes                 | `npm run test:js` |
-| Type checking Python                    | `make mypy`       |
+| Scenario                                | Command                           |
+| --------------------------------------- | --------------------------------- |
+| Full test suite (before opening a PR)   | `make test`                       |
+| Python-only changes                     | `pytest`                          |
+| Python-only changes (faster, no Docker) | `make test-py-uv`                 |
+| JavaScript-only changes                 | `npm run test:js`                 |
+| Type checking Python                    | `pre-commit run mypy --all-files` |
 
 All commands below run inside `docker compose run --rm home`. The exception is `make test-py-uv`, which runs on your computer with [uv](https://docs.astral.sh/uv/) and does not need Docker.
 
 ### Run All Tests
 
-Runs the full test suite — Python tests, JavaScript tests, and type checks. Use this before opening a PR or when your changes touch multiple parts of the codebase.
+Runs the Python tests, the JavaScript tests and the translation-file checks (`make test-py`, `npm run test` and `make test-i18n`). It does not run type checks or linters. Use this before opening a PR or when your changes touch multiple parts of the codebase.
 
 ```bash
 docker compose run --rm home make test
@@ -64,14 +64,28 @@ Use `npm run test:js` when your changes only affect JavaScript or CSS files.
 docker compose run --rm home npm run test:js
 ```
 
-Use `npm run test` to also check bundle size. This runs the JS tests and then `bundlesize`.
+To check that the built JavaScript and CSS bundles stay under their size limits, build the assets and then run `npm run test:bundlesize`.
+
+Other JavaScript test commands:
+
+- `npm run test:js:browser` runs the component tests in a real Chromium browser.
+- `npm run test:a11y` runs the accessibility tests for components.
+- `npm run test:e2e` runs the end-to-end tests with Playwright.
 
 ### Run Type Checks
 
-Runs mypy type checking on the Python codebase.
+mypy runs as a [pre-commit](/developers/tools/pre-commit.md) hook, so it checks your staged Python files every time you commit. To check the whole codebase, run:
 
 ```bash
-docker compose run --rm home make mypy
+pre-commit run mypy --all-files
+```
+
+### Run Database Integration Tests
+
+Some tests run the database code against a real PostgreSQL. They need `pg_ctl` on your PATH (for example `brew install postgresql@14`):
+
+```bash
+make test-py-integration
 ```
 
 ## Linting
@@ -80,13 +94,13 @@ Open Library uses automated linting to maintain code quality and consistency. Th
 
 ### Quick Reference
 
-| Task                 | Command                                     |
-| -------------------- | ------------------------------------------- |
-| Run all linters      | `docker compose run --rm home make lint`    |
-| Lint JavaScript      | `docker compose run --rm home npm run lint` |
-| Lint Python          | `docker compose run --rm home make lint`    |
-| Run pre-commit hooks | `pre-commit run --all-files`                |
-| Bypass pre-commit    | `git commit --no-verify`                    |
+| Task                        | Command                                         |
+| --------------------------- | ----------------------------------------------- |
+| Run all checks              | `pre-commit run --all-files`                    |
+| Lint JavaScript and CSS     | `docker compose run --rm home npm run lint`     |
+| Auto-fix JavaScript and CSS | `docker compose run --rm home npm run lint-fix` |
+| Lint Python                 | `make lint`                                     |
+| Bypass pre-commit           | `git commit --no-verify`                        |
 
 For details on setting up and troubleshooting pre-commit, see the [Pre-Commit Guide](/developers/tools/pre-commit.md).
 

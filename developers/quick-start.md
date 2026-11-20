@@ -110,7 +110,7 @@ Write one short sentence that describes the change. Do not add prefixes or label
 If `pre-commit` changes your files, stage the changed files again, and run `pre-commit run` again. Then commit.
 
 > [!WARNING]
-> Two checks can fail on your computer: `mypy` and `generate-pot`. These checks need files that exist only inside Docker. This failure is expected on your computer. The CI server runs these two checks again. All other checks must pass before you push.
+> All checks must pass before you push. If `mypy` or `generate-pot` fails with `Cannot read file 'infogami'` or `No module named 'infogami'`, run `make git` (Step 1) and try again. Both checks read the `infogami` submodule that `make git` downloads.
 
 ## Step 7: Create a Pull Request (~10 minutes)
 

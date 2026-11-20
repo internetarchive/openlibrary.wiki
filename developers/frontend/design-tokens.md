@@ -26,18 +26,18 @@ Raw values with no semantic meaning. These are the palette — a curated set of 
 
 ```css
 /* Colors */
---blue-500: hsl(210, 80%, 50%);
---grey-200: hsl(0, 0%, 88%);
+--blue-500: hsl(210, 82%, 40%);
+--neutral-200: hsl(47, 27%, 86%);
 
 /* Spacing */
---space-4: 4px;
---space-8: 8px;
---space-16: 16px;
+--spacing-sm: 0.5rem;
+--spacing-lg: 1rem;
+--spacing-2xl: 1.5rem;
 
 /* Border radius */
---border-radius-sm: 2px;
---border-radius-md: 4px;
---border-radius-lg: 8px;
+--border-radius-sm: 4px;
+--border-radius-md: 8px;
+--border-radius-lg: 12px;
 ```
 
 Primitives describe _what the value is_ (`--blue-500` is a specific shade of blue), but not _what it's for_. You should rarely use primitives directly in component or template styles.
@@ -49,17 +49,18 @@ Semantic tokens reference primitives and give them contextual meaning. They desc
 ```css
 /* These map primitives to intent */
 --color-link: var(--blue-600);
---color-surface-primary: var(--white);
---color-border-default: var(--grey-300);
+--color-surface: var(--white);
+--color-border-subtle: var(--neutral-200);
+--spacing-inset-card: var(--spacing-inset-lg);
 --border-radius-button: var(--border-radius-md);
---border-radius-card: var(--border-radius-lg);
+--border-radius-card: var(--border-radius-md);
 --border-radius-avatar: var(--border-radius-circle);
 ```
 
 This indirection is what makes the system powerful:
 
 - **Visual redesign**: Change `--color-link` once, every link updates.
-- **Dark mode**: Remap `--color-surface-primary` from white to dark grey. Components don't change.
+- **Dark mode**: Remap `--color-surface` from white to dark grey. Components don't change.
 - **Brand refresh**: Update the primitives, and the entire semantic layer follows.
 
 ### Which tier to use
@@ -72,7 +73,7 @@ This indirection is what makes the system powerful:
 
 /* ❌ Primitive — describes the value, not the purpose */
 .my-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--border-radius-md);
 }
 
 /* ❌ Hardcoded — no connection to the system at all */
@@ -85,12 +86,15 @@ Always use semantic tokens in your styles. If a semantic token doesn't exist for
 
 ## Where Tokens Live
 
-Token files are in `static/css/tokens/`. Each file covers a category:
+Token files are in [`static/css/tokens/`](https://github.com/internetarchive/openlibrary/tree/master/static/css/tokens). Each file covers a category:
 
-- `colors.css` — Color primitives and semantic color tokens
-- `spacing.css` — Spacing scale
+- `colors.css` — Color primitives (`--neutral-*`, `--blue-*` and others) and semantic color tokens (`--color-*`)
+- `spacing.css` — The spacing scale (`--spacing-xs` to `--spacing-7xl`) and semantic spacing (`--spacing-inset-*`, `--spacing-stack-*`, `--spacing-inline-*`)
 - `border-radius.css` — Border radius primitives and semantic tokens
-- `typography.css` — Font families, sizes, and weights
+- `typography.css` — Font families, sizes, weights and line heights
+- `borders.css`, `breakpoints.css`, `control-heights.css`, `icon-sizes.css`, `motion.css`, `press.css` and `z-index.css` — the other categories
+
+To see every token with its value, browse the Foundations section of the [Design System](https://openlibrary.org/developers/design). For the rules on using tokens, see [`docs/frontend/design.md`](https://github.com/internetarchive/openlibrary/blob/master/docs/frontend/design.md) in the codebase.
 
 ## Using Tokens in Practice
 
@@ -98,10 +102,10 @@ Token files are in `static/css/tokens/`. Each file covers a category:
 
 ```css
 .book-card {
-  background: var(--color-surface-primary);
-  border: 1px solid var(--color-border-default);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--border-radius-card);
-  padding: var(--space-16);
+  padding: var(--spacing-inset-card);
 }
 ```
 
@@ -113,19 +117,18 @@ Lit components use Shadow DOM, but design tokens (CSS custom properties) inherit
 static styles = css`
   :host {
     display: block;
-    padding: var(--space-16);
+    padding: var(--spacing-inset-md);
   }
   button {
     background: var(--color-primary);
     border-radius: var(--border-radius-button);
-    font-family: var(--font-body);
+    font-family: var(--font-family-button);
   }
 `;
 ```
 
 ## Current Status
 
-> [!NOTE]
-> The two-tier token system is being implemented incrementally. The token files in `static/css/tokens/` are partially migrated — some are fully two-tier (like border-radius), others are still a mix. See [tracking issue #11555](https://github.com/internetarchive/openlibrary/issues/11555) for progress.
+Stylelint enforces tokens: hex colors and named colors (like `red`) fail the [pre-commit](/developers/tools/pre-commit.md) check, and it warns on new hard-coded font sizes and weights.
 
-When working in an area that still uses hardcoded values, consider migrating them to tokens as part of your change. This incremental approach is how the system grows.
+Some older CSS still uses hard-coded values. When you work in an area like that, consider moving them to tokens as part of your change.

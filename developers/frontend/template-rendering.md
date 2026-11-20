@@ -19,7 +19,7 @@ When a patron navigates the Open Library website and requests pages (like the sc
 
 Here are a few examples of common templates:
 
-- Homepage: [`home/index.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), which gets rendered in [home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52)
+- Homepage: [`home/index.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/home/index.html), which gets rendered in [home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py)
 - Books Page(s): [`type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html) for both editions (e.g. <https://openlibrary.org/books/OL30162974M>) or works (<https://openlibrary.org/works/OL257943W>),
 - Subjects Page(s): [`subjects.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/subjects.html) (e.g. <https://openlibrary.org/subjects/climbing>)
 - Search: [`work_search.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/work_search.html) (e.g. <https://openlibrary.org/search>)
@@ -28,7 +28,7 @@ Here are a few examples of common templates:
 > [!NOTE]  
 > Some pages, like the /books page, are first-class "registered" [Infogami](https://openlibrary.org/dev/docs/infogami) [`types`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/type) and are powered through the Infogami wiki framework that runs Open Library. This is true for `books`, `authors`, `lists`, and a few other types. Because these are first-class registered types handled by infogami, You won't find [plugin](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins) controllers for them in Open Library. Their html templates can be found in the special [`templates/type`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/type) directory. When Open Library notices a url containing a key for one of these special types, infogami fetches the corresponding object from the database and passes it as `page` straight into the template. So for the books page, which is [`templates/type/edition/view.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html), the `page` value defined in its [`$def with (page, ...)`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/type/edition/view.html#L1) header is actually a [`book` edition or work object](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/models.py#L44) whose properties are defined in [models.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/upstream/models.py#L44).
 
-Most HTML pages within the templates folder do not include the `<html>`, `<head>`, and `<footer>` sections of the website—only the body content. Open Library automatically wraps nearly all `page` templates with the [`site`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/site.html) template.
+Most HTML pages within the templates folder do not include the `<html>`, `<head>`, and `<footer>` sections of the website—only the body content. Open Library automatically wraps nearly all `page` templates in the site layout, [`shell/base.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/shell/base.html.jinja).
 
 ### The Site Wrapper
 
@@ -36,17 +36,17 @@ While the body of each Open Library page may present differently, most pages sha
 
 <a id="site-subtemplate-examples"></a>
 
-1. A top black bar [`topNotice`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/alert.html) with an Internet Archive logo:<br><img width="500" alt="Screenshot 2024-09-04 at 6 26 30 AM" src="https://github.com/user-attachments/assets/395c2406-b297-4b9d-bb02-6aee85cc6fb2">
-2. A header [`header#header-bar`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/lib/nav_head.html) section with the Open Library logo, a search box, a hamburger menu, and an account dropper for logged in patrons:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 23 AM" src="https://github.com/user-attachments/assets/a3c9380e-83f8-49e4-8681-8f7379843fc4">
-3. A [`footer`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/lib/nav_foot.html) menu:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 53 AM" src="https://github.com/user-attachments/assets/c5748e17-ae40-4cc7-97ab-5c6230cc12ec">
+1. A top black bar ([`shell/alert.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/shell/alert.html.jinja)) with an Internet Archive logo:<br><img width="500" alt="Screenshot 2024-09-04 at 6 26 30 AM" src="https://github.com/user-attachments/assets/395c2406-b297-4b9d-bb02-6aee85cc6fb2">
+2. A header ([`shell/header.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/shell/header.html.jinja)) section with the Open Library logo, a search box, a hamburger menu, and an account dropper for logged in patrons:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 23 AM" src="https://github.com/user-attachments/assets/a3c9380e-83f8-49e4-8681-8f7379843fc4">
+3. A footer ([`shell/footer.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/shell/footer.html.jinja)) menu:<br><img width="500" alt="Screenshot 2024-09-04 at 6 27 53 AM" src="https://github.com/user-attachments/assets/c5748e17-ae40-4cc7-97ab-5c6230cc12ec">
 
-The top-level html page that is used to define and render the overall structure of every Open Library page is [`templates/site.html`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site.html). In its definition, this main `site` template calls out to other modular, specific "sub-templates" (such as the [3 described above](#site-subtemplate-examples)) defined within the `templates/site` and `templates/lib` directories, which combine to form the "site". You can [read more](https://webpy.org/cookbook/layout_template) about this "layout template" philosophy in the official web.py documentation, the micro web framework used by Open Library.
+The layout that defines the overall structure of every Open Library page is the Jinja template [`templates/shell/base.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/shell/base.html.jinja). It includes smaller templates from the [`templates/shell/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/templates/shell) directory, such as the [3 described above](#site-subtemplate-examples), and the Python in [`openlibrary/core/shell/`](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/core/shell) prepares the data they need. The same layout is used for pages served by web.py and by FastAPI.
 
-The variable section of the `site` that changes depending on the requested `page` is the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39). This `page` is an html template that gets passed in to the `site`. You may wish to review examples in the [Page Templates](#html-templates) section.
+For web.py pages, the layout is registered under the name `site` (`SiteLayoutTemplate` in [`core/shell/context.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/shell/context.py)), following web.py's ["layout template"](https://webpy.org/cookbook/layout_template) idea. The part of the layout that changes with each request is the `page`: the rendered page template, which `base.html.jinja` places inside `<main>`. You may wish to review examples in the [Page Templates](#html-templates) section.
 
 ### How a Page Gets Rendered
 
-To serve a rendered template to a visitor, use the [`render_template()`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py#L52) function. The first argument is the name of the page-specific HTML template to render and inject into the `site` body. The remaining parameters pass variables from Python into the corresponding HTML template file, as defined in the template's header.
+To serve a rendered template to a visitor, use the `render_template()` function (see its use in [home.py](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/home.py)). The first argument is the name of the page-specific HTML template to render and inject into the `site` body. The remaining parameters pass variables from Python into the corresponding HTML template file, as defined in the template's header.
 
 For instance, imagine we have a simple template called `templates/book.html` which requires a `book_title`, a `bookcover_url`, and an `author_name`. Such a template might look like:
 
@@ -85,7 +85,7 @@ render_template(
 > [!TIP]  
 > When we call `render_template`, it knows to look in the `templates/` directory and so we don't need to specify this. Also, we don't need to include the `.html` extension.
 
-When we call `render_template('book', ...)` we are fetching the `templates/book.html` template and passing in the values `book_title`, `bookcover_url`, and `author` from python into the template's `$def with (...)` section, where it can be substituted as needed into the `$variables` in the template. The `render_template` takes this prepared `book` template and then passes it into `site.html` where it will be forwarded to the [`body`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/site/body.html#L39) to be rendered.
+When we call `render_template('book', ...)` we are fetching the `templates/book.html` template and passing in the values `book_title`, `bookcover_url`, and `author` from python into the template's `$def with (...)` section, where it can be substituted as needed into the `$variables` in the template. The rendered `book` template is then passed to the site layout, which places it inside the page's `<main>` section.
 
 ## Managing Large Templates
 
@@ -101,4 +101,4 @@ Here's what the infogami edit UI looks like for a collection:
 Here's what the page looks like when it's rendered with a macro:
 <img width="624" alt="Screenshot 2024-09-04 at 8 31 28 AM" src="https://github.com/user-attachments/assets/1b72db4e-8258-40f4-aa8c-206ffc82d5bc">
 
-To learn where to add `render_template(...)` code and how to connect a URL to a response, see the [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme).
+New pages are added as FastAPI routes in `openlibrary/fastapi/`, not as web.py handlers. See the [FastAPI pages guide](https://github.com/internetarchive/openlibrary/blob/master/docs/core/fastapi-pages.md) in the codebase. The [Plugins Guide](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#readme) explains the older web.py handlers you will still find in `openlibrary/plugins/`.

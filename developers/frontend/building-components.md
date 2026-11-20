@@ -39,7 +39,7 @@ Ask yourself what you're building, and the layer usually picks itself:
 > Parts of this guide describe **where we're heading**, not just where the codebase is today.
 >
 > - The design-system Lit folder (`openlibrary/components/lit/`) is real, with components like `OlPagination` and `OlPopover` already in use. Bundled by Vite into `ol-components.js`.
-> - The orchestration-layer Lit pattern (Lit components with domain logic outside `components/lit/`) is **new** — no examples exist in the codebase yet. The build pipeline hasn't been exercised on this either: design-system Lit goes through Vite (`vite-lit.config.mjs`, input hardcoded to `components/lit/index.js`), while page JS goes through Vite (`plugins/openlibrary/js/main-entry.js`/`main.js` → `all.js` ESM plus code-split chunks). The two pipelines don't currently share a path for orchestration-Lit. The first contributor to need one should propose a location and build approach in an issue before implementing — likely either bundling through Vite alongside the rest of the page JS, or adding a second Vite entry.
+> - The orchestration-layer Lit pattern (Lit components with domain logic outside `components/lit/`) is **new**. The first example is the search modal, [`plugins/openlibrary/js/search-modal/SearchModal.js`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/plugins/openlibrary/js/search-modal/SearchModal.js). It is bundled with the rest of the page JS (the `js` job in `scripts/vite/build.mjs`, entry `main-entry.js` → `all.js`), while design-system Lit components are built by the `components` job from `components/lit/index.js`. Follow the search modal's approach, and raise an issue if your component needs something different.
 > - The service layer is **nascent** — `ListService.js` is the only example today, and it lives in the `lists/` feature folder rather than a dedicated services folder. Treat new fetch/mutation helpers as the start of a service-layer convention.
 
 ## Lit Web Components
@@ -402,7 +402,7 @@ pagination.addEventListener("ol-pagination-change", (e) => {
 Vue is encouraged to consume Lit primitives rather than re-implement them — a bespoke Vue chip or pagination control drifting visually from the design-system version is exactly the kind of fragmentation the design system is meant to prevent.
 
 > [!TIP]
-> For the full component specification — including performance guidelines and additional patterns — see `docs/ai/web-components.md` in the codebase.
+> For the full component specification — including performance guidelines and additional patterns — see [`docs/frontend/web-components.md`](https://github.com/internetarchive/openlibrary/blob/master/docs/frontend/web-components.md) in the codebase.
 
 ## Orchestration layer: wiring the page
 

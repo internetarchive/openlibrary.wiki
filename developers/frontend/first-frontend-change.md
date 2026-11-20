@@ -43,7 +43,10 @@ The most common question: "I want to change X — where do I look?"
 
 ### "I want to change text or layout on a page"
 
-Templates are in `openlibrary/templates/`. The site wrapper (header, footer, navigation) is in `templates/site/` and `templates/lib/`. Edit the `.html` file — changes auto-reload in your local instance. Templetor uses `$variable` for rendering values and `$:variable` for raw HTML. See the [Template Rendering Guide](/developers/frontend/template-rendering.md) for syntax details.
+Templates are in `openlibrary/templates/`. The site wrapper (header, footer, navigation) is in `templates/shell/`. Edit the template file — changes auto-reload in your local instance. Templates come in two kinds:
+
+- **Jinja** (`.html.jinja`), used for new templates and for the site wrapper. See the [Jinja Templates Guide](/developers/frontend/jinja.md).
+- **Templetor** (`.html`), the older engine. It uses `$variable` for rendering values and `$:variable` for raw HTML. See the [Template Rendering Guide](/developers/frontend/template-rendering.md).
 
 ### "I want to change a component's behavior"
 

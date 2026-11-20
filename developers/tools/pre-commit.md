@@ -14,6 +14,10 @@ pre-commit install
 
 The `--with pre-commit-uv` flag adds a plugin that patches pre-commit to use uv for installing Python-based hooks, which is much faster than the default behavior.
 
+The Python hooks run on Python 3.14. If a hook fails because it cannot find `python3.14`, install Python 3.14 (for example `brew install python@3.14` on macOS).
+
+Run `make git` in your clone before you run the hooks. The `mypy` and `generate-pot` hooks read the `infogami` submodule, and they fail with `Cannot read file 'infogami'` or `No module named 'infogami'` until it is checked out.
+
 To upgrade pre-commit later:
 
 ```sh

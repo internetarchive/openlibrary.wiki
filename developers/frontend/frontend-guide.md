@@ -29,7 +29,7 @@ Common commands for frontend development. All commands run inside Docker.
 
 ### CSS Build Process
 
-Stylesheets are compiled via Vite (`vite-css.config.mjs`) to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
+Stylesheets are compiled by Vite (the `css` job in [`scripts/vite/build.mjs`](https://github.com/internetarchive/openlibrary/blob/master/scripts/vite/build.mjs)) to generate individual CSS files in `static/build/css/` (e.g., `page-home.css`, `page-book.css`). Each page loads the appropriate page-specific CSS file.
 
 Check out the [CSS directory README](https://github.com/internetarchive/openlibrary/blob/master/static/css/README.md) for information on render-blocking vs JS-loaded CSS files.
 
@@ -101,7 +101,7 @@ This means your changes exceeded the CSS payload limit. This is especially impor
 
 ## Working with JavaScript
 
-JavaScript source lives in `openlibrary/plugins/openlibrary/js`. It is bundled by Vite (`vite-js.config.mjs` for the `all` ESM entry plus `vite-js-iife.config.mjs` for the `sw`/`partnerLib` classic scripts) to `static/build/js/`. The app entry is `main.js` (reached via the thin `main-entry.js` facade as `build/js/all.js`, a `<script type="module">` with code-split hashed chunks).
+JavaScript source lives in `openlibrary/plugins/openlibrary/js`. It is bundled by Vite (the `js` job in [`scripts/vite/build.mjs`](https://github.com/internetarchive/openlibrary/blob/master/scripts/vite/build.mjs), which builds the `all` ESM entry plus the `sw` and `partnerLib` classic scripts) to `static/build/js/`. That one script runs every Vite build: `npm run build` builds everything, `npm run watch` rebuilds on change, and `--only css`, `--only js` or `--only components` builds one part. The app entry is `main.js` (reached via the thin `main-entry.js` facade as `build/js/all.js`, a `<script type="module">` with code-split hashed chunks).
 
 ### Linking JavaScript to Templates
 

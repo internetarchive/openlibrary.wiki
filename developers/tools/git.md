@@ -25,7 +25,7 @@ Log in to GitHub. Go to [https://github.com/internetarchive/openlibrary](https:/
 
 This creates a local copy of your own fork of the Open Library repository, in a directory called _openlibrary_. Your fork on the GitHub servers is a remote called _origin_. By default, you are looking at the _master_ branch.
 
-Make sure you `git clone` openlibrary using `ssh` instead of `https` as git submodules (e.g. `infogami` and `acs`) may not fetch correctly otherwise.
+Make sure you `git clone` openlibrary using `ssh` instead of `https` as the `infogami` git submodule may not fetch correctly otherwise.
 
 ```sh
 git clone git@github.com:USERNAME/openlibrary.git
