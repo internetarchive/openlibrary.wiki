@@ -2,27 +2,33 @@
 
 ## Adding new Tables
 
-Interested in adding a new table to our schema? Check out this reference PR: <https://github.com/internetarchive/openlibrary/pull/7928/files>
+Interested in adding a new table to our schema? Add its DDL to [`openlibrary/core/schema.sql`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql) and write its model with the async pool described below. [`yearly_reading_goals.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/yearly_reading_goals.py) is the reference example. For an older end-to-end example of adding a table, see [PR #7928](https://github.com/internetarchive/openlibrary/pull/7928/files) (from 2023, so its database code uses the legacy sync handle).
 
 ## Querying for Data
 
-The [`bookshelves`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/bookshelves.py#L78-L90) core model demonstrates how to use a database connection on the backend to query for data.
+Most data (works, editions, authors, lists) is not queried with SQL; see the next section. A handful of features keep their own SQL tables (listed under [Open Library Feature Tables](#open-library-feature-tables)). New code queries these tables through the async psycopg3 pool in [`openlibrary/core/async_db.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/async_db.py):
 
 ```py
-from openlibrary.core import db
-oldb = db.get_db() # i.e. web.database(**web.config.db_parameters)
-query = "SELECT count(*) from bookshelves_books"
-oldb.query(query)
+from openlibrary.core.async_db import fetch_val
+
+count = await fetch_val("SELECT count(*) FROM bookshelves_books")
 ```
+
+Placeholders use psycopg3's `%(name)s` style. The older sync handle (`from openlibrary.core import db; db.get_db()`) is legacy: Ruff rule `TID251` blocks new imports of it, so do not add new queries that use it. Legacy web.py code calls async model methods through `async_bridge.run` (methods with a `_sync` suffix). For the full rules and a worked migration (`openlibrary/core/yearly_reading_goals.py`), read the [database guide](https://github.com/internetarchive/openlibrary/blob/master/docs/core/database.md) in the codebase.
 
 ### Fetching Things Individually or in Bulk
 
-From within routers/controllers, it's much more common to use the `web.ctx.site` object to fetch individual or multiple records.
+From within routes and handlers, it's much more common to use the site object to fetch individual or multiple records. In FastAPI code it comes from the `site` ContextVar in `openlibrary/utils/request_context.py`; legacy web.py code uses `web.ctx.site`:
 
 ```py
-doc = web.ctx.site.get("/works/OL5285479W")
+from openlibrary.utils.request_context import site
+
+doc = site.get().get("/works/OL5285479W")
 keys = ["/works/OL5285479W", "/works/OL257943W", "/works/OL27448W"]
-docs = web.ctx.site.get_many(keys)
+docs = site.get().get_many(keys)
+
+# Legacy web.py code
+doc = web.ctx.site.get("/works/OL5285479W")
 ```
 
 ## Understanding Infogami, Infobase, and Web.py
@@ -69,7 +75,7 @@ Read further about Infogami and type on: <https://openlibrary.org/dev/docs/infog
 
 ## Open Library Feature Tables
 
-Open Library has a number of additional tables that are used to support a variety of features. The DDL for these tables can be found in [schema.sql](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql).
+Open Library has a number of additional tables that are used to support a variety of features. The DDL for these tables can be found in [schema.sql](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql), which is the complete list. This section describes some of them; others include `follows`, `likes`, `wikidata`, `bestbooks` and `acquisitions`.
 
 ![Screenshot from 2023-12-14 11-19-48](https://github.com/internetarchive/openlibrary/assets/28732543/9542a554-8d6c-4d78-ad7d-c41845ec9af8)
 

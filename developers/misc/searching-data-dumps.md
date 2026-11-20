@@ -6,15 +6,15 @@ For those familiar with command line tools, the general approach is to use `zgre
 
 Start by downloading the latest authors dump, which is the smallest file available from <https://openlibrary.org/developers/dumps>. The same principles apply to other dumps, but this guide uses the authors dump as an example.
 
-The author dump is approximately 0.4 GB compressed and would expand to 3 GB if decompressed. There is no need to decompress it; keep it as a `.txt.gz` file. The file is typically named `ol_dump_authors_latest.txt.gz`, but for the following examples it is renamed to `a.txt.gz` for brevity.
+The author dump is about 800 MB compressed (as of late 2026), and several times that if decompressed. There is no need to decompress it; keep it as a `.txt.gz` file. The file is typically named `ol_dump_authors_latest.txt.gz`, but for the following examples it is renamed to `a.txt.gz` for brevity.
 
 You do not need to decompress the file because each entry is on its own line, and you can extract lines of interest without decompressing first. The standard tool for this is `zgrep`, but these examples use `ripgrep` (usually invoked as `rg`). This approach is simpler and faster, especially for Windows and macOS users. You will need to install `ripgrep` and `jq`; Windows users may need to install additional dependencies.
 
 The basic search command is `rg -z 'Maurice Sendak' a.txt.gz`, which tells `rg` to search the compressed file for the quoted phrase. Every matching line in `a.txt.gz` is output to the terminal.
 
-The file currently contains approximately 8,487,789 lines and continues to grow. A search for a relatively uncommon name (such as Kardashian, Cumberbatch, or Humperdinck) will return many matches. Consider using full names and the `-m5` option to limit results to the first 5 matches.
+The file has one line per author record, millions of lines in all, and continues to grow. A search for a relatively uncommon name (such as Kardashian, Cumberbatch, or Humperdinck) will return many matches. Consider using full names and the `-m5` option to limit results to the first 5 matches.
 
-If you search for items that appear on every line (such as key, type, author, or revision), the entire 3 GB file will be output. Use `-c` to get a count of matching lines instead.
+If you search for items that appear on every line (such as key, type, author, or revision), the entire file will be output. Use `-c` to get a count of matching lines instead.
 
 ```sh
 rg -z -c type a.txt.gz

@@ -45,12 +45,11 @@ Avoid using bot accounts directly for one-off changes from the command line. Ins
 The following **legacy examples** used `api.py` (now deprecated) instead of openlibrary-client. They illustrate what Open Library bots do, how they are written, and how they are used. Refer to the [openlibrary-client documentation](https://github.com/internetarchive/openlibrary-client) for modern examples:
 
 - [Daniel's IdentifierBot](http://github.com/dmontalvo/IdentifierBot/blob/master/fastadder.py)
-- [Ben's Goodreads bot](https://github.com/internetarchive/openlibrary/blob/master/scripts/2010/04/import_goodreads_ids.py)
 - [AMillarBot](http://openlibrary.org/people/AMillarBot)
 - [oclcBot, by Bruce Washburn](http://openlibrary.org/people/oclcBot)
 
 ### Bot Opportunities
 
-Migrated to <https://github.com/internetarchive/openlibrary/issues/2863>
+See [Bot Opportunities](https://github.com/internetarchive/openlibrary-client/issues/165) in the openlibrary-client repository.
 
 Also see [Ideas for new bots](https://github.com/internetarchive/openlibrary-bots/labels/Ideas%20for%20new%20bots).

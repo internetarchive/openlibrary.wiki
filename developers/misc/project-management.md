@@ -6,11 +6,11 @@ We drive most of our work on the Open Library project off [GitHub Issues](https:
 
 ### Milestones
 
-Much of our work is done by volunteers. So we plan very lightly, by year and by quarter, given the resources we have available. As new volunteers join, plans may change to accommodate their skills and interests.
+Much of our work is done by volunteers. So we plan lightly, given the resources we have available. As new volunteers join, plans may change to accommodate their skills and interests.
 
-Things we'd like to get done during a given year get the milestone for that year, e.g. "2019". For things we expect to be done in by the end of a given quarter, we apply the quarterly milestone, e.g. "2019 Q1" for things to get done on or before March 31, 2019.
+We plan in sprints. Things we expect to finish in a given month get that month's milestone, for example "Sprint 2026-11". Larger goals for a half-year get a milestone like "Sprint 2026-H2". See the [current milestones](https://github.com/internetarchive/openlibrary/milestones).
 
-Milestones are closed when their deadline arrives. Issues associated with that milestone that are not done get rescheduled (the milestone is changed) or [backlogged](#state) (labeled `State: Backlogged`).
+Milestones are closed when their deadline arrives. Issues associated with that milestone that are not done get rescheduled (the milestone is changed) or moved to "The Icebox" milestone, which holds issues that are worth keeping open but that nobody plans to work on soon.
 
 ### Assignee
 
@@ -74,21 +74,23 @@ Issues which have `Needs: Lead` and or `Needs: Triage` labels do not yet have a 
 
 Priority describes how urgent the bug is. Very urgent bugs generally have an active conversation on the slack channel, so that they can be fixed right away.
 
-| Color                                                    | Label                     | Description                                                                          |
-| -------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------ |
-| ![d12f29](https://singlecolorimage.com/get/d12f29/30x30) | **Priority 0: Immediate** | Issues that prevent users from using the site, or that corrupt site data. [managed]  |
-| ![ff8899](https://singlecolorimage.com/get/ff8899/30x30) | **Priority 1: Urgent**    | Do this week, receiving emails, time sensitive. [managed]                            |
-| ![ff8899](https://singlecolorimage.com/get/ff8899/30x30) | **Priority 2: High**      | Important, as time permits. [managed]                                                |
-| ![ff8899](https://singlecolorimage.com/get/ff8899/30x30) | **Priority 3: Normal**    | Issues that we can consider at our leisure. [managed]                                |
-| ![ff8899](https://singlecolorimage.com/get/ff8899/30x30) | **Priority 4: Low**       | An issue, but should be worked on when no other pressing work can be done. [managed] |
+| Color                                                    | Label           | Description                                                                            |
+| -------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------- |
+| ![d12f29](https://singlecolorimage.com/get/d12f29/30x30) | **Priority: 0** | Fix now: Issue prevents users from using the site or active data corruption. [managed] |
+| ![dd5555](https://singlecolorimage.com/get/dd5555/30x30) | **Priority: 1** | Do this week, receiving emails, time sensitive. [managed]                              |
+| ![ff8899](https://singlecolorimage.com/get/ff8899/30x30) | **Priority: 2** | Important, as time permits. [managed]                                                  |
+| ![ffccdd](https://singlecolorimage.com/get/ffccdd/30x30) | **Priority: 3** | Issues that we can consider at our leisure. [managed]                                  |
+| ![ffdddd](https://singlecolorimage.com/get/ffdddd/30x30) | **Priority: 4** | An issue, but should be worked on when no other pressing work can be done. [managed]   |
+
+Issues without a priority yet get the `Needs: Priority` label.
 
 When a priority label is applied to an issue by the submitter, or on any issue without an owner, it represents a suggestion, not a decision. Priorities are not immutable - even while an issue is being worked on, the owner may decide to move the priority up or down.
 
 Although priorities indicate urgency rather than timing, a helpful frame for assigning priority is to ask questions such as these - think of them as "rules of thumb":
 
-- Is the issue preventing numerous users from successfully using the website? Is the issue related to leaking sensitive information? Is the issue related to usage or running processes actively corrupting our data? Does it really need to be fixed in the next 48 hours? Mark it `Priority 0: Urgent`. If it requires conversation or multiple developers to fix, they should all be talking in a slack channel right now.
+- Is the issue preventing numerous users from successfully using the website? Is the issue related to leaking sensitive information? Is the issue related to usage or running processes actively corrupting our data? Does it really need to be fixed in the next 48 hours? Mark it `Priority: 0`. If it requires conversation or multiple developers to fix, they should all be talking in a slack channel right now.
 
-- Should a developer interrupt and set aside their current activity to get this issue resolved? Does it need to be fixed in the next 14 days? Assign an owner who will label it `Priority 1: High`. If you can't find a volunteer to own it, it can't be `Priority 1`.
+- Should a developer interrupt and set aside their current activity to get this issue resolved? Does it need to be fixed in the next 14 days? Assign an owner who will label it `Priority: 1`. If you can't find a volunteer to own it, it can't be `Priority: 1`.
 
 - The other priority labels are available to memorialize your assessment. They mostly indicate, "I've looked at this, and it is not urgent."
 
@@ -131,25 +133,21 @@ The other kinds of issue still use labels:
 
 Epics and subtasks are used when we want to separate out the ownership, comment stream, and timing of different parts of a large project. The Epic is closed when all its subtasks have been closed. For most issues, putting a checklist in the comment stream suffices (when everything is checked off, the issue can be closed). The "Needs: Breakdown" label can be used for any issue (epic or not) that needs a decision identifying the list of steps that will be taken in order to close the issue.
 
-Note that `Bug`, `Feature`, `Question`, `Refactor`, `Subtask` are mutually exclusive. Every issue (post-triage) should have one of these. If an issue is labeled `Epic`, it probably also should have a `Feature` or `Refactor` label.
+Every issue (post-triage) should be one kind of thing: a Bug or Feature (set as the issue type), or a Question, Refactor/Clean-up or Subtask of Epic (set as a label). An Epic is usually also a Feature (issue type) or a Refactor/Clean-up.
 
 #### State
 
-Use these labels to distinguish between issues that we're actively working on, those that we plan to work on, and those that seem to be good ideas that we'll consider when we have the additional time and resources required.
+There is one state label:
 
-| Color                                                    | Label                 | Description                                                                                     |
-| -------------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Backlogged** | No one working on it, not in any milestone, but want to leave open to consider later. [managed] |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Blocked**    | Progress has stopped, we are waiting for something. [managed]                                   |
-| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Scheduled**  | A decision has been made that this issue should be addressed. [managed]                         |
+| Color                                                    | Label              | Description                                                                                 |
+| -------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| ![e07cf9](https://singlecolorimage.com/get/e07cf9/30x30) | **State: Blocked** | Work has stopped, waiting for something (Info, Dependent fix, etc. See comments). [managed] |
 
-If no state label is present, the issue needs assessment. There is no label for work in progress: an issue is being worked on when it has an assignee and a linked pull request.
+There is no label for work in progress: an issue is being worked on when it has an assignee and a linked pull request. Issues planned for a sprint get that sprint's [milestone](#milestones), and issues we want to keep but not work on soon go in "The Icebox" milestone.
 
-If someone was working on an issue but had to set it aside, the state label might be changed to "Backlogged," or the current owner might find someone to hand it off to, or it might even be closed (if we decide it didn't need to be addressed after all).
+If someone was working on an issue but had to set it aside, they might find someone to hand it off to, move it to "The Icebox", or even close it (if we decide it didn't need to be addressed after all).
 
-If an issue is "State: Scheduled", it must have a milestone that indicates by when it is scheduled to be completed. We plan by quarters, so "2019 Q1" means it is an issue we expect to resolve on or before March 31, 2019.
-
-If an issue is `Priority 0` or `Priority 1` and has no assignee, something is wrong, and alarms should sound.
+If an issue is `Priority: 0` or `Priority: 1` and has no assignee, something is wrong, and alarms should sound.
 
 #### Needs
 
@@ -176,15 +174,7 @@ Remember to remove this label once the need is met and the issue is unstuck.
 
 #### Close
 
-Issues typically lead to pull requests to modify the repo in order to resolve the bug.  
-It is considered good form, immediately prior to closing a bug, to add a label indicating if it was closed for any of the following reasons.
-
-| Color                                                    | Label                       | Description                                                                           |
-| -------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
-| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Duplicate**        | This issue or pull request already exists (see comments for pointer to it). [managed] |
-| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Not Reproducible** | Closed because we cannot reproduce the issue. [managed]                               |
-| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Not an Issue**     | Questions and discussions resolved or moved to Slack. [managed]                       |
-| ![cfd3d7](https://singlecolorimage.com/get/cfd3d7/30x30) | **Close: Will Not Fix**     | Closed because we have decided not to address this (e.g. out of scope). [managed]     |
+Issues typically lead to pull requests to modify the repo in order to resolve the bug. When you close an issue without fixing it, choose GitHub's close reason that fits (for example **Close as not planned** or **Close as duplicate**) and say why in a comment. There are no `Close:` labels.
 
 Some observations:
 
@@ -192,33 +182,30 @@ Some observations:
 
 - One of the best ways to attract attention to an issue that you feel is unfairly ignored is to close it prematurely.
 
-- If there is (or should be) another `State: Scheduled` issue to fix a big problem, and fixing the big problem would also resolve this issue, we have a choice: we could address this issue (e.g. with a stop-gap solution, right now, while we wait for the big fix), or close this issue (i.e. decide to leave it broken). In the comments, reference the big picture issue (e.g. "This issue will be properly resolved when we address issue #XXXX."), and explain your intentions. For example, you might comment "We'll leave this broken until then," and label `Close: Will Not Fix`, or comment "In the meantime, we'll deploy the following stop-gap" and label this issue, say, `Priority 1: High`.
+- If there is (or should be) another issue to fix a big problem, and fixing the big problem would also resolve this issue, we have a choice: we could address this issue (e.g. with a stop-gap solution, right now, while we wait for the big fix), or close this issue (i.e. decide to leave it broken). In the comments, reference the big picture issue (e.g. "This issue will be properly resolved when we address issue #XXXX."), and explain your intentions. For example, you might comment "We'll leave this broken until then," and close it as not planned, or comment "In the meantime, we'll deploy the following stop-gap" and label this issue, say, `Priority: 1`.
 
 #### Theme
 
 There are some issues that affect multiple modules, or are related to a user story or workflow that touches multiple systems, and we use "theme" labels to identify them. This list is expected to grow.
 
-| Color                                                    | Label                           | Description                                                                                |
-| -------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Accessibility**        | Work related to disability accessibility. [managed]                                        |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Book Sponsorship**     | Issues related to the workflow for book sponsorship. [managed]                             |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Backup/Restore**       | Issues related to disaster recovery, backup/restore, data dumps. [managed]                 |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Design**               | Issues related to UI design, branding, etc. [managed]                                      |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Development**          | Issues related to the developer experience and the dev environment. [managed]              |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Identifiers**          | Issues related to ISBN's or other identifiers in metadata. [managed]                       |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Internationalization** | Making OpenLibrary work for both foreign-language users and books. [managed]               |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Performance**          | Issues related to UI or Server performance. [managed]                                      |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Reading Log**          | Related to workflows for creating, modifying, displaying a user's reading log. [managed]   |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Search**               | Issues related to search UI and backend. [managed]                                         |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Upgrade to Python 3**  | Issues relating to the systemwide upgrade from Python 2 to Python 3 (completed). [managed] |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Testing**              | Work related to tests that need to be written or fixed. [managed]                          |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Translation**          | Work related to language accessibility. [managed]                                          |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Public-APIs**          | Issues related to APIs accessible to external parties. [managed]                           |
-| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Editing**              | Issues related to APIs accessible to external parties. [managed]                           |
+| Color                                                    | Label                                  | Description                                                                              |
+| -------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Accessibility**               | Work related to disability accessibility. [managed]                                      |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Book Sponsorship**            | Issues related to the workflow for book sponsorship. [managed]                           |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Design**                      | Issues related to UI design, branding, etc. [managed]                                    |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Development**                 | Issues related to the developer experience and the dev environment. [managed]            |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Identifiers**                 | Issues related to ISBN's or other identifiers in metadata. [managed]                     |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Internationalization (i18n)** | Making OpenLibrary work for both foreign-language users and books. [managed]             |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Performance**                 | Issues related to UI or Server performance. [managed]                                    |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Reading Log**                 | Related to workflows for creating, modifying, displaying a user's reading log. [managed] |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Search**                      | Issues related to search UI and backend. [managed]                                       |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Testing**                     | Work related to tests that need to be written or fixed. [managed]                        |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Public APIs**                 | Issues related to APIs accessible to external parties. [managed]                         |
+| ![2eb8db](https://singlecolorimage.com/get/2eb8db/30x30) | **Theme: Editing**                     | Issues related to editing books, authors and other records. [managed]                    |
 
 The unifying characteristic of Themes is that they involve issues that touch many parts of the repo (UI, Server, Configuration, Documentation, Data).
 
-It is expected that an issue will have at most one `Theme:` label.
+It is expected that an issue will have at most one `Theme:` label. The table shows common themes; see [all Theme labels](https://github.com/internetarchive/openlibrary/labels?q=Theme%3A) for the full list.
 
 #### Affects
 
@@ -239,17 +226,17 @@ It is preferred that an issue only have one `Affects:` label, but we're not reli
 
 #### Module
 
-These labels identify the specific module or service that the issue relates to. Often this corresponds to a particular directory or file or interface or class present in the repo hierarchy. This list is expected to grow.
+These labels identify the specific module or service that the issue relates to. Often this corresponds to a particular directory or file or interface or class present in the repo hierarchy. This list is expected to grow. The table shows common modules; see [all Module labels](https://github.com/internetarchive/openlibrary/labels?q=Module%3A) for the full list.
 
 | Color                                                    | Label                  | Description                                                                     |
 | -------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
-| ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Accounts**   | Issues related to authentication, account maintenance, etc. [managed]           |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Docker**     | Issues related to the configuration or use of Docker. [managed]                 |
-| ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Git**        | Issues related to the git repo, branches, commit messages, etc. [managed]       |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Infogami**   | Issues related to the configuration or use of the Infogami subsystem. [managed] |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: JavaScript** | Issues related to the JavaScript functionality. [managed]                       |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Memcache**   | Issues related to the configuration or use of the Memcache subsystem. [managed] |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Solr**       | Issues related to the configuration or use of the Solr subsystem. [managed]     |
+| ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: FastAPI**    | Issues related to the FastAPI application and its routes.                       |
+| ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: Import**     | Issues related to importing book records.                                       |
 | ![c2e0c6](https://singlecolorimage.com/get/c2e0c6/30x30) | **Module: CSS**        | Issues related to CSS stylesheets. [managed]                                    |
 
 A common search might be something like `label:"Affects: Server" label:"Module: Solr" is:open linked:pr` to see who is actively working on calls to solr in the server. If you wanted to pick up issues in that area, you could see who else is doing so.
@@ -307,10 +294,10 @@ We use `assignee` to denote PR ownership. If you are the assignee, then you shou
 The assignee of a PR is responsible for:
 
 - **being the primary contact** for the PR author. Be polite; you're the face of the community to this contributor.
-- **managing the PR's labels**. Add `Needs: Author Input` or `Needs: Review` as necessary.
+- **managing the PR's labels**. Add `Needs: Submitter Input` or `Needs: Review` as necessary.
 - **ensuring the PR doesn't get stuck**. Avoid leaving the author wondering about the state of the PR. If you don't have time right now, saying "I'm a little swamped now but will try to get to this in \_" is better than radio silence for a week.
 - **getting the PR code reviewed** either by yourself (often so) or by someone else.
-- **getting merge approval**. If a PR requires a special deploy, label as `Needs: Deploy Approval` and get that approval before merging.
+- **getting merge approval**. If a PR requires a special deploy, label as `Needs: Special Deploy` and get that approval before merging.
 - **testing the PR** before merging. Comment about how you tested in the PR. If _any_ changes are made to the PR code, you will have to test it again before merging.
 - **merging (or closing)** the PR.
 

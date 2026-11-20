@@ -73,13 +73,15 @@ keys = ["/works/OL5285479W", "/works/OL257943W"]
 docs = web.ctx.site.get_many(keys)
 ```
 
-For direct SQL against the feature tables (not the Infogami tables), use:
+For direct SQL against the feature tables (not the Infogami tables), new code uses the async pool:
 
 ```python
-from openlibrary.core import db
-oldb = db.get_db()
-oldb.query("SELECT count(*) FROM bookshelves_books")
+from openlibrary.core.async_db import fetch_val
+
+count = await fetch_val("SELECT count(*) FROM bookshelves_books")
 ```
+
+The older `db.get_db()` handle is legacy, and new uses of it are blocked by Ruff. See the [database guide](https://github.com/internetarchive/openlibrary/blob/master/docs/core/database.md) in the codebase.
 
 ## Where Things Live
 

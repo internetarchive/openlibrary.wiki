@@ -4,7 +4,7 @@
 
 Any time you want to import and test Open Library code that needs access to `web.ctx`, you'll need to run a magic incantation.
 
-First, exec into the docker container and launch python:
+First, exec into a running container and launch python (`web` is the legacy web.py server; `fast_web` is the FastAPI server, and either works for this):
 
 ```sh
 docker compose exec -it web python
@@ -26,9 +26,11 @@ For the local dev environment:
 ```py
 import web
 from openlibrary.setup import setup_for_script
-setup_for_script('config/etc/openlibrary.yml')
+setup_for_script('conf/openlibrary.yml')
 from infogami import config
 ```
+
+The recipes below use `web.ctx.site`, as legacy web.py code does. In FastAPI code, use `site.get()` from `openlibrary.utils.request_context` instead.
 
 ## Fetching a Patron's S3 Keys
 
@@ -75,7 +77,7 @@ See: <https://openlibrary.org/dev/docs/api/search>
 
 ## Adding new db table schema to Open Library
 
-See: <https://github.com/internetarchive/openlibrary/pull/7928>
+Add the table's DDL to [`openlibrary/core/schema.sql`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/schema.sql) and write its model with the async database pool. See [Understanding the Data Model](/developers/backend/understanding-the-data-model.md#adding-new-tables).
 
 ## Setting or Unsetting a Cookie on Login or Registration
 
@@ -98,8 +100,9 @@ from openlibrary.config import load_config
 load_config('/olsystem/etc/openlibrary.yml')
 infogami._setup()
 from infogami import config
-from openlibrary.core.vendors import AmazonAPI
-web.amazon_api = AmazonAPI(*[config.amazon_api.get('key'), config.amazon_api.get('secret'),config.amazon_api.get('id')], throttling=0.9)
+from openlibrary.core.vendors import AmazonCreatorsAPI
+creators = config.get('amazon_creators_api') or {}
+web.amazon_api = AmazonCreatorsAPI(creators.get('key'), creators.get('secret'), creators.get('id'), throttling=0.9)
 book = web.amazon_api.get_products(["1666568287"], serialize=True)
 ```
 

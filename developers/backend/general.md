@@ -3,7 +3,8 @@
 ## Code Organization
 
 - `openlibrary/core` — core Open Library functionality, imported and used by `www`
-- `openlibrary/plugins` — additional models, controllers, and view helpers
+- `openlibrary/fastapi` — FastAPI routers; new endpoints and pages go here
+- `openlibrary/plugins` — legacy web.py controllers, plus models and view helpers
 - `openlibrary/views` — views for rendering web pages
 - `openlibrary/templates` — all the templates used in the website
 - `openlibrary/macros` — reusable template fragments, callable from wikitext
@@ -11,6 +12,8 @@
 ## Architecture
 
 Open Library is built on the [Infogami](https://openlibrary.org/dev/docs/infogami) wiki system, which is itself built on the [web.py](https://webpy.org/) Python web framework and the Infobase database framework.
+
+Open Library is moving from web.py to [FastAPI](/projects/fastapi-migration.md). In local development, FastAPI (the `fast_web` service) answers on port 8080 and passes any request it has no route for to web.py. New endpoints go in FastAPI. See [Local Development Architecture](/developers/backend/local-architecture.md).
 
 - [Infogami Developer Tutorial](https://openlibrary.org/dev/docs/infogami)
 - [Infogami source code](https://github.com/internetarchive/infogami)
@@ -21,12 +24,9 @@ Infobase queries are cached in memcached. In the dev instance, a single-node mem
 
 ```python
 $ docker compose run --rm home python
-Python 3.10.5 (main, Jun 23 2022, 17:14:57)
-[Clang 13.1.6 (clang-1316.0.21.2.5)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
 >>> import yaml
 >>> from openlibrary.utils import olmemcache
->>> with open('/openlibrary/conf/openlibrary-docker.yml') as in_file:
+>>> with open('/openlibrary/conf/openlibrary.yml') as in_file:
 ...     y = yaml.safe_load(in_file)
 ...
 >>> mc = olmemcache.Client(y['memcache_servers'])
@@ -50,7 +50,7 @@ You can also find memcached items using the Internet Archive ID (import `memcach
 ```python
 >>> import yaml
 >>> import memcache
->>> with open('openlibrary.yml') as in_file:
+>>> with open('/openlibrary/conf/openlibrary.yml') as in_file:
 ...     y = yaml.safe_load(in_file)
 ...
 >>> mc = memcache.Client(y['memcache_servers'])
@@ -66,7 +66,8 @@ To view logs from Docker containers:
 docker compose logs -f
 
 # Follow logs for a specific service
-docker compose logs -f web
+docker compose logs -f fast_web   # FastAPI
+docker compose logs -f web        # legacy web.py
 ```
 
 ## Database
@@ -75,11 +76,10 @@ You should not work directly with the database. All data is managed by Open Libr
 
 - The first thing you have to know is that Open Library is based on a [triplestore](https://en.wikipedia.org/wiki/Triplestore) database running on _Postgres_.
 
-- To connect to the db run:
+- To connect to the local database, run:
 
 ```sh
-su postgres
-psql openlibrary
+docker compose exec db psql -U openlibrary
 ```
 
 Open Library's entities are stored as things in the `thing` table:

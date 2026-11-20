@@ -41,7 +41,7 @@ Learn how the Open Library application is structured:
 
 - [Understand Infogami](/developers/backend/infogami.md)
 - [Trace the **step-by-step** Lifecycle of a Network Request](/developers/misc/request-lifecycle.md)
-- [Add a new Endpoint (Plugin Tutorial)](https://github.com/internetarchive/openlibrary/tree/master/openlibrary/plugins#tutorial-implementing-a-new-route)
+- [Add a new Endpoint (FastAPI migration guide)](/projects/fastapi-migration.md)
 - [Technical Tour & System Overview (1h video)](https://archive.org/details/openlibrary-tour-2020/technical_overview.mp4)
 
 ## Contributing to the Front-end
