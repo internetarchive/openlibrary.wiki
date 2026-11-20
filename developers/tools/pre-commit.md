@@ -67,7 +67,7 @@ If your commit involves adding, removing or altering text that will be visible t
 ### What this means
 
 - Your code will "fail" a test called `Generate POT`, give you the error message `Files were modified by this hook`, and add `messages.pot` changes to your git unstaged changes.
-- All you need to do to "pass" the test is add the `messages.pot` file to staging and redo your commit; the `Generate POT` test should now pass, and your changes will be immediately available to translators once your branch is merged.
+- All you need to do to "pass" the test is add the `messages.pot` file to staging and redo your commit; the `Generate POT` test should now pass, and once your branch is merged, the new strings are translated automatically and appear on [Weblate](https://openlibrary.org/translate) for translators to review.
 
 If you're not running `pre-commit` locally:
 

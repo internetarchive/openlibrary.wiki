@@ -4,7 +4,7 @@ order: 7
 
 # Jinja Templates
 
-This page gives the basic facts about Jinja in Open Library. It tells you what Jinja is, why we are moving to it, how to convert a Templetor template, and how to test the result. For deep details about translated text, see the [i18n guide](https://github.com/internetarchive/openlibrary/blob/master/docs/ai/i18n.md).
+This page gives the basic facts about Jinja in Open Library. It tells you what Jinja is, why we are moving to it, how to convert a Templetor template, and how to test the result. For deep details about translated text, see the [i18n guide](https://github.com/internetarchive/openlibrary/blob/master/docs/i18n/i18n.md).
 
 ## What is Jinja?
 
