@@ -1,73 +1,44 @@
 # Sitemap Generation
 
-See original documentation at:
+The sitemaps at <https://openlibrary.org/static/sitemaps/siteindex.xml.gz> are rebuilt once a month from the latest data dump, then copied to the web server.
+
+## How it works
+
+1. **Generate (ol-home0).** The monthly data dump cron (`olsystem/etc/cron.d/openlibrary.ol_home0`, in the `openlibrary-cron-jobs-1` container) runs `scripts/oldump.sh <date> --archive --overwrite` at midnight on the 1st. After the dumps are built and archived, its "Generate Sitemaps" step runs, from `$TMPDIR/sitemaps` (`/1/var/tmp/sitemaps`):
+
+   ```bash
+   python scripts/sitemaps/sitemap.py $TMPDIR/dumps/<dump>/<dump>.txt.gz > sitemaps.log
+   ```
+
+   `scripts/sitemaps/sitemap.py` writes `sitemaps/sitemap_<authors|works>_NNNN.xml.gz` (10,000 records each) and `sitemaps/siteindex.xml.gz`. See [Generating Data Dumps](/advanced/generating-data-dumps.md) for the dump itself.
+
+2. **Copy (ol-www1).** At 8:00am on the 2nd, the `pull-sitemaps-from-ol-home0` cron (`olsystem/etc/cron.d/pull-sitemaps-from-ol-home0`, mounted into the `web_nginx` container) moves `/sitemaps/sitemaps` to `/sitemaps/previous_sitemaps` and rsyncs a fresh copy from `rsync://ol-home0/var_1/tmp/sitemaps/sitemaps`, logging to `/sitemaps/rsync.log`. `/sitemaps` is `/1/var/lib/openlibrary/sitemaps` on the host.
+
+3. **Serve.** `docker/web_nginx.conf` serves `/static/sitemaps/...` from `/sitemaps`.
+
+## Regenerating sitemaps by hand
+
+On `ol-home0`, inside the `openlibrary-cron-jobs-1` container (see [Generating Data Dumps](/advanced/generating-data-dumps.md) for getting a shell there), using the latest `ol_dump_YYYY-MM-DD.txt.gz`:
+
+```bash
+mkdir -p /1/var/tmp/sitemaps && cd /1/var/tmp/sitemaps
+python /openlibrary/scripts/sitemaps/sitemap.py /1/var/tmp/dumps/ol_dump_YYYY-MM-DD/ol_dump_YYYY-MM-DD.txt.gz > sitemaps.log
+```
+
+Then rerun the rsync from the `pull-sitemaps-from-ol-home0` cron on ol-www1, or wait for the next scheduled pull.
+
+## Verify the sitemaps are current
+
+```bash
+curl -sI https://openlibrary.org/static/sitemaps/siteindex.xml.gz | grep -i last-modified
+```
+
+`Last-Modified` should be in the current month (the 1st or 2nd).
+
+## History
+
+The original 2015 write-ups are archived at:
 <https://web.archive.org/web/20210824123504/http://gio.blog.archive.org/2015/02/02/ol-sitemap-generation/>
 <https://web.archive.org/web/20180708210544/http://gio.blog.archive.org/2015/02/04/ol-how-to-generate-the-sitemaps/>
 
-## Data Dumps
-
-Sitemaps are generated on `ol-home` using the latest data dump `ol_dump.txt.gz` as the source file. See [Generating Data Dumps](/advanced/generating-data-dumps.md) for more on generating `ol_dump`
-
-The last dump is available at: <http://openlibrary.org/data/ol_dump_works_latest.txt.gz>. For more details, see <https://openlibrary.org/developers/dumps>.
-
-## Generating Sitemaps
-
-To generate the Sitemap, execute this code on ol-home:
-
-```bash
-ssh ol-home
-cd /1/var/tmp  # this way you can rsync it from rsync://ol-home/var_1/tmp/
-python /1/var/lib/openlibrary/deploy/openlibrary/openlibrary/data/sitemap.py ol_dump_works_latest.txt.gz
-```
-
-## Making Sitemaps Live
-
-After the sitemap is generated you need to place it in `/1/var/lib/openlibrary/sitemaps`
-as defined in /olsystem/etc/nginx/sites-available/openlibrary.conf on ol-www1.
-
-```nginx
-location ~ ^/static/(docs|tour|sitemaps|jsondumps|images/shelfview|sampledump.txt.gz)(/.*)?$ {
-    root /1/var/lib/openlibrary/sitemaps;
-    autoindex on;
-    rewrite ^/static/(.*)$ /$1 break;
-}
-```
-
-You can do this using rsync:
-
-```bash
-sudo rsync -av rsync://ol-home/var_1/tmp/sitemaps/sitemaps /1/var/lib/openlibrary/sitemaps/
-```
-
-## Verify Sitemaps Available
-
-```http
-curl -I https://openlibrary.org/static/sitemaps/siteindex.xml.gz
-
-HTTP/1.1 200 OK
-Server: nginx/1.1.19
-Date: Wed, 04 Feb 2015 16:48:50 GMT
-Content-Type: text/plain
-Content-Length: 14689
-Last-Modified: Wed, 04 Feb 2015 12:48:06 GMT
-Connection: keep-alive
-Accept-Ranges: bytes
-```
-
-## Verify Sitemaps have been copied to appropriate hosts
-
-```bash
-#!/bin/bash
-
-SITEINDEX="/1/var/lib/openlibrary/sitemaps/sitemaps/siteindex.xml.gz"
-SERVERS="ol-covers0 ol-www0"
-for SERVER in $SERVERS; do
-    LAST_UPDATED=$(ssh $SERVER ls -l --time-style=long-iso $SITEINDEX | cut -d' ' -f6)
-    echo "Sitemaps on $SERVER were last updated on ${LAST_UPDATED}."
-done
-echo "Ensure that the file dates on servers ($SERVERS) are the first day of the current month."
-
-Sitemaps on ol-covers0 were last updated on 2023-07-01.
-Sitemaps on ol-www0 were last updated on 2023-07-01.
-Ensure that the file dates on servers (ol-covers0 ol-www0) are the first day of the current month.
-```
+They describe `openlibrary/data/sitemap.py`, an older generator that wrote `http://` URLs. It was removed in 2026; `scripts/sitemaps/sitemap.py` is the only one.
