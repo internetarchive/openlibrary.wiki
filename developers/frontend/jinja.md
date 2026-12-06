@@ -178,6 +178,14 @@ From inside a Templetor template:
 $:render_jinja_template("my_partial.html.jinja", foo="bar")
 ```
 
+To call one macro from a macro file, use `render_jinja_macro(file, macro, **arguments)`. It returns the macro's HTML. Use it from Python, or from a Templetor template that still calls the old `macros.Name(...)`:
+
+```html
+$:render_jinja_macro("ReturnForm.html.jinja", "return_form", action_url=url, expiry=None, redirect_to=request.fullpath)
+```
+
+A Jinja template imports the macro instead: `{% from "ReturnForm.html.jinja" import return_form %}`. `render_jinja_macro` and the other helpers in [Build components from data and macros](#build-components-from-data-and-macros) arrive with [#14929](https://github.com/internetarchive/openlibrary/pull/14929). Until it merges, master has only `render_jinja_template`.
+
 ## How to test
 
 Run pre-commit on your changed files. djLint formats and lints all `.jinja` files:
@@ -195,7 +203,8 @@ make test-py-uv
 Two test suites cover Jinja:
 
 - Every `.html.jinja` file must compile. See [`openlibrary/tests/test_templates.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/tests/test_templates.py).
-- One test renders every `.jinja` file with no data and checks the HTML structure. See [`openlibrary/tests/core/test_jinja.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/tests/core/test_jinja.py). Your template must render without arguments. Do not call functions on the data inside the template.
+- One test renders every `.jinja` file with no data and checks the HTML structure. See [`openlibrary/tests/core/test_jinja.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/tests/core/test_jinja.py). A page template must render without arguments. Do not call functions on the data inside the template.
+- A file that holds only macro definitions renders nothing with no data, so that test cannot check it. Instead, `test_every_macro_in_a_macro_file_has_a_sample_call` calls each public macro in `openlibrary/macros/` and `openlibrary/templates/book_providers/` with the arguments in `SAMPLE_MACRO_CALLS`, and checks the HTML. Add an entry when you add a macro, or the test fails. Use a function that builds the arguments when they need the request context or a real builder.
 
 If you added or changed English strings, regenerate the POT file:
 
@@ -229,8 +238,27 @@ Recent conversions (`/openlibrary/templates/search/work_search_facets.html.jinja
 
 </div>
 
+## Build components from data and macros
+
+A component is a piece of HTML that many pages share, like a book's read/borrow button or a search result row. The loan status button and the search result row ([#14929](https://github.com/internetarchive/openlibrary/pull/14929)) set the pattern to copy.
+
+<div v-pre>
+
+- **Python does every lookup. The template only renders.** Write a builder that takes the record and the reader, does the lookups, and returns a frozen dataclass. `LoanStatus.build(doc, user=user)` in `openlibrary/plugins/upstream/loan_status.py` and `build_search_result_row(doc, user=user)` in `openlibrary/plugins/worksearch/results.py` are examples. Store what the lookups found as fields. Derive the rest with properties, so two fields cannot disagree.
+- **Pass the reader in.** The page looks up the user once and passes it to each builder. Do not call `get_current_user()` in a builder or a template. `None` means a visitor, not "look the reader up".
+- **Put components in macro-only files.** The file holds `{% macro %}` definitions and `{% from %}` imports, nothing else. Each macro takes explicit arguments: `{% macro loan_status(status) %}`. Name helper macros with a leading `_` (`_snippets`), so only the public macros need a sample call.
+- **Give a Templetor caller a one-line adapter.** While Templetor templates still call `$:macros.LoanStatus(...)`, keep `openlibrary/macros/LoanStatus.html`. It builds the data and returns `render_jinja_macro("LoanStatus.html.jinja", "loan_status", status=status)`. Delete the adapter when its last caller is converted.
+- **Use a filter for a formatter, not a render argument.** `commify`, `format_decimal`, `datestr`, `datetimestr_utc`, `commify_list` and `extract_year` are filters, registered in `register_jinja_helpers()` in `openlibrary/core/jinja.py`. Write `{{ total | commify }}`. Do not pass `commify=commify` or a pre-formatted `commified_total`.
+- **Decide trust in Python.** HTML you trust (Solr highlights, sanitized patron notes) becomes `Markup` in the builder, with a comment that says why it is safe. A plain string that a caller passes is text: escape it. Pass extra attributes as a dict and render them with `{{ attrs | xmlattr }}`. `xmlattr` escapes the values and skips `None`, so `{{ {"data-ol-link-track": track_name} | xmlattr }}` needs no `{% if %}`. Do not put `| safe` on a value a caller can set.
+- **Use `{% call %}` for a slot.** When a caller adds HTML inside a component, let the macro output `{% if caller is defined %}{{ caller() }}{% endif %}`. The caller writes `{% call search_result(row) %}...{% endcall %}`. This is how a full-text hit puts its quotes under its search row. Do not render the extra HTML in Python and pass it as a string.
+- **Draw a page-wide element once.** `render_once("name")` is a global that returns true the first time a page asks. `BookPreviewFloater.html.jinja` uses it to draw the one `#bookPreview` dialog.
+- **Test the decision, then each rendering.** Test the builder's choices as a table (`test_cta` in `openlibrary/tests/test_loan_status.py`). When a `Literal` type lists the choices, parametrize over `get_args()` so a new choice fails the test until it has an example.
+
+</div>
+
 ## Examples
 
 - [`openlibrary/macros/AffiliateLinks.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/macros/AffiliateLinks.html.jinja) — a small partial. Shows all translation patterns.
 - [`openlibrary/templates/design/layout.html.jinja`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/templates/design/layout.html.jinja) — a full page built from macros.
 - [`openlibrary/core/jinja.py`](https://github.com/internetarchive/openlibrary/blob/master/openlibrary/core/jinja.py) — the Jinja environment. Globals, filters, and translation setup.
+- `openlibrary/macros/LoanStatus.html.jinja` with `openlibrary/plugins/upstream/loan_status.py`, and `openlibrary/macros/SearchResultsWork.html.jinja` with `openlibrary/plugins/worksearch/results.py` ([#14929](https://github.com/internetarchive/openlibrary/pull/14929)) — components built from data and macros.
